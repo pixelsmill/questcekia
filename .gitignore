@@ -1,0 +1,52 @@
+# Sortie de compilation
+/dist
+/tmp
+/out-tsc
+/bazel-out
+functions/lib/
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Firebase
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+*.local
+.env
+.env.*
+
+# Éditeurs
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# Divers
+/.angular/cache
+.angular/
+.sass-cache/
+/connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+__screenshots__/
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Outils locaux
+.claude/
