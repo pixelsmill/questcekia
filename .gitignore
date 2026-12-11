@@ -50,3 +50,5 @@ Thumbs.db
 
 # Outils locaux
 .claude/
+# Paramètres non secrets des fonctions (la clé Claude est un secret Firebase)
+!functions/.env
