@@ -4,12 +4,12 @@
  * La clé Anthropic, elle, n'est jamais ici : elle vit dans les secrets des Cloud Functions.
  */
 export const firebaseConfig = {
-  apiKey: 'A-REMPLIR',
-  authDomain: 'A-REMPLIR.firebaseapp.com',
-  projectId: 'A-REMPLIR',
-  storageBucket: 'A-REMPLIR.firebasestorage.app',
-  messagingSenderId: 'A-REMPLIR',
-  appId: 'A-REMPLIR',
+  apiKey: 'AIzaSyBIB_tG2-1AkY8Qcvfemrs006MLa2aP-U8',
+  authDomain: 'questcekia.firebaseapp.com',
+  projectId: 'questcekia',
+  storageBucket: 'questcekia.firebasestorage.app',
+  messagingSenderId: '902702157419',
+  appId: '1:902702157419:web:08f864575bb3cbcf43eb2e',
 };
 
 /** Région des Cloud Functions (voir functions/src/index.ts). */
