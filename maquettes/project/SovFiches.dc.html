@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Les fiches</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=PT+Mono&amp;family=PT+Sans:ital,wght@0,400;0,700;1,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+html,body,.sans-barre{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.sans-barre::-webkit-scrollbar{display:none}
+a{color:#171412;text-decoration:none}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; min-height: 1553px; box-sizing: border-box; background: #ECE3CE; color: #171412; font-family: 'PT Sans', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="flex: none; position: relative; height: 188px; box-sizing: border-box; padding: 0 16px 22px; display: flex; align-items: flex-end; gap: 12px; background: #CF2318; color: #FFF9EA; overflow: hidden">
+    <svg aria-hidden="true" width="390" height="64" viewBox="0 0 390 64" style="position: absolute; left: 0; top: 0"><path d="M0 -1H390L0 63Z" fill="#ECE3CE"></path></svg>
+    <span style="font: 700 128px/104px 'Oswald', sans-serif; letter-spacing: -4px; color: #171412">40</span>
+    <h1 style="flex: 1; min-width: 0; margin: 0 0 2px; font: 700 30px/32px 'Oswald', sans-serif; text-transform: uppercase; white-space: nowrap">fiches KIA</h1>
+    <span style="flex: none; width: 60px; height: 60px; border-radius: 50%; background: #171412; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFF9EA" stroke-width="3.4" style="flex: none"><path d="M12 2V21M4 13L12 21L20 13"></path></svg></span>
+  </div>
+  <div role="group" aria-label="Ordre des fiches" style="flex: none; margin: 12px 16px 0; height: 50px; box-sizing: border-box; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 3px solid #171412">
+    <sc-for list="{{sorts}}" as="t" hint-placeholder-count="2">
+      <button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="padding: 0; border: none; background: {{t.bg}}; color: {{t.ink}}; font: 700 18px 'Oswald', sans-serif; cursor: pointer">{{t.label}}</button>
+    </sc-for>
+  </div>
+
+  <div style="padding: 20px 16px 12px; display: flex; flex-direction: column">
+    <sc-for list="{{visible}}" as="f" hint-placeholder-count="5">
+      <sc-if value="{{f.head}}" hint-placeholder-val="{{ false }}"><h2 style="margin: 8px 0 10px; font: 700 34px/1.1 'Oswald', sans-serif; text-transform: uppercase; color: #CF2318">{{f.head}}</h2></sc-if>
+      <article style="position: relative; padding: 14px 0 18px; border-top: 5px solid #171412">
+        <a href="SovPosition.dc.html" style="display: flex; gap: 14px; align-items: flex-start">
+          <dc-import name="Board" fen="{{ f.fen }}" size="{{ 120 }}" light="#F6F0E0" dark="#B5A98F" label="{{ f.title }}" hint-size="124px,124px"></dc-import>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 5px; min-width: 0">
+            <span style="font: 700 34px/36px 'Oswald', sans-serif; color: #CF2318">{{f.num}}</span>
+            <span style="font: 700 20px/1.2 'Oswald', sans-serif; text-transform: uppercase">{{f.title}}</span>
+            <span style="font: 700 14px/1.3 'PT Sans', sans-serif">{{f.groupLabel}}</span>
+            <span style="font: 400 14px/1.35 'PT Sans', sans-serif; color: #4F463C">{{f.moves}}</span>
+          </span>
+        </a>
+        <button type="button" onClick="{{f.toggle}}" aria-label="{{f.heartLabel}}" aria-pressed="{{f.fav}}" style="position: absolute; right: -8px; top: 8px; width: 44px; height: 44px; padding: 0; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="{{f.heartFill}}" stroke="{{f.heartColor}}" stroke-width="2.4"><path d="M12 21L2.500 11V6L6 3H9L12 6L15 3H18L21.500 6V11Z"></path></svg>
+        </button>
+      </article>
+    </sc-for>
+    <p style="margin: 0; padding: 14px 0; border-top: 5px solid #171412; font: 700 18px/1.3 'PT Sans', sans-serif">+ 33 autres fiches</p>
+  </div>
+
+  <nav aria-label="Navigation" style="margin-top: auto; background: #171412; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+    <a href="AccueilSovietique.dc.html" style="padding: 14px 0; text-align: center; font: 500 14px 'Oswald', sans-serif; color: #ECE3CE">Accueil</a>
+    <a href="SovFiches.dc.html" style="padding: 14px 0; text-align: center; font: 500 14px 'Oswald', sans-serif; color: #FF7A66">Fiches</a>
+    <a href="SovExplorer.dc.html" style="padding: 14px 0; text-align: center; font: 500 14px 'Oswald', sans-serif; color: #ECE3CE">Explorer</a>
+    <a href="SovMesParties.dc.html" style="padding: 14px 0; text-align: center; font: 500 14px 'Oswald', sans-serif; color: #ECE3CE">Mes parties</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1553}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sort: 'new', favs: ['07', '04'] };
+  }
+  renderVals() {
+    const { sort, favs } = this.state;
+    const groups = { d5: 'Contre d5 et c5', fr: 'Contre la française', si: 'Contre la sicilienne', kid: 'Contre g6' };
+    const all = [
+      { num: '07', group: 'd5', title: 'Ne donne pas ton adresse', moves: '1.Cf3 d5 2.g3 Cf6 3.Fg2 c5 4.O-O Cc6', fen: 'r1bqkb1r/pp2pppp/2n2n2/2pp4/8/5NP1/PPPPPPBP/RNBQ1RK1' },
+      { num: '06', group: 'fr', title: '[Titre de la fiche]', moves: '1.e4 e6 2.d3 d5 3.Cd2 Cf6 4.Cgf3 c5 5.g3 Cc6 6.Fg2 Fe7 7.O-O O-O', fen: 'r1bq1rk1/pp2bppp/2n1pn2/2pp4/4P3/3P1NP1/PPPN1PBP/R1BQ1RK1' },
+      { num: '05', group: 'si', title: '[Titre de la fiche]', moves: '1.e4 c5 2.Cf3 d6 3.d3 Cc6 4.g3', fen: 'r1bqkbnr/pp2pppp/2np4/2p5/4P3/3P1NP1/PPP2P1P/RNBQKB1R' },
+      { num: '04', group: 'fr', title: '[Titre de la fiche]', moves: '1.e4 e6 2.d3 d5 3.Cd2', fen: 'rnbqkbnr/ppp2ppp/4p3/3p4/4P3/3P4/PPPN1PPP/R1BQKBNR' },
+      { num: '03', group: 'kid', title: '[Titre de la fiche]', moves: '1.Cf3 Cf6 2.g3 g6 3.Fg2 Fg7', fen: 'rnbqk2r/ppppppbp/5np1/8/8/5NP1/PPPPPPBP/RNBQK2R' },
+      { num: '02', group: 'd5', title: '[Titre de la fiche]', moves: '1.Cf3 d5 2.g3', fen: 'rnbqkbnr/ppp1pppp/8/3p4/8/5NP1/PPPPPP1P/RNBQKB1R' },
+      { num: '01', group: 'si', title: '[Titre de la fiche]', moves: '1.e4 c5', fen: 'rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR' }
+    ];
+    const coup = (f) => Math.max(...f.moves.match(/\d+(?=\.)/g).map(Number));
+    if (sort === 'coup') all.sort((a, b) => coup(a) - coup(b) || b.num - a.num);
+    const visible = all.map((f, i) => {
+      const fav = favs.includes(f.num);
+      return {
+        ...f, fav,
+        head: sort === 'coup' && (i === 0 || coup(all[i - 1]) !== coup(f)) ? (coup(f) === 1 ? '1er coup' : coup(f) + 'e coup') : '',
+        groupLabel: groups[f.group],
+        heartFill: fav ? '#CF2318' : 'none', heartColor: fav ? '#CF2318' : '#171412',
+        heartLabel: fav ? 'Retirer des favoris' : 'Ajouter aux favoris',
+        toggle: () => this.setState({ favs: fav ? favs.filter((n) => n !== f.num) : favs.concat(f.num) })
+      };
+    });
+    const sorts = [['new', 'Les dernières'], ['coup', 'Coup par coup']].map(([id, label]) => ({
+      label, on: sort === id,
+      bg: sort === id ? '#171412' : '#ECE3CE', ink: sort === id ? '#FFF9EA' : '#171412',
+      pick: () => this.setState({ sort: id })
+    }));
+    return { sorts, visible };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Explorer, après d3</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&amp;family=DM+Sans:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+html,body,.sans-barre{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.sans-barre::-webkit-scrollbar{display:none}
+a{color:#1B1A2E;text-decoration:none}a:hover{color:#E8442E}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 981px; box-sizing: border-box; background: #F4ECD8; font-family: 'DM Sans', sans-serif; color: #1B1A2E; display: flex; flex-direction: column">
+
+  <header style="padding: 20px 24px 16px; display: flex; flex-direction: column; gap: 4px">
+    <span style="font: 700 12px 'Space Mono', monospace; letter-spacing: 1px; color: #4A4860">EXPLORER</span>
+    <h1 style="margin: 0; font: 400 24px/1.1 'Bungee', sans-serif">À toi de choisir</h1>
+  </header>
+
+  <div style="flex: none; height: 165px; margin: 0 16px 18px">
+    <a href="PositionMouais.dc.html" style="position: relative; height: 165px; box-sizing: border-box; display: flex; flex-direction: column; background: #FFF8E8; border: 3px solid #1B1A2E; border-radius: 16px; box-shadow: 6px 6px 0 #1B1A2E; overflow: hidden">
+      <span style="height: 38px; flex: none; box-sizing: border-box; background: #E8442E; color: #FFF8E8; padding: 0 16px; display: flex; justify-content: space-between; align-items: center; font: 700 12px 'Space Mono', monospace; letter-spacing: 1px">
+        <span>POSITION N°08</span>
+        <span>KIA · BLANCS</span>
+      </span>
+      <span style="display: flex; flex-direction: column; gap: 12px; padding: 12px 16px 0">
+        <span style="height: 56px; overflow: hidden; font: 400 26px/28px 'Bungee', sans-serif; color: #1B1A2E">Ils ont ton<br>adresse</span>
+        <span style="height: 26px; display: flex; gap: 8px; align-items: center; white-space: nowrap; overflow: hidden">
+          <span style="background: #1F8A8A; color: #FFF8E8; font: 700 12px 'DM Sans', sans-serif; padding: 5px 10px; border-radius: 999px">Vue dans 7 parties</span>
+          <span style="background: #F2B135; color: #1B1A2E; font: 700 12px 'DM Sans', sans-serif; padding: 5px 10px; border-radius: 999px">1000 – 1800 Elo</span>
+        </span>
+      </span>
+      <span aria-hidden="true" style="position: absolute; right: 12px; bottom: 10px; width: 36px; height: 36px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #1B1A2E">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2B135" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l8 8 8-8"></path></svg>
+      </span>
+    </a>
+  </div>
+
+  <div style="flex: none; padding: 0 16px">
+  <div style="display: flex; justify-content: center; padding: 4px 0 10px 0">
+    <div style="flex: none; width: 358px; height: 358px; box-sizing: border-box; border: 3px solid #1B1A2E; overflow: hidden; box-shadow: 6px 6px 0 #1B1A2E"><div style="margin: -2px"><dc-import name="Board" size="{{ 352 }}" fen="r1bqkb1r/pp2pppp/2n2n2/2pp4/8/3P1NP1/PPP1PPBP/RNBQ1RK1" label="Position après 1.Cf3 d5 2.g3 Cf6 3.Fg2 c5 4.O-O Cc6 5.d3" hint-size="356px,356px"></dc-import></div></div>
+  </div>
+  </div>
+
+  <div style="padding: 0 16px; display: flex; flex-direction: column; gap: 4px">
+    <div style="display: flex; align-items: center">
+      <a href="ExplorerFiche.dc.html" aria-label="Coup précédent" style="flex: none; width: 32px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: flex-start; border: none; background: none; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B1A2E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+      <div class="sans-barre" style="flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap">
+        <div style="width: max-content; margin: 0 auto; display: flex; gap: 6px; font: 500 14px/20px 'DM Sans', sans-serif; color: #4A4860">
+          <span>1.Cf3 d5</span>
+          <span>2.g3 Cf6</span>
+          <span>3.Fg2 c5</span>
+          <span>4.O-O Cc6</span>
+          <strong style="font-weight: 700; color: #C4321F">5.d3</strong>
+        </div>
+      </div>
+      <button type="button" aria-label="Coup suivant" style="flex: none; width: 32px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: flex-end; border: none; background: none; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B1A2E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
+    </div>
+  </div>
+
+  <h2 style="margin: 4px 16px 12px; font: 400 16px 'Bungee', sans-serif">Il va jouer quoi ?</h2>
+
+  <div style="padding: 0 16px 16px; display: flex; flex-direction: column; gap: 16px">
+    <sc-for list="{{choices}}" as="c" hint-placeholder-count="4">
+      <a href="{{c.href}}" style="min-height: 48px; box-sizing: border-box; display: flex; gap: 12px; align-items: center; padding: {{c.pad}}; background: #2F8F83; color: #FFF8E8; border: 1.5px solid #1B1A2E; border-radius: 8px">
+        <span style="flex: none; box-sizing: border-box; width: {{c.width}}; padding-left: {{c.indent}}; display: flex; flex-direction: {{c.dir}}; gap: 2px 4px; align-items: center; font: 700 16px/20px 'Space Mono', monospace"><sc-if value="{{c.bp}}" hint-placeholder-val="{{ false }}"><img src="/_blob/cb0d41d4e3484401dfc64201609c7ac4" alt="" style="width: 32px; height: 32px"></sc-if><sc-if value="{{c.bn}}" hint-placeholder-val="{{ false }}"><img src="/_blob/a9833fabe3957d714f8bee33dc363329" alt="" style="width: 32px; height: 32px"></sc-if>{{c.move}}</span>
+        <span style="flex: 1; min-width: 0; font: 700 15px/1.3 'DM Sans', sans-serif">{{c.idea}}</span>
+        <span style="flex: none; display: flex; flex-direction: column; gap: 4px; align-items: flex-end">
+          <sc-if value="{{c.fiches}}" hint-placeholder-val="{{ false }}"><span style="padding: 5px 8px; background: #C4321F; color: #FFF8E8; border-radius: 6px; font: 700 11px 'Space Mono', monospace; letter-spacing: 1px">{{c.fiches}}</span></sc-if>
+          <span style="font: 700 13px/1.4 'DM Sans', sans-serif; color: #FFF8E8">{{c.count}}</span>
+        </span>
+      </a>
+    </sc-for>
+  </div>
+
+  <nav aria-label="Navigation" style="margin-top: auto; border-top: 1.5px solid #1B1A2E; background: #FFF8E8; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+    <a href="Accueil.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif">Accueil</a>
+    <a href="Fiches.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif">Positions</a>
+    <a href="Explorer.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif; color: #E8442E">Explorer</a>
+    <a href="MesParties.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif">Mes parties</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":981}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      choices: [
+        { move: 'e5', bp: true, idea: 'Merci, je prends le centre', count: '4 parties', fiches: '1 POSITION', href: 'ExplorerMouais.dc.html' },
+        { move: 'g6', bp: true, idea: '', count: '2 parties', fiches: '', href: 'ExplorerMouais.dc.html' },
+        { move: 'e6', bp: true, idea: '', count: '1 partie', fiches: '', href: 'ExplorerMouais.dc.html' }
+      ].map((c) => c.idea
+        ? { ...c, pad: '10px 12px', width: '44px', indent: '0px', dir: 'column' }
+        : { ...c, pad: '6px 12px', width: '78px', indent: '6px', dir: 'row' })
+    };
+  }
+}
+</script>
+</body>
+</html>

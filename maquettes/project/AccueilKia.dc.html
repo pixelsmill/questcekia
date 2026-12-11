@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Accueil</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800;1,900&amp;family=Barlow:ital,wght@0,400;0,500;0,700;1,600;1,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+html,body,.sans-barre{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.sans-barre::-webkit-scrollbar{display:none}
+a{color:#111114;text-decoration:none}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; min-height: 1888px; box-sizing: border-box; background: #FFD422; color: #111114; font-family: 'Barlow', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div role="img" aria-label="Qu'est-ce KIA ?" style="position: relative; height: 356px; flex: none; overflow: hidden">
+    <svg aria-hidden="true" width="390" height="356" viewBox="0 0 390 356" style="position: absolute; left: 0; top: 0"><path d="M0 0H390V262L0 326Z" fill="#1D4ED8"></path><path d="M0 326L390 262V278L0 342Z" fill="#111114"></path></svg>
+    <span aria-hidden="true" style="position: absolute; left: 22px; top: 36px; transform: rotate(-9.3deg); transform-origin: 0 100%; font: italic 900 64px/70px 'Barlow Condensed', sans-serif; text-transform: uppercase; color: #FFFFFF; white-space: nowrap">Qu'est-ce</span>
+    <span aria-hidden="true" style="position: absolute; left: 30px; top: 100px; transform: rotate(-9.3deg); transform-origin: 0 100%; font: italic 900 200px/190px 'Barlow Condensed', sans-serif; letter-spacing: -4px; color: #FFFFFF; white-space: nowrap">KIA<span style="margin-left: 10px; color: #FFD422">?</span></span>
+  </div>
+  <section style="padding: 14px 16px 26px">
+    <h1 style="margin: 0 0 10px; font: italic 900 34px/1.05 'Barlow Condensed', sans-serif; text-transform: uppercase">Bientôt tout sur l'attaque est-indienne.</h1>
+    <p style="margin: 0; font: 500 17px/1.45 'Barlow', sans-serif">C'est une ouverture d'échecs avec les Blancs. Sindarov l'a sortie deux fois au championnat du monde. La première, il gagne. La deuxième… on t'expliquera. Ici, on apporte ses parties et Paul raconte les positions qui comptent. Une position après l'autre, on finira bien par tout savoir. Ou presque.</p>
+  </section>
+
+  <section style="padding: 18px 16px; background: #111114; color: #FFFFFF; display: flex; align-items: center; gap: 16px">
+    <button type="button" aria-label="Écouter Paul, 1 minute 05" style="flex: none; width: 76px; height: 76px; padding: 0; border: none; border-radius: 50%; background: #E3261B; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M6 2L22 12L6 22Z"></path></svg></button>
+    <div><span style="font: italic 800 17px/20px 'Barlow Condensed', sans-serif; color: #FFD422">Tu découvres ? · 1:05</span><h2 style="margin: 4px 0 0; font: italic 900 26px/1.05 'Barlow Condensed', sans-serif; text-transform: uppercase">La KIA en une minute, racontée par Paul</h2></div>
+  </section>
+
+  <div style="margin: 24px 0 18px"><div style="position: relative; flex: none; height: 44px; box-sizing: border-box; border-top: 2.5px solid #111114; border-bottom: 2.5px solid #111114; background: #111114; color: #FFFFFF"><h2 style="margin: 0; padding-left: 16px; font: italic 900 26px/38px 'Barlow Condensed', sans-serif; text-transform: uppercase">Explorer la KIA</h2><svg aria-hidden="true" width="110" height="76" viewBox="0 0 110 76" style="position: absolute; right: 14px; top: -8px"><g stroke="#8A8A93" stroke-width="2.5" stroke-linejoin="round"><path d="M46 34L10 58L22 74L62 44Z" fill="#111114"></path><path d="M48 44L86 75L98 60L64 32Z" fill="#111114"></path><path d="M19 52L31 67L22 74L10 58Z" fill="#E3261B"></path><path d="M77 68L90 53L98 60L86 75Z" fill="#E3261B"></path><path d="M38 12Q55 4 72 12Q80 28 72 44Q55 52 38 44Q30 28 38 12Z" fill="#111114"></path><path d="M37 34Q54 32 70 13" fill="none"></path></g></svg></div></div>
+  <h2 style="margin: 0 16px 14px; font: italic 900 32px/1.05 'Barlow Condensed', sans-serif; text-transform: uppercase">Depuis le premier coup, choisis ton chemin</h2>
+  <div style="flex: none; margin: 0 8px; padding: 11px; background: #E3261B"><div style="width: 352px; height: 352px; overflow: hidden"><div style="margin: -2px"><dc-import name="Board" size="{{ 352 }}" fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR" light="#FFFFFF" dark="#7FA5F5" arrows="{{ arrows }}" label="Position de départ avec les premiers coups de la KIA" hint-size="356px,356px"></dc-import></div></div></div>
+  <a href="KiaExplorer.dc.html" style="margin: 16px 16px 28px; height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 10px; border: none; background: #E3261B; color: #FFFFFF; font: italic 900 30px 'Barlow Condensed', sans-serif; text-transform: uppercase; cursor: pointer; justify-content: space-between">Commencer<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" style="flex: none"><path d="M2 12H21M13 4L21 12L13 20"></path></svg></a>
+
+  <a href="KiaFiches.dc.html" style="position: relative; height: 290px; display: block; background: #1D4ED8; color: #FFFFFF; overflow: hidden">
+    <svg aria-hidden="true" width="390" height="290" viewBox="0 0 390 290" style="position: absolute; left: 0; top: 0"><path d="M0 -1H390L0 64Z" fill="#FFD422"></path><path d="M0 64L390 -1V12L0 77Z" fill="#111114"></path></svg>
+    <span style="position: absolute; left: 6px; top: 44px; font: italic 900 186px/186px 'Barlow Condensed', sans-serif; letter-spacing: -6px; color: #FFD422">40</span>
+    <span style="position: absolute; left: 16px; bottom: 22px; font: italic 900 34px/34px 'Barlow Condensed', sans-serif; text-transform: uppercase">positions<br>commentées</span>
+    <span style="position: absolute; left: 290px; top: 190px; width: 72px; height: 72px; border-radius: 50%; background: #E3261B; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" style="flex: none"><path d="M2 12H21M13 4L21 12L13 20"></path></svg></span>
+  </a>
+
+  <a href="KiaMesParties.dc.html" style="margin: 24px 16px 28px; padding: 12px 16px; border: 2.5px solid #111114; background: #FFFFFF; display: flex; align-items: center; justify-content: space-between"><span><span style="display: block; font: italic 900 27px/1.1 'Barlow Condensed', sans-serif; text-transform: uppercase">C'est quoi ton problème ?</span><span style="display: block; margin-top: 4px; font: 500 17px/1.3 'Barlow', sans-serif">Partager une partie</span></span><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E3261B" stroke-width="3.4" style="flex: none"><path d="M2 12H21M13 4L21 12L13 20"></path></svg></a>
+
+  <nav aria-label="Navigation" style="margin-top: auto; border-top: 2.5px solid #111114; background: #FFFFFF; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+    <a href="AccueilKia.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #E3261B">Accueil</a>
+    <a href="KiaFiches.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #111114">Positions</a>
+    <a href="KiaExplorer.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #111114">Explorer</a>
+    <a href="KiaMesParties.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #111114">Mes parties</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1888}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      arrows: [{ from: 'g1', to: 'f3', color: '#E3261B', label: 'Cf3' }, { from: 'e2', to: 'e4', color: '#111114', label: 'e4' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

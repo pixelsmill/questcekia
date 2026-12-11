@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mes positions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&amp;family=DM+Sans:ital,wght@0,400;0,500;0,700;1,500&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+html,body,.sans-barre{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.sans-barre::-webkit-scrollbar{display:none}
+a{color:#1B1A2E;text-decoration:none}a:hover{color:#E8442E}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 715px; box-sizing: border-box; background: #F4ECD8; font-family: 'DM Sans', sans-serif; color: #1B1A2E; display: flex; flex-direction: column">
+
+  <header style="padding: 24px 24px 16px; display: flex; flex-direction: column; gap: 6px">
+    <span style="font: 700 12px 'Space Mono', monospace; letter-spacing: 1px; color: #C4321F">L'ATELIER DE PAUL</span>
+    <h1 style="margin: 0; font: 400 26px/1.1 'Bungee', sans-serif">Mes positions</h1>
+  </header>
+
+  <div role="group" aria-label="Choix de la liste" style="margin: 0 16px; height: 44px; box-sizing: border-box; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1.5px solid #1B1A2E; border-radius: 8px; overflow: hidden">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+      <button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="padding: 0; border: none; background: {{t.bg}}; color: {{t.ink}}; font: 700 14px 'DM Sans', sans-serif; cursor: pointer">{{t.label}}</button>
+    </sc-for>
+  </div>
+
+  <div style="padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 12px">
+    <sc-for list="{{list}}" as="f" hint-placeholder-count="3">
+      <a href="PaulRelire.dc.html" style="display: flex; gap: 12px; align-items: center; padding: 12px; background: #FFF8E8; border: 1.5px solid #1B1A2E; border-radius: 8px">
+        <dc-import name="Board" fen="{{ f.fen }}" size="{{ 76 }}" label="{{ f.title }}" hint-size="80px,80px"></dc-import>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+          <span style="font: 400 12px 'Space Mono', monospace; color: #4A4860">{{f.top}}</span>
+          <span style="font: 400 16px/1.15 'Bungee', sans-serif">{{f.title}}</span>
+          <span style="font: 500 14px/1.35 'DM Sans', sans-serif">{{f.note}}</span>
+        </span>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B1A2E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg>
+      </a>
+    </sc-for>
+    <span style="text-align: center; font: 500 14px 'DM Sans', sans-serif; color: #4A4860">{{reste}}</span>
+  </div>
+
+  <nav aria-label="Navigation de Paul" style="margin-top: auto; border-top: 1.5px solid #1B1A2E; background: #FFF8E8; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+    <a href="Paul.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif; color: #1B1A2E">À trier</a>
+    <a href="PaulExplorer.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif; color: #1B1A2E">Explorer</a>
+    <a href="PaulPositions.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif; color: #E8442E">Mes positions</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":715}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'b' };
+  }
+  renderVals() {
+    const { tab } = this.state;
+    const tabs = [['a', 'Pas finies · 2'], ['b', 'Publiées · 40']].map(([id, label]) => ({
+      label, on: tab === id,
+      bg: tab === id ? '#1B1A2E' : '#FFF8E8', ink: tab === id ? '#FFF8E8' : '#1B1A2E',
+      pick: () => this.setState({ tab: id })
+    }));
+    const list = tab === 'a' ? [
+      { top: 'Racontée hier · 0:47', title: '[Titre proposé]', note: 'À relire', fen: 'r1bq1rk1/pp2bppp/2n1pn2/2pp4/4P3/3P1NP1/PPPN1PBP/R1BQ1RK1' },
+      { top: 'Racontée le 2 déc. · 1:12', title: '[Titre proposé]', note: 'Un coup à vérifier', fen: 'r1bqkbnr/pp2pppp/2np4/2p5/4P3/3P1NP1/PPP2P1P/RNBQKB1R' }
+    ] : [
+      { top: 'N°08', title: 'Ils ont ton adresse', note: 'Vue dans 7 parties', fen: 'r1bqkb1r/pp2pppp/2n2n2/2pp4/8/3P1NP1/PPP1PPBP/RNBQ1RK1' },
+      { top: 'N°07', title: 'Ne donne pas ton adresse', note: 'Vue dans 12 parties', fen: 'r1bqkb1r/pp2pppp/2n2n2/2pp4/8/5NP1/PPPPPPBP/RNBQ1RK1' },
+      { top: 'N°06', title: '[Titre de la position]', note: 'Vue dans [x] parties', fen: 'r1bq1rk1/pp2bppp/2n1pn2/2pp4/4P3/3P1NP1/PPPN1PBP/R1BQ1RK1' },
+      { top: 'N°05', title: '[Titre de la position]', note: 'Vue dans [x] parties', fen: 'r1bqkbnr/pp2pppp/2np4/2p5/4P3/3P1NP1/PPP2P1P/RNBQKB1R' }
+    ];
+    return { tabs, list, reste: tab === 'a' ? "Touche, relis, publie. Rien ne presse." : '+ 36 autres positions' };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Les positions commentées</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&amp;family=DM+Sans:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1B1A2E;text-decoration:none}a:hover{color:#E8442E}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1730px; box-sizing: border-box; background: #F4ECD8; font-family: 'DM Sans', sans-serif; color: #1B1A2E; display: flex; flex-direction: column">
+
+  <header style="padding: 20px 24px 6px; display: flex; flex-direction: column; gap: 4px">
+    <span style="font: 700 12px 'Space Mono', monospace; letter-spacing: 1px; color: #4A4860">{{count}} POSITIONS</span>
+    <h1 style="margin: 0; font: 400 26px/1.1 'Bungee', sans-serif">Les positions commentées</h1>
+  </header>
+
+  <div role="group" aria-label="Ordre des positions" style="margin: 12px 16px 0; height: 44px; box-sizing: border-box; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1.5px solid #1B1A2E; border-radius: 8px; overflow: hidden">
+    <sc-for list="{{sorts}}" as="t" hint-placeholder-count="2">
+      <button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="padding: 0; border: none; background: {{t.bg}}; color: {{t.ink}}; font: 700 14px 'DM Sans', sans-serif; cursor: pointer">{{t.label}}</button>
+    </sc-for>
+  </div>
+
+  <div style="padding: 16px 16px 28px; display: flex; flex-direction: column; gap: 18px">
+    <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+      <p style="margin: 8px; font: 500 15px/1.4 'DM Sans', sans-serif; color: #4A4860">Aucune position ici pour l'instant. Touche le cœur d'une position pour la garder dans tes favoris.</p>
+    </sc-if>
+    <sc-for list="{{visible}}" as="f" hint-placeholder-count="5">
+      <sc-if value="{{f.head}}" hint-placeholder-val="{{ false }}"><h2 style="margin: 6px 0 -6px; font: 400 18px/22px 'Bungee', sans-serif">{{f.head}}</h2></sc-if>
+      <article style="position: relative; background: #FFF8E8; border: 3px solid #1B1A2E; border-radius: 14px; box-shadow: 5px 5px 0 #1B1A2E; overflow: hidden">
+        <div style="background: {{f.band}}; color: #FFF8E8; padding: 6px 12px; display: flex; justify-content: space-between; font: 700 11px 'Space Mono', monospace; letter-spacing: 1px">
+          <span>N°{{f.num}}</span>
+          <span>{{f.groupLabel}}</span>
+        </div>
+        <a href="Main.dc.html" style="display: flex; gap: 12px; padding: 12px 56px 14px 12px; align-items: center">
+          <dc-import name="Board" fen="{{ f.fen }}" size="{{ 104 }}" label="{{ f.title }}" hint-size="108px,108px"></dc-import>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0">
+            <span style="font: 400 16px/1.15 'Bungee', sans-serif">{{f.title}}</span>
+            <span style="font: 400 12px/1.4 'Space Mono', monospace; color: #4A4860">{{f.moves}}</span>
+          </span>
+        </a>
+        <button type="button" onClick="{{f.toggle}}" aria-label="{{f.heartLabel}}" aria-pressed="{{f.fav}}" style="position: absolute; right: 8px; top: 40px; width: 44px; height: 44px; border: none; border-radius: 50%; background: transparent; font: 400 26px/1 'DM Sans', sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="{{f.heartFill}}" stroke="{{f.heartColor}}" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"></path></svg>
+        </button>
+      </article>
+    </sc-for>
+  </div>
+
+  <nav aria-label="Navigation" style="margin-top: auto; border-top: 1.5px solid #1B1A2E; background: #FFF8E8; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+    <a href="Accueil.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif">Accueil</a>
+    <a href="Fiches.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif; color: #E8442E">Positions</a>
+    <a href="Explorer.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif">Explorer</a>
+    <a href="MesParties.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif">Mes parties</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1730}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sort: 'new', filter: 'all', favs: ['07', '04'] };
+  }
+  renderVals() {
+    const { sort, filter, favs } = this.state;
+    const groups = { d5: 'CONTRE d5 ET c5', fr: 'CONTRE LA FRANÇAISE', si: 'CONTRE LA SICILIENNE', kid: 'CONTRE g6' };
+    const all = [
+      { num: '07', group: 'd5', band: '#E8442E', title: 'Ne donne pas ton adresse', moves: '1.Cf3 d5 2.g3 Cf6 3.Fg2 c5 4.O-O Cc6', fen: 'r1bqkb1r/pp2pppp/2n2n2/2pp4/8/5NP1/PPPPPPBP/RNBQ1RK1' },
+      { num: '06', group: 'fr', band: '#1F8A8A', title: '[Titre de la position]', moves: '1.e4 e6 2.d3 d5 3.Cd2 Cf6 4.Cgf3 c5 5.g3 Cc6 6.Fg2 Fe7 7.O-O O-O', fen: 'r1bq1rk1/pp2bppp/2n1pn2/2pp4/4P3/3P1NP1/PPPN1PBP/R1BQ1RK1' },
+      { num: '05', group: 'si', band: '#2F4FD8', title: '[Titre de la position]', moves: '1.e4 c5 2.Cf3 d6 3.d3 Cc6 4.g3', fen: 'r1bqkbnr/pp2pppp/2np4/2p5/4P3/3P1NP1/PPP2P1P/RNBQKB1R' },
+      { num: '04', group: 'fr', band: '#1F8A8A', title: '[Titre de la position]', moves: '1.e4 e6 2.d3 d5 3.Cd2', fen: 'rnbqkbnr/ppp2ppp/4p3/3p4/4P3/3P4/PPPN1PPP/R1BQKBNR' },
+      { num: '03', group: 'kid', band: '#8A6A00', title: '[Titre de la position]', moves: '1.Cf3 Cf6 2.g3 g6 3.Fg2 Fg7', fen: 'rnbqk2r/ppppppbp/5np1/8/8/5NP1/PPPPPPBP/RNBQK2R' },
+      { num: '02', group: 'd5', band: '#E8442E', title: '[Titre de la position]', moves: '1.Cf3 d5 2.g3', fen: 'rnbqkbnr/ppp1pppp/8/3p4/8/5NP1/PPPPPP1P/RNBQKB1R' },
+      { num: '01', group: 'si', band: '#2F4FD8', title: '[Titre de la position]', moves: '1.e4 c5', fen: 'rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR' }
+    ];
+    const keep = (f) => filter === 'all' || (filter === 'fav' ? favs.includes(f.num) : f.group === filter);
+    const coup = (f) => Math.max(...f.moves.match(/\d+(?=\.)/g).map(Number));
+    const sorted = all.filter(keep);
+    if (sort === 'coup') sorted.sort((a, b) => coup(a) - coup(b) || b.num - a.num);
+    const visible = sorted.map((f, i) => {
+      const fav = favs.includes(f.num);
+      return {
+        ...f, fav,
+        head: sort === 'coup' && (i === 0 || coup(sorted[i - 1]) !== coup(f)) ? (coup(f) === 1 ? '1er coup' : coup(f) + 'e coup') : '',
+        groupLabel: groups[f.group],
+        heartFill: fav ? '#E8442E' : 'none', heartColor: fav ? '#E8442E' : '#4A4860',
+        heartLabel: fav ? 'Retirer des favoris' : 'Ajouter aux favoris',
+        toggle: () => this.setState({ favs: fav ? favs.filter((n) => n !== f.num) : favs.concat(f.num) })
+      };
+    });
+    const defs = [['all', 'Toutes'], ['d5', 'd5 et c5'], ['fr', 'Française'], ['si', 'Sicilienne'], ['kid', 'g6'], ['fav', 'Mes favoris']];
+    const filters = defs.map(([id, label]) => ({
+      label, on: filter === id,
+      bg: filter === id ? '#1B1A2E' : '#FFF8E8', ink: filter === id ? '#FFF8E8' : '#1B1A2E',
+      pick: () => this.setState({ filter: id })
+    }));
+    const sorts = [['new', 'Les dernières'], ['coup', 'Coup par coup']].map(([id, label]) => ({
+      label, on: sort === id,
+      bg: sort === id ? '#1B1A2E' : '#FFF8E8', ink: sort === id ? '#FFF8E8' : '#1B1A2E',
+      pick: () => this.setState({ sort: id })
+    }));
+    return { sorts, visible, filters, count: all.length, empty: visible.length === 0 };
+  }
+}
+</script>
+</body>
+</html>

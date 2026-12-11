@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Hors sujet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800;1,900&amp;family=Barlow:ital,wght@0,400;0,500;0,700;1,600;1,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+html,body,.sans-barre{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.sans-barre::-webkit-scrollbar{display:none}
+a{color:#111114;text-decoration:none}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; min-height: 826px; box-sizing: border-box; background: #FFD422; color: #111114; font-family: 'Barlow', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="position: relative; height: 264px; flex: none">
+    <span style="position: absolute; left: 16px; top: 8px; height: 44px; display: flex; align-items: center; gap: 8px; font: italic 900 24px 'Barlow Condensed', sans-serif; text-transform: uppercase; color: #111114">Explorer</span>
+    <h1 style="position: absolute; left: 22px; top: 74px; width: 346px; box-sizing: border-box; margin: 0; padding: 8px 0; border: 4px solid #111114; background: #E3261B; transform: rotate(-9.3deg) skewX(-10deg); text-align: center; font: italic 900 70px/80px 'Barlow Condensed', sans-serif; text-transform: uppercase; color: #FFFFFF; white-space: nowrap">Hors sujet</h1>
+    <p style="position: absolute; right: 16px; top: 222px; margin: 0; font: italic 800 22px/28px 'Barlow Condensed', sans-serif">5.d4 ? C'est plus de la KIA.</p>
+  </div>
+  <div style="flex: none; margin: 0 8px; padding: 11px; background: #111114"><div style="width: 352px; height: 352px; overflow: hidden"><div style="margin: -2px"><dc-import name="Board" size="{{ 352 }}" fen="r1bqkb1r/pp2pppp/2n2n2/2pp4/3P4/5NP1/PPP1PPBP/RNBQ1RK1" light="#E4E4E8" dark="#A9A9B2" label="Position après 5.d4, hors sujet, pièces bloquées" hint-size="356px,356px"></dc-import></div></div></div>
+  <div style="margin: 4px 16px 0; display: flex; align-items: center">
+    <a href="KiaExplorerFiche.dc.html" aria-label="Coup précédent" style="flex: none; width: 36px; height: 44px; padding: 0; display: flex; align-items: center; border: none; background: none; cursor: pointer; justify-content: flex-start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111114" stroke-width="3.4" style="flex: none"><path d="M22 12H3M11 4L3 12L11 20"></path></svg></a>
+    <div class="sans-barre" style="flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap"><div style="width: max-content; margin: 0 auto; display: flex; gap: 7px; font: 400 15px/20px 'Barlow', sans-serif"><span>1.Cf3 d5</span><span>2.g3 Cf6</span><span>3.Fg2 c5</span><span>4.O-O Cc6</span><strong style="color: #B01A10; text-decoration: line-through">5.d4</strong></div></div>
+    <button type="button" disabled aria-label="Coup suivant" style="flex: none; width: 36px; height: 44px; padding: 0; display: flex; align-items: center; border: none; background: none; cursor: pointer; justify-content: flex-end; opacity: 0.3"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111114" stroke-width="3.4" style="flex: none"><path d="M2 12H21M13 4L21 12L13 20"></path></svg></button>
+  </div>
+  <a href="KiaExplorerFiche.dc.html" style="margin: 8px 16px 24px; height: 60px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 10px; border: none; background: #111114; color: #FFFFFF; font: italic 900 22px 'Barlow Condensed', sans-serif; text-transform: uppercase; cursor: pointer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" style="flex: none"><path d="M22 12H3M11 4L3 12L11 20"></path></svg>Essaye autre chose</a>
+
+  <nav aria-label="Navigation" style="margin-top: auto; border-top: 2.5px solid #111114; background: #FFFFFF; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+    <a href="AccueilKia.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #111114">Accueil</a>
+    <a href="KiaFiches.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #111114">Positions</a>
+    <a href="KiaExplorer.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #E3261B">Explorer</a>
+    <a href="KiaMesParties.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #111114">Mes parties</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":826}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

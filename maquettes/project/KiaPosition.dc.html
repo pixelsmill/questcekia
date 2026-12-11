@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Une position commentée</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800;1,900&amp;family=Barlow:ital,wght@0,400;0,500;0,700;1,600;1,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+html,body,.sans-barre{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.sans-barre::-webkit-scrollbar{display:none}
+a{color:#111114;text-decoration:none}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; min-height: 1379px; box-sizing: border-box; background: #FFD422; color: #111114; font-family: 'Barlow', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="position: relative; display: block; height: 264px; flex: none">
+    <svg aria-hidden="true" width="390" height="264" viewBox="0 0 390 264" style="position: absolute; left: 0; top: 0"><path d="M0 0H390V150L0 214Z" fill="#1D4ED8"></path><path d="M0 214L390 150V164L0 228Z" fill="#111114"></path></svg>
+    <a href="KiaExplorerFiche.dc.html" style="position: absolute; left: 16px; top: 8px; height: 44px; display: flex; align-items: center; gap: 8px; font: italic 900 24px 'Barlow Condensed', sans-serif; text-transform: uppercase; color: #FFFFFF">&lt; Retour</a>
+    <span style="position: absolute; right: 96px; top: 22px; font: italic 800 18px/22px 'Barlow Condensed', sans-serif; color: #FFFFFF">Position</span>
+    <span style="position: absolute; right: 16px; top: 4px; font: italic 900 64px/60px 'Barlow Condensed', sans-serif; color: #FFD422">07</span>
+    <h1 style="position: absolute; left: 20px; top: 102px; margin: 0; transform: rotate(-9.3deg); transform-origin: 0 100%; font: italic 900 48px/44px 'Barlow Condensed', sans-serif; text-transform: uppercase; color: #FFFFFF; white-space: nowrap">Ne donne pas<br>ton adresse</h1>
+    <span style="position: absolute; right: 16px; top: 230px"><span style="display: flex; gap: 8px; justify-content: flex-end"><span style="padding: 6px 11px; background: #111114; color: #FFFFFF; transform: skewX(-10deg); font: italic 800 16px/1 'Barlow Condensed', sans-serif">Vue dans 12 parties</span><span style="padding: 6px 11px; background: #FFFFFF; color: #111114; transform: skewX(-10deg); font: italic 800 16px/1 'Barlow Condensed', sans-serif">1000 – 1800 Elo</span></span></span>
+  </div>
+  <div style="flex: none; margin: 0 8px; padding: 11px; background: #E3261B"><div style="width: 352px; height: 352px; overflow: hidden"><div style="margin: -2px"><dc-import name="Board" size="{{ 352 }}" fen="r1bqkb1r/pp2pppp/2n2n2/2pp4/8/5NP1/PPPPPPBP/RNBQ1RK1" light="#FFFFFF" dark="#7FA5F5" arrows="{{ arrows }}" label="Position après 1.Cf3 d5 2.g3 Cf6 3.Fg2 c5 4.O-O Cc6" hint-size="356px,356px"></dc-import></div></div></div>
+
+  <div style="margin-top: 26px; background: #FFFFFF">
+    <div style="position: relative; flex: none; height: 44px; box-sizing: border-box; border-top: 2.5px solid #111114; border-bottom: 2.5px solid #111114; background: #FFFFFF; color: #111114"><h2 style="margin: 0; padding-left: 16px; font: italic 900 26px/38px 'Barlow Condensed', sans-serif; text-transform: uppercase">Le réflexe</h2><svg aria-hidden="true" width="110" height="76" viewBox="0 0 110 76" style="position: absolute; right: 14px; top: -8px"><g stroke="#111114" stroke-width="2.5" stroke-linejoin="round"><path d="M46 34L10 58L22 74L62 44Z" fill="#FFFFFF"></path><path d="M48 44L86 75L98 60L64 32Z" fill="#FFFFFF"></path><path d="M19 52L31 67L22 74L10 58Z" fill="#D9D9DE"></path><path d="M77 68L90 53L98 60L86 75Z" fill="#D9D9DE"></path><path d="M38 12Q55 4 72 12Q80 28 72 44Q55 52 38 44Q30 28 38 12Z" fill="#FFFFFF"></path><path d="M37 34Q54 32 70 13" fill="none"></path></g></svg></div>
+    <p style="margin: 0; padding: 38px 20px 24px; font: 700 20px/1.35 'Barlow', sans-serif">Avant de jouer d3, demande-toi : qu'est-ce que mon adversaire apprend de ce coup ?</p>
+    <div style="position: relative; flex: none; height: 44px; box-sizing: border-box; border-top: 2.5px solid #111114; border-bottom: 2.5px solid #111114; background: #1D4ED8; color: #FFFFFF"><h2 style="margin: 0; padding-left: 16px; font: italic 900 26px/38px 'Barlow Condensed', sans-serif; text-transform: uppercase">Comprendre</h2><svg aria-hidden="true" width="110" height="76" viewBox="0 0 110 76" style="position: absolute; right: 14px; top: -8px"><g stroke="#111114" stroke-width="2.5" stroke-linejoin="round"><path d="M46 34L10 58L22 74L62 44Z" fill="#1D4ED8"></path><path d="M48 44L86 75L98 60L64 32Z" fill="#1D4ED8"></path><path d="M19 52L31 67L22 74L10 58Z" fill="#FFFFFF"></path><path d="M77 68L90 53L98 60L86 75Z" fill="#FFFFFF"></path><path d="M38 12Q55 4 72 12Q80 28 72 44Q55 52 38 44Q30 28 38 12Z" fill="#1D4ED8"></path><path d="M37 34Q54 32 70 13" fill="none"></path></g></svg></div>
+    <ul style="margin: 0; padding: 38px 20px 24px; list-style: none; display: flex; flex-direction: column; gap: 12px; font: 500 16px/1.45 'Barlow', sans-serif"><li style="display: flex; gap: 10px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" style="flex: none; margin-top: 5px"><path d="M4 0H14L10 14H0Z" fill="#E3261B"></path></svg><span>Tant que d3 n'est pas joué, les Noirs ne savent pas si tu vises la KIA, un Réti avec c4 ou autre chose.</span></li><li style="display: flex; gap: 10px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" style="flex: none; margin-top: 5px"><path d="M4 0H14L10 14H0Z" fill="#E3261B"></path></svg><span>Chaque coup d'attente utile (roque, Te1…) les oblige à se découvrir en premier.</span></li><li style="display: flex; gap: 10px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" style="flex: none; margin-top: 5px"><path d="M4 0H14L10 14H0Z" fill="#E3261B"></path></svg><span>[Variantes et nuances de Paul à compléter]</span></li></ul>
+    <div style="position: relative; flex: none; height: 44px; box-sizing: border-box; border-top: 2.5px solid #111114; border-bottom: 2.5px solid #111114; background: #111114; color: #FFFFFF"><h2 style="margin: 0; padding-left: 16px; font: italic 900 26px/38px 'Barlow Condensed', sans-serif; text-transform: uppercase">Et alors ?</h2><svg aria-hidden="true" width="110" height="76" viewBox="0 0 110 76" style="position: absolute; right: 14px; top: -8px"><g stroke="#8A8A93" stroke-width="2.5" stroke-linejoin="round"><path d="M46 34L10 58L22 74L62 44Z" fill="#111114"></path><path d="M48 44L86 75L98 60L64 32Z" fill="#111114"></path><path d="M19 52L31 67L22 74L10 58Z" fill="#E3261B"></path><path d="M77 68L90 53L98 60L86 75Z" fill="#E3261B"></path><path d="M38 12Q55 4 72 12Q80 28 72 44Q55 52 38 44Q30 28 38 12Z" fill="#111114"></path><path d="M37 34Q54 32 70 13" fill="none"></path></g></svg></div>
+    <p style="margin: 0; padding: 38px 20px 28px; background: #FFD422; font: italic 600 18px/1.4 'Barlow', sans-serif">« Les jeunes qui annoncent leurs vacances sur les réseaux, ils rentrent et la maison est vide. d3 trop tôt, c'est pareil : tu donnes ton adresse.&nbsp;»</p>
+  </div>
+
+  <nav aria-label="Navigation" style="margin-top: auto; border-top: 2.5px solid #111114; background: #FFFFFF; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+    <a href="AccueilKia.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #111114">Accueil</a>
+    <a href="KiaFiches.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #111114">Positions</a>
+    <a href="KiaExplorer.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #E3261B">Explorer</a>
+    <a href="KiaMesParties.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #111114">Mes parties</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1379}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      arrows: [['d2', 'd4'], ['b2', 'b3'], ['c2', 'c4'], ['d2', 'd3']].map(([from, to]) => ({ from, to, color: '#E3261B', label: to }))
+    };
+  }
+}
+</script>
+</body>
+</html>

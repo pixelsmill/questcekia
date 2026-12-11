@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Paul, mes positions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800;1,900&amp;family=Barlow:ital,wght@0,400;0,500;0,700;1,600;1,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+html,body,.sans-barre{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.sans-barre::-webkit-scrollbar{display:none}
+a{color:#111114;text-decoration:none}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; min-height: 859px; box-sizing: border-box; background: #FFD422; color: #111114; font-family: 'Barlow', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="position: relative; height: 152px; flex: none">
+    <svg aria-hidden="true" width="390" height="156" viewBox="0 0 390 156" style="position: absolute; left: 0; top: 0"><path d="M0 0H390V68L0 132Z" fill="#1D4ED8"></path><path d="M0 132L390 68V80L0 144Z" fill="#111114"></path></svg>
+    <span style="position: absolute; left: 16px; top: 8px; height: 44px; display: flex; align-items: center; gap: 8px; font: italic 900 24px 'Barlow Condensed', sans-serif; text-transform: uppercase; color: #FFFFFF">L'atelier</span>
+    <h1 style="position: absolute; left: 20px; top: 66px; margin: 0; transform: rotate(-9.3deg); transform-origin: 0 100%; font: italic 900 52px/56px 'Barlow Condensed', sans-serif; text-transform: uppercase; color: #FFFFFF; white-space: nowrap">Mes positions</h1>
+    
+  </div>
+  <div role="group" aria-label="Choix de la liste" style="flex: none; margin: 12px 16px 0; height: 50px; box-sizing: border-box; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 3px solid #111114">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+      <button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="padding: 0; border: none; background: {{t.bg}}; color: {{t.ink}}; font: italic 900 18px 'Barlow Condensed', sans-serif; cursor: pointer">{{t.label}}</button>
+    </sc-for>
+  </div>
+
+  <div style="padding: 20px 16px 12px; display: flex; flex-direction: column">
+    <sc-for list="{{list}}" as="f" hint-placeholder-count="3">
+      <a href="KiaPaulRelire.dc.html" style="display: flex; gap: 14px; align-items: center; padding: 14px 0 16px; border-top: 5px solid #111114">
+        <dc-import name="Board" fen="{{ f.fen }}" size="{{ 88 }}" light="#FFFFFF" dark="#7FA5F5" label="{{ f.title }}" hint-size="92px,92px"></dc-import>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <span style="font: {{f.font}}; color: #E3261B">{{f.top}}</span>
+          <span style="font: italic 900 20px/1.2 'Barlow Condensed', sans-serif; text-transform: uppercase">{{f.title}}</span>
+          <span style="font: 400 16px/1.3 'Barlow', sans-serif">{{f.note}}</span>
+        </span>
+        <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E3261B" stroke-width="3.4" style="flex: none"><path d="M2 12H21M13 4L21 12L13 20"></path></svg>
+      </a>
+    </sc-for>
+    <p style="margin: 0; padding: 14px 0; border-top: 5px solid #111114; font: 700 18px/1.3 'Barlow', sans-serif">{{reste}}</p>
+  </div>
+
+  <nav aria-label="Navigation de Paul" style="margin-top: auto; border-top: 2.5px solid #111114; background: #FFFFFF; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+    <a href="KiaPaul.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #111114">À trier</a>
+    <a href="KiaPaulExplorer.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #111114">Explorer</a>
+    <a href="KiaPaulPositions.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #E3261B">Mes positions</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":859}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'b' };
+  }
+  renderVals() {
+    const { tab } = this.state;
+    const tabs = [['a', 'Pas finies · 2'], ['b', 'Publiées · 40']].map(([id, label]) => ({
+      label, on: tab === id,
+      bg: tab === id ? '#111114' : '#FFD422', ink: tab === id ? '#FFFFFF' : '#111114',
+      pick: () => this.setState({ tab: id })
+    }));
+    const list = (tab === 'a' ? [
+      { top: 'Racontée hier · 0:47', title: '[Titre proposé]', note: 'À relire', fen: 'r1bq1rk1/pp2bppp/2n1pn2/2pp4/4P3/3P1NP1/PPPN1PBP/R1BQ1RK1' },
+      { top: 'Racontée le 2 déc. · 1:12', title: '[Titre proposé]', note: 'Un coup à vérifier', fen: 'r1bqkbnr/pp2pppp/2np4/2p5/4P3/3P1NP1/PPP2P1P/RNBQKB1R' }
+    ] : [
+      { top: '08', title: 'Ils ont ton adresse', note: 'Vue dans 7 parties', fen: 'r1bqkb1r/pp2pppp/2n2n2/2pp4/8/3P1NP1/PPP1PPBP/RNBQ1RK1' },
+      { top: '07', title: 'Ne donne pas ton adresse', note: 'Vue dans 12 parties', fen: 'r1bqkb1r/pp2pppp/2n2n2/2pp4/8/5NP1/PPPPPPBP/RNBQ1RK1' },
+      { top: '06', title: '[Titre de la position]', note: 'Vue dans [x] parties', fen: 'r1bq1rk1/pp2bppp/2n1pn2/2pp4/4P3/3P1NP1/PPPN1PBP/R1BQ1RK1' },
+      { top: '05', title: '[Titre de la position]', note: 'Vue dans [x] parties', fen: 'r1bqkbnr/pp2pppp/2np4/2p5/4P3/3P1NP1/PPP2P1P/RNBQKB1R' }
+    ]).map((f) => ({ ...f, font: tab === 'a' ? "700 15px/1.3 'Barlow', sans-serif" : "italic 900 34px/34px 'Barlow Condensed', sans-serif" }));
+    return { tabs, list, reste: tab === 'a' ? 'Touche, relis, publie. Rien ne presse.' : '+ 36 autres positions' };
+  }
+}
+</script>
+</body>
+</html>

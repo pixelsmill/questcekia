@@ -1,0 +1,66 @@
+# Qu'est-ce KIA ? — notes de conception
+
+**Vocabulaire (08/12/2026) :** à l'écran, on ne dit plus « fiche » mais « position » ou « position commentée ». Les notes ci-dessous disent encore « fiche ».
+
+## Le dernier bloc d'une fiche : titre libre (piste du 08/12/2026)
+
+Une fiche a trois blocs : « Le réflexe », « Comprendre », puis un bloc au ton différent.
+
+**Ce qu'est ce troisième bloc** : toujours quelque chose de rigolo ou de marquant. Émotionnel, imagé, drôle ou décalé.
+Ni un réflexe, ni quelque chose à comprendre.
+
+**Son titre peut changer à chaque fiche.** Il se choisit à deux moments :
+- quand Paul rédige : il prend un titre dans la liste ou écrit le sien ;
+- quand l'IA trie ce que Paul a raconté à l'oral : elle propose un titre, Paul garde ou change.
+
+**Titres à disposition :**
+
+| Titre | Quand il va bien |
+|---|---|
+| Rien à voir | une histoire décalée, qui a en fait tout à voir |
+| Autrement dit | passe partout |
+| Bref | une phrase courte qui claque |
+| C'est comme… | une comparaison |
+| Et là, tu retiens | une formule à garder en tête |
+| Dans la vraie vie | une anecdote du quotidien |
+| Comme dit Paul | une formule bien à lui |
+| Paul raconte | un récit plus long |
+| L'histoire | un récit, titre neutre |
+| Pour t'en souvenir | neutre, dit à quoi ça sert |
+| L'image | une image forte, titre neutre |
+
+**Registre provoc, le ton de l'appli** (« Et alors ? » est sur la fiche N°07 en maquette) :
+Et alors ? · Ça te dérange ? · Tu disais ? · T'es sûr de toi, là ? · Vas-y, joue-le, pour voir · T'as un problème ? ·
+Tu vas dire quoi ? · Bravo, champion · T'as cru quoi ? · On t'a rien demandé · Qui t'a appris ça ?
+
+**Jeux de mots en KIA** : Y a KIA demander · KIA dit ça ? · KIA peur ? · KIA laissé la porte ouverte ?
+
+**Registre Gaston / Sammy** (clins d'œil, pas un nom de rubrique) : M'enfin ! · Rogntudjuu ! · J'ai eu une idée… ·
+Bof, d3… · Sapristi, Scooby ! · On devrait pas se séparer · Moi, j'y vais pas · Y a quelqu'un ?
+
+Limite proposée : on chambre le coup, jamais le joueur.
+
+**« La mémoire de Paul » est écarté.** Toute la fiche vient de Paul : mettre son nom sur un seul bloc embrouille.
+« Comme dit Paul » et « Paul raconte » ont le même défaut, à garder en second choix.
+
+## Idées proposées, pas encore décidées
+
+- Paul signe toute la fiche une seule fois, dans le bandeau : « FICHE N°07 · PAR PAUL » à la place de « KIA · BLANCS ».
+- Le lecteur audio (la voix de Paul) remonte sous l'échiquier, puisqu'il raconte toute la fiche.
+
+## Le cœur du projet : ranger ce que Paul raconte (réflexion du 08/12/2026, rien de décidé)
+
+Le défi, dit par Hubert : construire une connaissance organisée et pédagogique à partir de multiples discours qui ne
+rentrent pas dans les cases.
+
+- **Le problème** : parler d'une seule position est sans doute impossible. Paul part sur la suite, sur d'autres
+  positions, sur des principes. « Une position = un enregistrement = une carte » ne tient pas.
+- **Piste** : séparer ce que Paul dit (enregistrement entier, toujours conservé) de ce que les joueurs lisent (cartes).
+- **Ce qui peut sortir d'un enregistrement** (déduit, à vérifier) : une idée forte (carte), une suite à jouer
+  (« Et si… ? »), un principe valable dans plusieurs positions, une image ou une histoire, un début d'idée pour plus tard.
+- **Garde-fous proposés** : une carte à la fois ; seul « Le réflexe » est obligatoire ; dans le doute, on demande à Paul.
+- **Crainte sur l'écran « Rejouer une partie »** : Paul doit commenter des positions, pas des parties. Décidé le
+  08/12 : écrans « Les parties » et « Rejouer une partie » supprimés. Proposé, pas encore validé : demander au joueur
+  « C'est où, ton problème ? ».
+- **Prochaine étape proposée** : enregistrer Paul sur deux ou trois positions, sans consigne, juste « tu vas faire quoi, là ? »,
+  et partir de la transcription. Ne plus toucher à ses écrans avant.

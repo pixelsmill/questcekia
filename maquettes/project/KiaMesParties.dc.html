@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mes parties</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800;1,900&amp;family=Barlow:ital,wght@0,400;0,500;0,700;1,600;1,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+html,body,.sans-barre{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.sans-barre::-webkit-scrollbar{display:none}
+a{color:#111114;text-decoration:none}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; min-height: 938px; box-sizing: border-box; background: #FFD422; color: #111114; font-family: 'Barlow', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="position: relative; height: 232px; flex: none">
+    <svg aria-hidden="true" width="390" height="156" viewBox="0 0 390 156" style="position: absolute; left: 0; top: 0"><path d="M0 0H390V68L0 132Z" fill="#1D4ED8"></path><path d="M0 132L390 68V80L0 144Z" fill="#111114"></path></svg>
+    <span style="position: absolute; left: 16px; top: 8px; height: 44px; display: flex; align-items: center; gap: 8px; font: italic 900 24px 'Barlow Condensed', sans-serif; text-transform: uppercase; color: #FFFFFF"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><rect x="4" y="11" width="16" height="11" fill="#FFFFFF"></rect><path d="M7.500 12V7.500a4.500 4.500 0 0 1 9 0V12"></path></svg>Toi et Paul</span>
+    <h1 style="position: absolute; left: 20px; top: 66px; margin: 0; transform: rotate(-9.3deg); transform-origin: 0 100%; font: italic 900 52px/56px 'Barlow Condensed', sans-serif; text-transform: uppercase; color: #FFFFFF; white-space: nowrap">Mes parties</h1>
+    <p style="position: absolute; left: 16px; right: 12px; top: 154px; margin: 0; font: 500 16px/21px 'Barlow', sans-serif">Personne d'autre ne voit tes parties. Paul, si : quand une position revient chez plusieurs joueurs, il peut la commenter.</p>
+  </div>
+  <a href="KiaMesParties.dc.html" style="margin: 0 16px 24px; height: 60px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 10px; border: none; background: #111114; color: #FFFFFF; font: italic 900 22px 'Barlow Condensed', sans-serif; text-transform: uppercase; cursor: pointer; justify-content: space-between">Partager une partie<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" style="flex: none"><path d="M2 12H21M13 4L21 12L13 20"></path></svg></a>
+
+  <div style="padding: 0 16px 12px; display: flex; flex-direction: column">
+    <sc-for list="{{games}}" as="g" hint-placeholder-count="4">
+      <a href="KiaExplorerFiche.dc.html" style="display: flex; gap: 14px; padding: 14px 0 18px; border-top: 5px solid #111114">
+        <dc-import name="Board" fen="{{ g.fen }}" size="{{ 96 }}" light="#FFFFFF" dark="#7FA5F5" label="{{ g.alt }}" hint-size="100px,100px"></dc-import>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <span style="display: flex; align-items: baseline; gap: 10px; font: 700 17px 'Barlow', sans-serif"><span style="font: italic 900 34px/36px 'Barlow Condensed', sans-serif; color: {{g.ink}}">{{g.result}}</span>contre {{g.opponent}}</span>
+          <span style="font: 400 14px/1.35 'Barlow', sans-serif; color: #3A3A40">{{g.meta}}</span>
+          <span style="font: {{g.weight}} 16px/1.3 'Barlow', sans-serif">{{g.note}}</span>
+        </span>
+      </a>
+    </sc-for>
+  </div>
+
+  <nav aria-label="Navigation" style="margin-top: auto; border-top: 2.5px solid #111114; background: #FFFFFF; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+    <a href="AccueilKia.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #111114">Accueil</a>
+    <a href="KiaFiches.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #111114">Positions</a>
+    <a href="KiaExplorer.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #111114">Explorer</a>
+    <a href="KiaMesParties.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #E3261B">Mes parties</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":938}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      games: [
+        { result: '0-1', ink: '#E3261B', weight: 700, opponent: '[pseudo]', meta: 'Lichess · 2 déc. · 34 coups', note: 'Passe par la position 07, Ne donne pas ton adresse', fen: 'r1bqkb1r/pp2pppp/2n2n2/2pp4/8/5NP1/PPPPPPBP/RNBQ1RK1', alt: 'Position clé de la partie' },
+        { result: '1-0', ink: '#111114', weight: 400, opponent: '[pseudo]', meta: 'Chess.com · 29 nov. · 41 coups', note: 'Position encore rare : Paul la verra si elle revient', fen: 'r1bq1rk1/pp2bppp/2n1pn2/2pp4/4P3/3P1NP1/PPPN1PBP/R1BQ1RK1', alt: 'Position clé de la partie' },
+        { result: '½', ink: '#111114', weight: 400, opponent: '[pseudo]', meta: 'Lichess · 27 nov. · 58 coups', note: 'Pas de KIA dans cette partie', fen: 'rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R', alt: 'Position de sortie de l’ouverture' },
+        { result: '0-1', ink: '#E3261B', weight: 700, opponent: '[pseudo]', meta: 'Chess.com · 20 nov. · 27 coups', note: 'Passe par la position 05, [Titre de la position]', fen: 'r1bqkbnr/pp2pppp/2np4/2p5/4P3/3P1NP1/PPP2P1P/RNBQKB1R', alt: 'Position clé de la partie' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

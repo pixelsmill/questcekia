@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Hors sujet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&amp;family=DM+Sans:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+html,body,.sans-barre{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.sans-barre::-webkit-scrollbar{display:none}
+a{color:#1B1A2E;text-decoration:none}a:hover{color:#E8442E}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 794px; box-sizing: border-box; background: #F4ECD8; font-family: 'DM Sans', sans-serif; color: #1B1A2E; display: flex; flex-direction: column">
+
+  <header style="padding: 20px 24px 16px; display: flex; flex-direction: column; gap: 4px">
+    <span style="font: 700 12px 'Space Mono', monospace; letter-spacing: 1px; color: #4A4860">EXPLORER</span>
+    <h1 style="margin: 0; font: 400 24px/1.1 'Bungee', sans-serif">À toi de choisir</h1>
+  </header>
+
+  <div style="flex: none; height: 165px; margin: 0 16px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px">
+    <strong style="transform: rotate(-6deg); padding: 4px; border: 4px solid #E8442E; border-radius: 12px"><span style="display: block; padding: 8px 14px; border: 1.5px solid #E8442E; border-radius: 6px; font: 400 38px/1 'Bungee', sans-serif; color: #E8442E; white-space: nowrap">Hors sujet</span></strong>
+    <span style="font: 500 17px/26px 'DM Sans', sans-serif">5.d4 ? C'est plus de la KIA.</span>
+  </div>
+
+  <div style="flex: none; padding: 0 16px">
+  <div style="display: flex; justify-content: center; padding: 4px 0 10px 0">
+    <div style="flex: none; width: 358px; height: 358px; box-sizing: border-box; border: 3px solid #1B1A2E; overflow: hidden; box-shadow: 6px 6px 0 #1B1A2E"><div style="margin: -2px"><dc-import name="Board" size="{{ 352 }}" fen="r1bqkb1r/pp2pppp/2n2n2/2pp4/3P4/5NP1/PPP1PPBP/RNBQ1RK1" light="#E4DFD3" dark="#A8A59E" label="Position après 5.d4, hors sujet, pièces bloquées" hint-size="356px,356px"></dc-import></div></div>
+  </div>
+  </div>
+
+  <div style="padding: 0 16px; display: flex; flex-direction: column; gap: 4px">
+    <div style="display: flex; align-items: center">
+      <a href="ExplorerFiche.dc.html" aria-label="Coup précédent" style="flex: none; width: 32px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: flex-start; border: none; background: none; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B1A2E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+      <div class="sans-barre" style="flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap">
+        <div style="width: max-content; margin: 0 auto; display: flex; gap: 6px; font: 500 14px/20px 'DM Sans', sans-serif; color: #4A4860">
+          <span>1.Cf3 d5</span>
+          <span>2.g3 Cf6</span>
+          <span>3.Fg2 c5</span>
+          <span>4.O-O Cc6</span>
+          <strong style="font-weight: 700; color: #C4321F; text-decoration: line-through">5.d4</strong>
+        </div>
+      </div>
+      <button type="button" disabled aria-label="Coup suivant" style="flex: none; width: 32px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: flex-end; border: none; background: none; cursor: pointer; opacity: 0.3"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B1A2E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
+    </div>
+    <a href="ExplorerFiche.dc.html" style="height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 10px; border: 1.5px solid #1B1A2E; border-radius: 8px; background: #FFF8E8; font: 700 16px 'DM Sans', sans-serif">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B1A2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
+      Essaye autre chose
+    </a>
+  </div>
+
+  <nav aria-label="Navigation" style="margin-top: auto; border-top: 1.5px solid #1B1A2E; background: #FFF8E8; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+    <a href="Accueil.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif">Accueil</a>
+    <a href="Fiches.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif">Positions</a>
+    <a href="Explorer.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif; color: #E8442E">Explorer</a>
+    <a href="MesParties.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif">Mes parties</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":794}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

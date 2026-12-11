@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Paul, relire et publier</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=PT+Mono&amp;family=PT+Sans:ital,wght@0,400;0,700;1,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+html,body,.sans-barre{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.sans-barre::-webkit-scrollbar{display:none}
+a{color:#171412;text-decoration:none}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; min-height: 1749px; box-sizing: border-box; background: #ECE3CE; color: #171412; font-family: 'PT Sans', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="position: relative; height: 214px; flex: none">
+    <svg aria-hidden="true" width="390" height="156" viewBox="0 0 390 156" style="position: absolute; left: 0; top: 0"><path d="M0 88L390 6V68L0 150Z" fill="#CF2318"></path></svg>
+    <a href="SovRaconter.dc.html" style="position: absolute; left: 16px; top: 8px; height: 44px; display: flex; align-items: center; gap: 8px; font: 700 20px 'Oswald', sans-serif; text-transform: uppercase">&lt; Retour</a>
+    <h1 style="position: absolute; left: 26px; top: 86px; margin: 0; transform: rotate(-11.9deg); transform-origin: 0 100%; font: 700 30px/56px 'Oswald', sans-serif; text-transform: uppercase; color: #FFF9EA; white-space: nowrap">Voilà ce que j'ai compris</h1>
+    <p style="position: absolute; left: 16px; right: 12px; top: 154px; margin: 0; font: 400 16px/21px 'PT Sans', sans-serif">Les joueurs verront ça. Un truc cloche ? Touche-le et redis-le.</p>
+  </div>
+
+  <sc-if value="{{doute}}" hint-placeholder-val="{{ true }}">
+  <section style="margin-bottom: 24px; padding: 18px 16px; background: #171412; color: #ECE3CE; display: flex; flex-direction: column; gap: 14px">
+    <span style="font: 400 18px/1.38 'PT Sans', sans-serif">Tu as dit « le fou en é trois ». Il ne peut pas y aller. C'était le pion, <strong>e3</strong> ?</span>
+    <span style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <button type="button" onClick="{{regle}}" style="height: 50px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 10px; border: none; background: #CF2318; color: #FFF9EA; font: 700 18px 'Oswald', sans-serif; text-transform: none; cursor: pointer">OUI, e3</button>
+      <button type="button" onClick="{{regle}}" style="height: 50px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 10px; border: none; background: #ECE3CE; color: #171412; font: 700 18px 'Oswald', sans-serif; text-transform: uppercase; cursor: pointer">Laisse tomber</button>
+    </span>
+  </section>
+  </sc-if>
+
+  <section style="margin: 0 16px; padding: 12px 0 16px; border-top: 8px solid #171412"><span style="display: block; font: 400 14px/20px 'PT Mono', monospace">Fiche 07</span><button type="button" onClick="{{titre.pick}}" aria-label="Redire ce texte" style="width: 100%; padding: 0; border: none; background: none; color: inherit; text-align: left; display: flex; gap: 12px; align-items: center; cursor: pointer"><span style="flex: 1; min-width: 0; font: 700 34px/1.12 'Oswald', sans-serif; text-transform: uppercase">{{titre.text}}</span><span style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: {{titre.dot}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFF9EA" stroke-width="2.6" style="flex: none"><rect x="8.5" y="1" width="7" height="13" rx="3.5" fill="#FFF9EA" stroke="none"></rect><path d="M4.500 10.500a7.500 7.500 0 0 0 15 0M12 18V23"></path></svg></span></button>
+    <div style="margin-top: 14px; display: flex; justify-content: center"><dc-import name="Board" size="{{ 216 }}" fen="r1bqkb1r/pp2pppp/2n2n2/2pp4/8/5NP1/PPPPPPBP/RNBQ1RK1" light="#F6F0E0" dark="#B5A98F" label="Fiche 07" hint-size="220px,220px"></dc-import></div></section>
+  <section style="margin: 0 16px; padding: 16px 0 20px; border-top: 2px solid #171412; display: flex; gap: 8px"><span aria-hidden="true" style="flex: none; width: 60px; font: 700 84px/72px 'Oswald', sans-serif; color: #CF2318">1</span><div style="flex: 1"><h2 style="margin: 0 0 8px; font: 700 22px/1.1 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 1px; color: #171412">Le réflexe</h2><button type="button" onClick="{{reflexe.pick}}" aria-label="Redire ce texte" style="width: 100%; padding: 0; border: none; background: none; color: inherit; text-align: left; display: flex; gap: 12px; align-items: center; cursor: pointer"><span style="flex: 1; min-width: 0; font: 700 18px/1.35 'PT Sans', sans-serif">{{reflexe.text}}</span><span style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: {{reflexe.dot}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFF9EA" stroke-width="2.6" style="flex: none"><rect x="8.5" y="1" width="7" height="13" rx="3.5" fill="#FFF9EA" stroke="none"></rect><path d="M4.500 10.500a7.500 7.500 0 0 0 15 0M12 18V23"></path></svg></span></button></div></section>
+  <section style="margin: 0 16px; padding: 16px 0 24px; border-top: 2px solid #171412; display: flex; gap: 8px"><span aria-hidden="true" style="flex: none; width: 60px; font: 700 84px/72px 'Oswald', sans-serif; color: #CF2318">2</span><div style="flex: 1"><h2 style="margin: 0 0 8px; font: 700 22px/1.1 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 1px; color: #171412">Comprendre</h2><button type="button" onClick="{{comprendre.pick}}" aria-label="Redire ce texte" style="width: 100%; padding: 0; border: none; background: none; color: inherit; text-align: left; display: flex; gap: 12px; align-items: center; cursor: pointer"><span style="flex: 1; min-width: 0; font: 400 16px/1.4 'PT Sans', sans-serif">{{comprendre.text}}</span><span style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: {{comprendre.dot}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFF9EA" stroke-width="2.6" style="flex: none"><rect x="8.5" y="1" width="7" height="13" rx="3.5" fill="#FFF9EA" stroke="none"></rect><path d="M4.500 10.500a7.500 7.500 0 0 0 15 0M12 18V23"></path></svg></span></button></div></section>
+  <section style="position: relative; padding: 52px 16px 28px; background: #CF2318; color: #FFF9EA; display: flex; gap: 8px"><svg aria-hidden="true" width="390" height="40" viewBox="0 0 390 40" style="position: absolute; left: 0; top: -1px"><path d="M0 0H390L0 40Z" fill="#ECE3CE"></path></svg><span aria-hidden="true" style="flex: none; width: 60px; font: 700 84px/72px 'Oswald', sans-serif; color: #171412">3</span><div style="flex: 1"><h2 style="margin: 0 0 8px; font: 700 22px/1.1 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 1px; color: #FFF9EA">{{bloc}}</h2><button type="button" onClick="{{histoire.pick}}" aria-label="Redire ce texte" style="width: 100%; padding: 0; border: none; background: none; color: inherit; text-align: left; display: flex; gap: 12px; align-items: center; cursor: pointer"><span style="flex: 1; min-width: 0; font: italic 700 17px/1.4 'PT Sans', sans-serif">{{histoire.text}}</span><span style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: {{histoire.dot}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFF9EA" stroke-width="2.6" style="flex: none"><rect x="8.5" y="1" width="7" height="13" rx="3.5" fill="#FFF9EA" stroke="none"></rect><path d="M4.500 10.500a7.500 7.500 0 0 0 15 0M12 18V23"></path></svg></span></button><button type="button" onClick="{{autre}}" style="height: 44px; padding: 0; border: none; background: none; color: #FFF9EA; font: 700 16px 'PT Sans', sans-serif; text-decoration: underline; cursor: pointer">Un autre titre</button></div></section>
+
+  <h2 style="margin: 28px 16px 4px; font: 700 26px/1.15 'Oswald', sans-serif; text-transform: uppercase">Tu vas faire quoi ?</h2>
+  <p style="margin: 0 16px 12px; font: 400 16px/1.4 'PT Sans', sans-serif">Les coups dont tu as parlé.</p>
+  <div style="margin: 0 16px 10px; padding: 8px 10px 8px 8px; border: 2px solid #171412; border-radius: 8px; background: #F6F0E0; display: flex; align-items: center; gap: 12px"><span style="flex: none; width: 72px; display: flex; gap: 4px; align-items: center; font: 700 24px/30px 'Oswald', sans-serif"><img src="/_blob/d7a1ab8bea701ad3f4324259703677c0" alt="" style="width: 34px; height: 34px">c4</span><button type="button" onClick="{{coupc4.pick}}" aria-label="Redire ce texte" style="width: 100%; padding: 0; border: none; background: none; color: inherit; text-align: left; display: flex; gap: 12px; align-items: center; cursor: pointer; flex: 1; min-width: 0"><span style="flex: 1; min-width: 0; font: 700 16px/1.25 'PT Sans', sans-serif">{{coupc4.text}}</span><span style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: {{coupc4.dot}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFF9EA" stroke-width="2.6" style="flex: none"><rect x="8.5" y="1" width="7" height="13" rx="3.5" fill="#FFF9EA" stroke="none"></rect><path d="M4.500 10.500a7.500 7.500 0 0 0 15 0M12 18V23"></path></svg></span></button></div>
+  <div style="margin: 0 16px 10px; padding: 8px 10px 8px 8px; border: 2px solid #171412; border-radius: 8px; background: #F6F0E0; display: flex; align-items: center; gap: 12px"><span style="flex: none; width: 72px; display: flex; gap: 4px; align-items: center; font: 700 24px/30px 'Oswald', sans-serif"><img src="/_blob/d7a1ab8bea701ad3f4324259703677c0" alt="" style="width: 34px; height: 34px">d3</span><button type="button" onClick="{{coupd3.pick}}" aria-label="Redire ce texte" style="width: 100%; padding: 0; border: none; background: none; color: inherit; text-align: left; display: flex; gap: 12px; align-items: center; cursor: pointer; flex: 1; min-width: 0"><span style="flex: 1; min-width: 0; font: 700 16px/1.25 'PT Sans', sans-serif">{{coupd3.text}}</span><span style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: {{coupd3.dot}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFF9EA" stroke-width="2.6" style="flex: none"><rect x="8.5" y="1" width="7" height="13" rx="3.5" fill="#FFF9EA" stroke="none"></rect><path d="M4.500 10.500a7.500 7.500 0 0 0 15 0M12 18V23"></path></svg></span></button></div>
+
+  <div style="margin: 14px 16px 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+    <a href="SovPaulPositions.dc.html" style="grid-column: 1 / -1; height: 72px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 10px; border: none; background: #CF2318; color: #FFF9EA; font: 700 32px 'Oswald', sans-serif; text-transform: uppercase; cursor: pointer">Publier</a>
+    <a href="SovPaulPositions.dc.html" style="height: 50px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 3px solid #171412; background: #F6F0E0; color: #171412; font: 700 18px 'Oswald', sans-serif; text-transform: uppercase; cursor: pointer">Plus tard</a>
+    <a href="SovRaconter.dc.html" style="height: 50px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 3px solid #171412; background: #F6F0E0; color: #171412; font: 700 18px 'Oswald', sans-serif; text-transform: uppercase; cursor: pointer">Tout reprendre</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1749}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { edit: '', doute: true, bloc: 0 };
+  }
+  renderVals() {
+    const { edit, doute, bloc } = this.state;
+    const titres = ['Et alors ?', 'Ça te dérange ?', 'Dans la vraie vie', "Y a quelqu'un ?"];
+    const textes = {
+      titre: 'Ne donne pas ton adresse',
+      reflexe: "Avant de jouer d3, demande-toi : qu'est-ce que mon adversaire apprend de ce coup ?",
+      comprendre: "Tant que d3 n'est pas joué, les Noirs ne savent pas ce que tu vises. S'ils jouent e5, tu peux penser à Te1.",
+      histoire: "« Les jeunes qui annoncent leurs vacances sur les réseaux, ils rentrent et la maison est vide. d3 trop tôt, c'est pareil. »",
+      coupc4: 'Garder le flou, frapper au centre',
+      coupd3: "Tranquille, j'installe la maison"
+    };
+    const parts = Object.fromEntries(Object.entries(textes).map(([k, text]) => [k, {
+      text: edit === k ? "Je t'écoute…" : text,
+      dot: edit === k ? (k === 'histoire' ? '#A8190F' : '#CF2318') : '#171412',
+      pick: () => this.setState({ edit: edit === k ? '' : k })
+    }]));
+    return {
+      ...parts, doute, bloc: titres[bloc],
+      regle: () => this.setState({ doute: false }),
+      autre: () => this.setState({ bloc: (bloc + 1) % titres.length })
+    };
+  }
+}
+</script>
+</body>
+</html>

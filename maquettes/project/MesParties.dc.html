@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mes parties</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&amp;family=DM+Sans:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1B1A2E;text-decoration:none}a:hover{color:#E8442E}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1080px; box-sizing: border-box; background: #F4ECD8; font-family: 'DM Sans', sans-serif; color: #1B1A2E; display: flex; flex-direction: column">
+
+  <header style="padding: 20px 24px 6px; display: flex; flex-direction: column; gap: 4px">
+    <span style="display: flex; align-items: center; gap: 6px; font: 700 12px 'Space Mono', monospace; letter-spacing: 1px; color: #4A4860">
+      <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4A4860" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+      PRIVÉ · TOI ET PAUL
+    </span>
+    <h1 style="margin: 0; font: 400 26px/1.1 'Bungee', sans-serif">Mes parties</h1>
+  </header>
+
+  <p style="margin: 10px 24px 16px; font: 400 14px/1.45 'DM Sans', sans-serif; color: #4A4860">Personne d'autre ne voit tes parties. Paul, si : quand une position revient chez plusieurs joueurs, il peut la commenter.</p>
+
+  <a href="MesParties.dc.html" style="margin: 0 16px; display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; background: #1B1A2E; color: #FFF8E8; border-radius: 8px; font: 700 15px 'DM Sans', sans-serif">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFF8E8" stroke-width="2.4" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"></path></svg>
+    Partager une partie
+  </a>
+
+  <div style="padding: 24px 16px 28px; display: flex; flex-direction: column; gap: 12px">
+    <sc-for list="{{games}}" as="g" hint-placeholder-count="4">
+      <a href="ExplorerFiche.dc.html" style="display: flex; gap: 12px; padding: 12px; background: #FFF8E8; border: 1.5px solid #1B1A2E; border-radius: 8px">
+        <dc-import name="Board" fen="{{ g.fen }}" size="{{ 76 }}" label="{{ g.alt }}" hint-size="80px,80px"></dc-import>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+          <span style="display: flex; align-items: center; gap: 8px">
+            <span style="font: 700 12px 'Space Mono', monospace; background: {{g.resBg}}; color: {{g.resInk}}; padding: 2px 6px; border-radius: 4px">{{g.result}}</span>
+            <span style="font: 700 14px 'DM Sans', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">contre {{g.opponent}}</span>
+          </span>
+          <span style="font: 400 12px 'Space Mono', monospace; color: #4A4860">{{g.meta}}</span>
+          <span style="font: 500 13px/1.35 'DM Sans', sans-serif; color: {{g.noteInk}}">{{g.note}}</span>
+        </span>
+      </a>
+    </sc-for>
+  </div>
+
+  <nav aria-label="Navigation" style="margin-top: auto; border-top: 1.5px solid #1B1A2E; background: #FFF8E8; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+    <a href="Accueil.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif">Accueil</a>
+    <a href="Fiches.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif">Positions</a>
+    <a href="Explorer.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif">Explorer</a>
+    <a href="MesParties.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif; color: #E8442E">Mes parties</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const res = {
+      win: { result: '1-0', resBg: '#1F8A8A', resInk: '#FFF8E8' },
+      loss: { result: '0-1', resBg: '#E8442E', resInk: '#FFF8E8' },
+      draw: { result: '½', resBg: '#F2B135', resInk: '#1B1A2E' }
+    };
+    return {
+      games: [
+        { ...res.loss, opponent: '[pseudo]', meta: 'Lichess · 2 déc. · 34 coups', note: 'Passe par la position N°07 · Ne donne pas ton adresse', noteInk: '#1B1A2E', fen: 'r1bqkb1r/pp2pppp/2n2n2/2pp4/8/5NP1/PPPPPPBP/RNBQ1RK1', alt: 'Position clé de la partie' },
+        { ...res.win, opponent: '[pseudo]', meta: 'Chess.com · 29 nov. · 41 coups', note: 'Position encore rare : Paul la verra si elle revient', noteInk: '#4A4860', fen: 'r1bq1rk1/pp2bppp/2n1pn2/2pp4/4P3/3P1NP1/PPPN1PBP/R1BQ1RK1', alt: 'Position clé de la partie' },
+        { ...res.draw, opponent: '[pseudo]', meta: 'Lichess · 27 nov. · 58 coups', note: 'Pas de KIA dans cette partie', noteInk: '#4A4860', fen: 'rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R', alt: 'Position de sortie de l’ouverture' },
+        { ...res.loss, opponent: '[pseudo]', meta: 'Chess.com · 20 nov. · 27 coups', note: 'Passe par la position N°05 · [Titre de la position]', noteInk: '#1B1A2E', fen: 'r1bqkbnr/pp2pppp/2np4/2p5/4P3/3P1NP1/PPP2P1P/RNBQKB1R', alt: 'Position clé de la partie' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

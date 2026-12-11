@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Échiquier</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="img" aria-label="{{label}}" style="position: relative; width: {{size}}px; height: {{size}}px; border: 2px solid #1B1A2E; box-sizing: content-box; background: #1B1A2E">
+  <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); width: 100%; height: 100%">
+    <sc-for list="{{squares}}" as="sq" hint-placeholder-count="64">
+      <div style="position: relative; background: {{sq.bg}}; display: flex; align-items: center; justify-content: center">
+        <sc-if value="{{sq.dot}}" hint-placeholder-val="{{ false }}">
+          <span style="position: absolute; width: 30%; height: 30%; border-radius: 50%; background: #E8442E; opacity: 0.85"></span>
+        </sc-if>
+      </div>
+    </sc-for>
+  </div>
+  <sc-for list="{{wk}}" as="p" hint-placeholder-count="0"><img src="/_blob/34bb8c9d588103f7f268e9454b343d37" alt="" style="position: absolute; left: {{p.x}}px; top: {{p.y}}px; width: {{cell}}px; height: {{cell}}px; pointer-events: none"></sc-for>
+  <sc-for list="{{wq}}" as="p" hint-placeholder-count="0"><img src="/_blob/0108844cfbf8d995a527c68b51f26c06" alt="" style="position: absolute; left: {{p.x}}px; top: {{p.y}}px; width: {{cell}}px; height: {{cell}}px; pointer-events: none"></sc-for>
+  <sc-for list="{{wr}}" as="p" hint-placeholder-count="0"><img src="/_blob/75b9b755627cb89f00c98fc1a716bac8" alt="" style="position: absolute; left: {{p.x}}px; top: {{p.y}}px; width: {{cell}}px; height: {{cell}}px; pointer-events: none"></sc-for>
+  <sc-for list="{{wb}}" as="p" hint-placeholder-count="0"><img src="/_blob/4127103519f1dde7376d4a4944ece3e8" alt="" style="position: absolute; left: {{p.x}}px; top: {{p.y}}px; width: {{cell}}px; height: {{cell}}px; pointer-events: none"></sc-for>
+  <sc-for list="{{wn}}" as="p" hint-placeholder-count="0"><img src="/_blob/acdae00d77c0fa0a250fbc30493c396d" alt="" style="position: absolute; left: {{p.x}}px; top: {{p.y}}px; width: {{cell}}px; height: {{cell}}px; pointer-events: none"></sc-for>
+  <sc-for list="{{wp}}" as="p" hint-placeholder-count="0"><img src="/_blob/d7a1ab8bea701ad3f4324259703677c0" alt="" style="position: absolute; left: {{p.x}}px; top: {{p.y}}px; width: {{cell}}px; height: {{cell}}px; pointer-events: none"></sc-for>
+  <sc-for list="{{bk}}" as="p" hint-placeholder-count="0"><img src="/_blob/2b8f39843698ecc0adc82e1027ab2acc" alt="" style="position: absolute; left: {{p.x}}px; top: {{p.y}}px; width: {{cell}}px; height: {{cell}}px; pointer-events: none"></sc-for>
+  <sc-for list="{{bq}}" as="p" hint-placeholder-count="0"><img src="/_blob/461e275269e744ed9ce0803ec70712d1" alt="" style="position: absolute; left: {{p.x}}px; top: {{p.y}}px; width: {{cell}}px; height: {{cell}}px; pointer-events: none"></sc-for>
+  <sc-for list="{{br}}" as="p" hint-placeholder-count="0"><img src="/_blob/c5f6df09d926a06e0d8f1314a245c3af" alt="" style="position: absolute; left: {{p.x}}px; top: {{p.y}}px; width: {{cell}}px; height: {{cell}}px; pointer-events: none"></sc-for>
+  <sc-for list="{{bb}}" as="p" hint-placeholder-count="0"><img src="/_blob/34139122c9d3a186770f3ff210fef1ff" alt="" style="position: absolute; left: {{p.x}}px; top: {{p.y}}px; width: {{cell}}px; height: {{cell}}px; pointer-events: none"></sc-for>
+  <sc-for list="{{bn}}" as="p" hint-placeholder-count="0"><img src="/_blob/a9833fabe3957d714f8bee33dc363329" alt="" style="position: absolute; left: {{p.x}}px; top: {{p.y}}px; width: {{cell}}px; height: {{cell}}px; pointer-events: none"></sc-for>
+  <sc-for list="{{bp}}" as="p" hint-placeholder-count="0"><img src="/_blob/cb0d41d4e3484401dfc64201609c7ac4" alt="" style="position: absolute; left: {{p.x}}px; top: {{p.y}}px; width: {{cell}}px; height: {{cell}}px; pointer-events: none"></sc-for>
+  <sc-for list="{{arrows}}" as="a" hint-placeholder-count="0">
+    <div aria-hidden="true" style="position: absolute; left: {{a.x}}px; top: {{a.y}}px; width: {{a.len}}px; height: 0; transform-origin: 0 0; transform: rotate({{a.deg}}deg); pointer-events: none">
+      <div style="position: absolute; left: 0; top: -4px; width: {{a.shaft}}px; height: 8px; background: {{a.color}}; border-radius: 4px; opacity: 0.9"></div>
+      <div style="position: absolute; left: {{a.shaft}}px; top: -11px; width: 0; height: 0; border-top: 11px solid transparent; border-bottom: 11px solid transparent; border-left: 16px solid {{a.color}}; opacity: 0.9"></div>
+      <div style="position: absolute; left: {{a.labelX}}px; top: -30px; transform: rotate({{a.undo}}deg); background: #1B1A2E; color: #F4ECD8; font: 700 11px 'Space Mono', monospace; padding: 2px 5px; border-radius: 3px; white-space: nowrap">{{a.label}}</div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"fen":{"editor":"text","default":"r1bqkb1r/pp2pppp/2n2n2/2pp4/8/5NP1/PPPPPPBP/RNBQ1RK1"},"size":{"editor":"int","default":336,"min":160,"max":600},"light":{"editor":"color","default":"#F2D9A6","options":["#F2D9A6","#F4ECD8","#E9E2CF"]},"dark":{"editor":"color","default":"#2F8F83","options":["#2F8F83","#2F4FD8","#E8442E","#7A5C3E"]},"arrows":{"editor":null,"default":[]},"dots":{"editor":null,"default":[]},"label":{"editor":null,"default":"Échiquier"},"$preview":{"width":342,"height":342}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const fen = (this.props.fen ?? 'r1bqkb1r/pp2pppp/2n2n2/2pp4/8/5NP1/PPPPPPBP/RNBQ1RK1').split(' ')[0];
+    const size = this.props.size ?? 336;
+    const light = this.props.light ?? '#F2D9A6';
+    const dark = this.props.dark ?? '#2F8F83';
+    const cell = size / 8;
+    const pieces = { wk: [], wq: [], wr: [], wb: [], wn: [], wp: [], bk: [], bq: [], br: [], bb: [], bn: [], bp: [] };
+    const dots = this.props.dots ?? [];
+    const sqIdx = (s) => ({ f: s.charCodeAt(0) - 97, r: 8 - parseInt(s[1], 10) });
+    const squares = [];
+    fen.split('/').forEach((row, r) => {
+      let f = 0;
+      for (const ch of row) {
+        if (/\d/.test(ch)) {
+          for (let i = 0; i < +ch; i++) { squares.push(this.sq(r, f, light, dark, dots)); f++; }
+        } else {
+          pieces[(ch === ch.toUpperCase() ? 'w' : 'b') + ch.toLowerCase()].push({ x: f * cell, y: r * cell });
+          squares.push(this.sq(r, f, light, dark, dots)); f++;
+        }
+      }
+    });
+    const arrows = (this.props.arrows ?? []).map((a) => {
+      const A = sqIdx(a.from), B = sqIdx(a.to);
+      const x1 = (A.f + 0.5) * cell, y1 = (A.r + 0.5) * cell;
+      const x2 = (B.f + 0.5) * cell, y2 = (B.r + 0.5) * cell;
+      const len = Math.hypot(x2 - x1, y2 - y1) - cell * 0.15;
+      const deg = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+      return { x: x1, y: y1, len, deg, undo: -deg, shaft: Math.max(len - 16, 4), labelX: len * 0.45, color: a.color ?? '#E8442E', label: a.label ?? '' };
+    });
+    return { ...pieces, squares, arrows, size, cell, label: this.props.label ?? 'Échiquier' };
+  }
+  sq(r, f, light, dark, dots) {
+    const name = String.fromCharCode(97 + f) + (8 - r);
+    return { bg: (r + f) % 2 === 0 ? light : dark, dot: dots.includes(name) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Paul, relire et publier</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800;1,900&amp;family=Barlow:ital,wght@0,400;0,500;0,700;1,600;1,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+html,body,.sans-barre{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.sans-barre::-webkit-scrollbar{display:none}
+a{color:#111114;text-decoration:none}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; min-height: 1745px; box-sizing: border-box; background: #FFD422; color: #111114; font-family: 'Barlow', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="position: relative; height: 214px; flex: none">
+    <svg aria-hidden="true" width="390" height="156" viewBox="0 0 390 156" style="position: absolute; left: 0; top: 0"><path d="M0 0H390V68L0 132Z" fill="#1D4ED8"></path><path d="M0 132L390 68V80L0 144Z" fill="#111114"></path></svg>
+    <a href="KiaRaconter.dc.html" style="position: absolute; left: 16px; top: 8px; height: 44px; display: flex; align-items: center; gap: 8px; font: italic 900 24px 'Barlow Condensed', sans-serif; text-transform: uppercase; color: #FFFFFF">&lt; Retour</a>
+    <h1 style="position: absolute; left: 20px; top: 66px; margin: 0; transform: rotate(-9.3deg); transform-origin: 0 100%; font: italic 900 30px/56px 'Barlow Condensed', sans-serif; text-transform: uppercase; color: #FFFFFF; white-space: nowrap">Voilà ce que j'ai compris</h1>
+    <p style="position: absolute; left: 16px; right: 12px; top: 154px; margin: 0; font: 500 16px/21px 'Barlow', sans-serif">Les joueurs verront ça. Un truc cloche ? Touche-le et redis-le.</p>
+  </div>
+
+  <sc-if value="{{doute}}" hint-placeholder-val="{{ true }}">
+  <section style="margin-bottom: 24px; padding: 18px 16px; background: #111114; color: #FFD422; display: flex; flex-direction: column; gap: 14px">
+    <span style="font: 400 18px/1.38 'Barlow', sans-serif">Tu as dit « le fou en é trois ». Il ne peut pas y aller. C'était le pion, <strong>e3</strong> ?</span>
+    <span style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <button type="button" onClick="{{regle}}" style="height: 50px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 10px; border: none; background: #E3261B; color: #FFFFFF; font: italic 900 18px 'Barlow Condensed', sans-serif; text-transform: none; cursor: pointer">OUI, e3</button>
+      <button type="button" onClick="{{regle}}" style="height: 50px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 10px; border: none; background: #FFD422; color: #111114; font: italic 900 18px 'Barlow Condensed', sans-serif; text-transform: uppercase; cursor: pointer">Laisse tomber</button>
+    </span>
+  </section>
+  </sc-if>
+
+  <section style="margin: 0 16px; padding: 12px 0 16px; border-top: 5px solid #111114"><span style="display: block; font: italic 800 18px/22px 'Barlow Condensed', sans-serif; color: #B01A10">Position 07</span><button type="button" onClick="{{titre.pick}}" aria-label="Redire ce texte" style="width: 100%; padding: 0; border: none; background: none; color: inherit; text-align: left; display: flex; gap: 12px; align-items: center; cursor: pointer"><span style="flex: 1; min-width: 0; font: italic 900 38px/1.02 'Barlow Condensed', sans-serif; text-transform: uppercase">{{titre.text}}</span><span style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: {{titre.dot}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" style="flex: none"><rect x="8.5" y="1" width="7" height="13" rx="3.5" fill="#FFFFFF" stroke="none"></rect><path d="M4.500 10.500a7.500 7.500 0 0 0 15 0M12 18V23"></path></svg></span></button>
+    <div style="margin-top: 14px; display: flex; justify-content: center"><dc-import name="Board" size="{{ 216 }}" fen="r1bqkb1r/pp2pppp/2n2n2/2pp4/8/5NP1/PPPPPPBP/RNBQ1RK1" light="#FFFFFF" dark="#7FA5F5" label="Position 07" hint-size="220px,220px"></dc-import></div></section>
+  <div style="margin-top: 22px; background: #FFFFFF">
+    <div style="position: relative; flex: none; height: 44px; box-sizing: border-box; border-top: 2.5px solid #111114; border-bottom: 2.5px solid #111114; background: #FFFFFF; color: #111114"><h2 style="margin: 0; padding-left: 16px; font: italic 900 26px/38px 'Barlow Condensed', sans-serif; text-transform: uppercase">Le réflexe</h2><svg aria-hidden="true" width="110" height="76" viewBox="0 0 110 76" style="position: absolute; right: 14px; top: -8px"><g stroke="#111114" stroke-width="2.5" stroke-linejoin="round"><path d="M46 34L10 58L22 74L62 44Z" fill="#FFFFFF"></path><path d="M48 44L86 75L98 60L64 32Z" fill="#FFFFFF"></path><path d="M19 52L31 67L22 74L10 58Z" fill="#D9D9DE"></path><path d="M77 68L90 53L98 60L86 75Z" fill="#D9D9DE"></path><path d="M38 12Q55 4 72 12Q80 28 72 44Q55 52 38 44Q30 28 38 12Z" fill="#FFFFFF"></path><path d="M37 34Q54 32 70 13" fill="none"></path></g></svg></div><div style="padding: 32px 16px 20px"><button type="button" onClick="{{reflexe.pick}}" aria-label="Redire ce texte" style="width: 100%; padding: 0; border: none; background: none; color: inherit; text-align: left; display: flex; gap: 12px; align-items: center; cursor: pointer"><span style="flex: 1; min-width: 0; font: 700 19px/1.35 'Barlow', sans-serif">{{reflexe.text}}</span><span style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: {{reflexe.dot}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" style="flex: none"><rect x="8.5" y="1" width="7" height="13" rx="3.5" fill="#FFFFFF" stroke="none"></rect><path d="M4.500 10.500a7.500 7.500 0 0 0 15 0M12 18V23"></path></svg></span></button></div>
+    <div style="position: relative; flex: none; height: 44px; box-sizing: border-box; border-top: 2.5px solid #111114; border-bottom: 2.5px solid #111114; background: #1D4ED8; color: #FFFFFF"><h2 style="margin: 0; padding-left: 16px; font: italic 900 26px/38px 'Barlow Condensed', sans-serif; text-transform: uppercase">Comprendre</h2><svg aria-hidden="true" width="110" height="76" viewBox="0 0 110 76" style="position: absolute; right: 14px; top: -8px"><g stroke="#111114" stroke-width="2.5" stroke-linejoin="round"><path d="M46 34L10 58L22 74L62 44Z" fill="#1D4ED8"></path><path d="M48 44L86 75L98 60L64 32Z" fill="#1D4ED8"></path><path d="M19 52L31 67L22 74L10 58Z" fill="#FFFFFF"></path><path d="M77 68L90 53L98 60L86 75Z" fill="#FFFFFF"></path><path d="M38 12Q55 4 72 12Q80 28 72 44Q55 52 38 44Q30 28 38 12Z" fill="#1D4ED8"></path><path d="M37 34Q54 32 70 13" fill="none"></path></g></svg></div><div style="padding: 32px 16px 20px"><button type="button" onClick="{{comprendre.pick}}" aria-label="Redire ce texte" style="width: 100%; padding: 0; border: none; background: none; color: inherit; text-align: left; display: flex; gap: 12px; align-items: center; cursor: pointer"><span style="flex: 1; min-width: 0; font: 500 16px/1.45 'Barlow', sans-serif">{{comprendre.text}}</span><span style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: {{comprendre.dot}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" style="flex: none"><rect x="8.5" y="1" width="7" height="13" rx="3.5" fill="#FFFFFF" stroke="none"></rect><path d="M4.500 10.500a7.500 7.500 0 0 0 15 0M12 18V23"></path></svg></span></button></div>
+    <div style="position: relative; flex: none; height: 44px; box-sizing: border-box; border-top: 2.5px solid #111114; border-bottom: 2.5px solid #111114; background: #111114; color: #FFFFFF"><h2 style="margin: 0; padding-left: 16px; font: italic 900 26px/38px 'Barlow Condensed', sans-serif; text-transform: uppercase">{{bloc}}</h2><svg aria-hidden="true" width="110" height="76" viewBox="0 0 110 76" style="position: absolute; right: 14px; top: -8px"><g stroke="#8A8A93" stroke-width="2.5" stroke-linejoin="round"><path d="M46 34L10 58L22 74L62 44Z" fill="#111114"></path><path d="M48 44L86 75L98 60L64 32Z" fill="#111114"></path><path d="M19 52L31 67L22 74L10 58Z" fill="#E3261B"></path><path d="M77 68L90 53L98 60L86 75Z" fill="#E3261B"></path><path d="M38 12Q55 4 72 12Q80 28 72 44Q55 52 38 44Q30 28 38 12Z" fill="#111114"></path><path d="M37 34Q54 32 70 13" fill="none"></path></g></svg></div><div style="padding: 32px 16px 12px; background: #FFD422"><button type="button" onClick="{{histoire.pick}}" aria-label="Redire ce texte" style="width: 100%; padding: 0; border: none; background: none; color: inherit; text-align: left; display: flex; gap: 12px; align-items: center; cursor: pointer"><span style="flex: 1; min-width: 0; font: italic 600 18px/1.4 'Barlow', sans-serif">{{histoire.text}}</span><span style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: {{histoire.dot}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" style="flex: none"><rect x="8.5" y="1" width="7" height="13" rx="3.5" fill="#FFFFFF" stroke="none"></rect><path d="M4.500 10.500a7.500 7.500 0 0 0 15 0M12 18V23"></path></svg></span></button><button type="button" onClick="{{autre}}" style="height: 44px; padding: 0; border: none; background: none; color: #111114; font: 700 16px 'Barlow', sans-serif; text-decoration: underline; cursor: pointer">Un autre titre</button></div>
+  </div>
+
+  <div style="margin: 26px 0 10px"><div style="position: relative; flex: none; height: 44px; box-sizing: border-box; border-top: 2.5px solid #111114; border-bottom: 2.5px solid #111114; background: #111114; color: #FFFFFF"><h2 style="margin: 0; padding-left: 16px; font: italic 900 26px/38px 'Barlow Condensed', sans-serif; text-transform: uppercase">Tu vas faire quoi ?</h2><svg aria-hidden="true" width="110" height="76" viewBox="0 0 110 76" style="position: absolute; right: 14px; top: -8px"><g stroke="#8A8A93" stroke-width="2.5" stroke-linejoin="round"><path d="M46 34L10 58L22 74L62 44Z" fill="#111114"></path><path d="M48 44L86 75L98 60L64 32Z" fill="#111114"></path><path d="M19 52L31 67L22 74L10 58Z" fill="#E3261B"></path><path d="M77 68L90 53L98 60L86 75Z" fill="#E3261B"></path><path d="M38 12Q55 4 72 12Q80 28 72 44Q55 52 38 44Q30 28 38 12Z" fill="#111114"></path><path d="M37 34Q54 32 70 13" fill="none"></path></g></svg></div></div>
+  <p style="margin: 0 16px 12px; font: 400 16px/1.4 'Barlow', sans-serif">Les coups dont tu as parlé.</p>
+  <div style="margin: 0 16px 10px; padding: 8px 10px 8px 8px; border: 2px solid #111114; background: #FFFFFF; display: flex; align-items: center; gap: 12px"><span style="flex: none; width: 72px; display: flex; gap: 4px; align-items: center; font: italic 900 24px/30px 'Barlow Condensed', sans-serif"><img src="/_blob/d7a1ab8bea701ad3f4324259703677c0" alt="" style="width: 34px; height: 34px">c4</span><button type="button" onClick="{{coupc4.pick}}" aria-label="Redire ce texte" style="width: 100%; padding: 0; border: none; background: none; color: inherit; text-align: left; display: flex; gap: 12px; align-items: center; cursor: pointer; flex: 1; min-width: 0"><span style="flex: 1; min-width: 0; font: 700 16px/1.25 'Barlow', sans-serif">{{coupc4.text}}</span><span style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: {{coupc4.dot}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" style="flex: none"><rect x="8.5" y="1" width="7" height="13" rx="3.5" fill="#FFFFFF" stroke="none"></rect><path d="M4.500 10.500a7.500 7.500 0 0 0 15 0M12 18V23"></path></svg></span></button></div>
+  <div style="margin: 0 16px 10px; padding: 8px 10px 8px 8px; border: 2px solid #111114; background: #FFFFFF; display: flex; align-items: center; gap: 12px"><span style="flex: none; width: 72px; display: flex; gap: 4px; align-items: center; font: italic 900 24px/30px 'Barlow Condensed', sans-serif"><img src="/_blob/d7a1ab8bea701ad3f4324259703677c0" alt="" style="width: 34px; height: 34px">d3</span><button type="button" onClick="{{coupd3.pick}}" aria-label="Redire ce texte" style="width: 100%; padding: 0; border: none; background: none; color: inherit; text-align: left; display: flex; gap: 12px; align-items: center; cursor: pointer; flex: 1; min-width: 0"><span style="flex: 1; min-width: 0; font: 700 16px/1.25 'Barlow', sans-serif">{{coupd3.text}}</span><span style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: {{coupd3.dot}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" style="flex: none"><rect x="8.5" y="1" width="7" height="13" rx="3.5" fill="#FFFFFF" stroke="none"></rect><path d="M4.500 10.500a7.500 7.500 0 0 0 15 0M12 18V23"></path></svg></span></button></div>
+
+  <div style="margin: 14px 16px 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+    <a href="KiaPaulPositions.dc.html" style="grid-column: 1 / -1; height: 72px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 10px; border: none; background: #E3261B; color: #FFFFFF; font: italic 900 32px 'Barlow Condensed', sans-serif; text-transform: uppercase; cursor: pointer">Publier</a>
+    <a href="KiaPaulPositions.dc.html" style="height: 50px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 3px solid #111114; background: #FFFFFF; color: #111114; font: italic 900 18px 'Barlow Condensed', sans-serif; text-transform: uppercase; cursor: pointer">Plus tard</a>
+    <a href="KiaRaconter.dc.html" style="height: 50px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 3px solid #111114; background: #FFFFFF; color: #111114; font: italic 900 18px 'Barlow Condensed', sans-serif; text-transform: uppercase; cursor: pointer">Tout reprendre</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1745}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { edit: '', doute: true, bloc: 0 };
+  }
+  renderVals() {
+    const { edit, doute, bloc } = this.state;
+    const titres = ['Et alors ?', 'Ça te dérange ?', 'Dans la vraie vie', "Y a quelqu'un ?"];
+    const textes = {
+      titre: 'Ne donne pas ton adresse',
+      reflexe: "Avant de jouer d3, demande-toi : qu'est-ce que mon adversaire apprend de ce coup ?",
+      comprendre: "Tant que d3 n'est pas joué, les Noirs ne savent pas ce que tu vises. S'ils jouent e5, tu peux penser à Te1.",
+      histoire: "« Les jeunes qui annoncent leurs vacances sur les réseaux, ils rentrent et la maison est vide. d3 trop tôt, c'est pareil. »",
+      coupc4: 'Garder le flou, frapper au centre',
+      coupd3: "Tranquille, j'installe la maison"
+    };
+    const parts = Object.fromEntries(Object.entries(textes).map(([k, text]) => [k, {
+      text: edit === k ? "Je t'écoute…" : text,
+      dot: edit === k ? (k === 'histoire' ? '#B01A10' : '#E3261B') : '#111114',
+      pick: () => this.setState({ edit: edit === k ? '' : k })
+    }]));
+    return {
+      ...parts, doute, bloc: titres[bloc],
+      regle: () => this.setState({ doute: false }),
+      autre: () => this.setState({ bloc: (bloc + 1) % titres.length })
+    };
+  }
+}
+</script>
+</body>
+</html>

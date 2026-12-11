@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Explorer, le départ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=PT+Mono&amp;family=PT+Sans:ital,wght@0,400;0,700;1,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+html,body,.sans-barre{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.sans-barre::-webkit-scrollbar{display:none}
+a{color:#171412;text-decoration:none}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; min-height: 907px; box-sizing: border-box; background: #ECE3CE; color: #171412; font-family: 'PT Sans', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="flex: none; padding: 8px 16px 12px">
+    <span style="height: 44px; display: flex; align-items: center; gap: 8px; font: 700 20px 'Oswald', sans-serif; text-transform: uppercase"><span style="padding: 0 6px; background: #CF2318; color: #FFF9EA">Qu'est-ce</span><span style="font-size: 26px">KIA&nbsp;?</span></span>
+    <p style="display: none; margin: 6px 0 0; font: 400 16px/21px 'PT Sans', sans-serif">Ici, tu te balades dans toutes les positions de la KIA. Joue un coup, regarde où ça mène, reviens, recommence. Et parfois, tu tombes sur <strong style="color: #A8190F">une fiche</strong> : Paul est passé par là, il a des choses à dire.</p>
+  </div>
+  <div style="flex: none; margin: 0 16px; display: grid; grid-template-columns: 24px 334px; font: 400 14px/1 'PT Mono', monospace">
+    <span aria-hidden="true" style="display: grid; grid-template-rows: repeat(8, 1fr); align-items: center; padding: 3px 0"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></span>
+    <div style="width: 334px; height: 334px; box-sizing: border-box; border: 3px solid #171412; overflow: hidden"><div style="margin: -2px"><dc-import name="Board" size="{{ 328 }}" fen="rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R" light="#F6F0E0" dark="#B5A98F" label="Position après 1.Cf3" hint-size="332px,332px"></dc-import></div></div>
+    <span></span><span aria-hidden="true" style="display: grid; grid-template-columns: repeat(8, 1fr); text-align: center; padding: 8px 3px 0"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></span>
+  </div>
+  <div style="margin: 4px 16px 0; display: flex; align-items: center">
+    <button type="button" disabled aria-label="Coup précédent" style="flex: none; width: 36px; height: 44px; padding: 0; display: flex; align-items: center; border: none; background: none; cursor: pointer; justify-content: flex-start; opacity: 0.3"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#171412" stroke-width="3.4" style="flex: none"><path d="M15 4L7 12L15 20"></path></svg></button>
+    <div class="sans-barre" style="flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap"><div style="width: max-content; margin: 0 auto; display: flex; gap: 7px; font: 400 15px/20px 'PT Sans', sans-serif"><strong style="color: #A8190F">1.Cf3</strong><span>1… ?</span></div></div>
+    <button type="button" aria-label="Coup suivant" style="flex: none; width: 36px; height: 44px; padding: 0; display: flex; align-items: center; border: none; background: none; cursor: pointer; justify-content: flex-end"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#171412" stroke-width="3.4" style="flex: none"><path d="M9 4L17 12L9 20"></path></svg></button>
+  </div>
+  <div style="flex: none; margin: 12px 0 16px; padding: 4px 16px; background: #171412; display: flex; align-items: center; gap: 12px">
+    <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFF9EA" stroke-width="3.4" style="flex: none"><path d="M12 2V21M4 13L12 21L20 13"></path></svg>
+    <h1 style="margin: 0; font: 700 34px/52px 'Oswald', sans-serif; text-transform: uppercase; color: #FFF9EA; white-space: nowrap">Réponse des Noirs</h1>
+  </div>
+  <div style="padding: 0 16px 24px; display: flex; flex-direction: column; gap: 10px">
+    <sc-for list="{{choices}}" as="c" hint-placeholder-count="4">
+      <a href="{{c.href}}" style="min-height: {{c.min}}; box-sizing: border-box; display: flex; gap: 12px; align-items: center; padding: 6px 12px 6px 8px; background: #B5A98F; border: 2px solid #171412; border-radius: 8px">
+        <span style="flex: none; width: 84px; display: flex; gap: 4px; align-items: center; font: 700 24px/30px 'Oswald', sans-serif"><sc-if value="{{c.bp}}" hint-placeholder-val="{{ false }}"><img src="/_blob/cb0d41d4e3484401dfc64201609c7ac4" alt="" style="width: 34px; height: 34px"></sc-if><sc-if value="{{c.bn}}" hint-placeholder-val="{{ false }}"><img src="/_blob/a9833fabe3957d714f8bee33dc363329" alt="" style="width: 34px; height: 34px"></sc-if>{{c.move}}</span>
+        <span style="flex: 1; min-width: 0; font: 700 16px/1.25 'PT Sans', sans-serif">{{c.idea}}</span>
+        <span style="flex: none; display: flex; flex-direction: column; gap: 4px; align-items: flex-end; font: 400 14px/18px 'PT Sans', sans-serif">
+          <sc-if value="{{c.fiches}}" hint-placeholder-val="{{ false }}"><span style="padding: 3px 7px; background: #CF2318; color: #FFF9EA; font: 500 14px/18px 'Oswald', sans-serif">{{c.fiches}}</span></sc-if>
+          <span>{{c.count}}</span>
+        </span>
+      </a>
+    </sc-for>
+  </div>
+
+  <nav aria-label="Navigation" style="margin-top: auto; background: #171412; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+    <a href="AccueilSovietique.dc.html" style="padding: 14px 0; text-align: center; font: 500 14px 'Oswald', sans-serif; color: #ECE3CE">Accueil</a>
+    <a href="SovFiches.dc.html" style="padding: 14px 0; text-align: center; font: 500 14px 'Oswald', sans-serif; color: #ECE3CE">Fiches</a>
+    <a href="SovExplorer.dc.html" style="padding: 14px 0; text-align: center; font: 500 14px 'Oswald', sans-serif; color: #FF7A66">Explorer</a>
+    <a href="SovMesParties.dc.html" style="padding: 14px 0; text-align: center; font: 500 14px 'Oswald', sans-serif; color: #ECE3CE">Mes parties</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":907}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      choices: [
+        {"move": "d5", "wp": false, "bp": true, "bn": false, "idea": "Les Noirs prennent le centre", "count": "19 parties", "fiches": "4 fiches", "href": "SovExplorerFiche.dc.html", "min": "66px"},
+        {"move": "Cf6", "wp": false, "bp": false, "bn": true, "idea": "Les Noirs attendent, eux aussi", "count": "8 parties", "fiches": "2 fiches", "href": "SovExplorer.dc.html", "min": "66px"},
+        {"move": "c5", "wp": false, "bp": true, "bn": false, "idea": "Ça sent la sicilienne", "count": "5 parties", "fiches": "2 fiches", "href": "SovExplorer.dc.html", "min": "66px"},
+        {"move": "f5", "wp": false, "bp": true, "bn": false, "idea": "", "count": "1 partie", "fiches": "", "href": "SovExplorer.dc.html", "min": "50px"}
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

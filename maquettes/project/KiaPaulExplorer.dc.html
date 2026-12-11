@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Paul, explorer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800;1,900&amp;family=Barlow:ital,wght@0,400;0,500;0,700;1,600;1,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+html,body,.sans-barre{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.sans-barre::-webkit-scrollbar{display:none}
+a{color:#111114;text-decoration:none}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; min-height: 1036px; box-sizing: border-box; background: #FFD422; color: #111114; font-family: 'Barlow', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="position: relative; height: 214px; flex: none">
+    <svg aria-hidden="true" width="390" height="156" viewBox="0 0 390 156" style="position: absolute; left: 0; top: 0"><path d="M0 0H390V68L0 132Z" fill="#1D4ED8"></path><path d="M0 132L390 68V80L0 144Z" fill="#111114"></path></svg>
+    <span style="position: absolute; left: 16px; top: 8px; height: 44px; display: flex; align-items: center; gap: 8px; font: italic 900 24px 'Barlow Condensed', sans-serif; text-transform: uppercase; color: #FFFFFF">L'atelier</span>
+    <h1 style="position: absolute; left: 20px; top: 66px; margin: 0; transform: rotate(-9.3deg); transform-origin: 0 100%; font: italic 900 52px/56px 'Barlow Condensed', sans-serif; text-transform: uppercase; color: #FFFFFF; white-space: nowrap">À toi de jouer</h1>
+    <p style="position: absolute; left: 16px; right: 12px; top: 154px; margin: 0; font: 500 16px/21px 'Barlow', sans-serif">Joue ce que tu veux, même un coup que personne n'a joué.</p>
+  </div>
+  <div style="flex: none; margin: 0 8px; padding: 11px; background: #E3261B"><div style="width: 352px; height: 352px; overflow: hidden"><div style="margin: -2px"><dc-import name="Board" size="{{ 352 }}" fen="r1bqkb1r/pp2pppp/2n2n2/2pp4/2P5/5NP1/PP1PPPBP/RNBQ1RK1" light="#FFFFFF" dark="#7FA5F5" label="Position après 5.c4" hint-size="356px,356px"></dc-import></div></div></div>
+  <div style="margin: 4px 16px 0; display: flex; align-items: center">
+    <button type="button" aria-label="Coup précédent" style="flex: none; width: 36px; height: 44px; padding: 0; display: flex; align-items: center; border: none; background: none; cursor: pointer; justify-content: flex-start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111114" stroke-width="3.4" style="flex: none"><path d="M22 12H3M11 4L3 12L11 20"></path></svg></button>
+    <div class="sans-barre" style="flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap"><div style="width: max-content; margin: 0 auto; display: flex; gap: 7px; font: 400 15px/20px 'Barlow', sans-serif"><span>1.Cf3 d5</span><span>2.g3 Cf6</span><span>3.Fg2 c5</span><span>4.O-O Cc6</span><strong style="color: #B01A10">5.c4</strong></div></div>
+    <button type="button" aria-label="Coup suivant" style="flex: none; width: 36px; height: 44px; padding: 0; display: flex; align-items: center; border: none; background: none; cursor: pointer; justify-content: flex-end"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111114" stroke-width="3.4" style="flex: none"><path d="M2 12H21M13 4L21 12L13 20"></path></svg></button>
+  </div>
+
+  <div style="margin: 8px 16px 16px; display: flex; flex-direction: column; gap: 8px">
+    <a href="KiaRaconter.dc.html" style="height: 60px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 10px; border: none; background: #E3261B; color: #FFFFFF; font: italic 900 22px 'Barlow Condensed', sans-serif; text-transform: uppercase; cursor: pointer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" style="flex: none"><rect x="8.5" y="1" width="7" height="13" rx="3.5" fill="#FFFFFF" stroke="none"></rect><path d="M4.500 10.500a7.500 7.500 0 0 0 15 0M12 18V23"></path></svg>Raconter cette position</a>
+    <button type="button" style="height: 50px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 3px solid #111114; background: #FFFFFF; color: #111114; font: italic 900 18px 'Barlow Condensed', sans-serif; text-transform: uppercase; cursor: pointer">Hors sujet</button>
+  </div>
+  <div style="margin: 18px 0 14px"><div style="position: relative; flex: none; height: 44px; box-sizing: border-box; border-top: 2.5px solid #111114; border-bottom: 2.5px solid #111114; background: #111114; color: #FFFFFF"><h2 style="margin: 0; padding-left: 16px; font: italic 900 26px/38px 'Barlow Condensed', sans-serif; text-transform: uppercase">Ils ont joué quoi ?</h2><svg aria-hidden="true" width="110" height="76" viewBox="0 0 110 76" style="position: absolute; right: 14px; top: -8px"><g stroke="#8A8A93" stroke-width="2.5" stroke-linejoin="round"><path d="M46 34L10 58L22 74L62 44Z" fill="#111114"></path><path d="M48 44L86 75L98 60L64 32Z" fill="#111114"></path><path d="M19 52L31 67L22 74L10 58Z" fill="#E3261B"></path><path d="M77 68L90 53L98 60L86 75Z" fill="#E3261B"></path><path d="M38 12Q55 4 72 12Q80 28 72 44Q55 52 38 44Q30 28 38 12Z" fill="#111114"></path><path d="M37 34Q54 32 70 13" fill="none"></path></g></svg></div></div>
+  <div style="padding: 0 16px 24px; display: flex; flex-direction: column; gap: 10px">
+    <sc-for list="{{choices}}" as="c" hint-placeholder-count="4">
+      <a href="{{c.href}}" style="min-height: {{c.min}}; box-sizing: border-box; display: flex; gap: 12px; align-items: center; padding: 6px 12px 6px 8px; background: #7FA5F5; border: 2.5px solid #111114">
+        <span style="flex: none; width: 84px; display: flex; gap: 4px; align-items: center; font: italic 900 24px/30px 'Barlow Condensed', sans-serif"><sc-if value="{{c.bp}}" hint-placeholder-val="{{ false }}"><img src="/_blob/cb0d41d4e3484401dfc64201609c7ac4" alt="" style="width: 34px; height: 34px"></sc-if><sc-if value="{{c.bn}}" hint-placeholder-val="{{ false }}"><img src="/_blob/a9833fabe3957d714f8bee33dc363329" alt="" style="width: 34px; height: 34px"></sc-if>{{c.move}}</span>
+        <span style="flex: 1; min-width: 0; font: 700 16px/1.25 'Barlow', sans-serif">{{c.idea}}</span>
+        <span style="flex: none; display: flex; flex-direction: column; gap: 4px; align-items: flex-end; font: 400 14px/18px 'Barlow', sans-serif">
+          <sc-if value="{{c.fiches}}" hint-placeholder-val="{{ false }}"><span style="padding: 4px 9px; background: #E3261B; color: #FFFFFF; transform: skewX(-10deg); font: italic 800 16px/18px 'Barlow Condensed', sans-serif">{{c.fiches}}</span></sc-if>
+          <span>{{c.count}}</span>
+        </span>
+      </a>
+    </sc-for>
+  </div>
+
+  <nav aria-label="Navigation de Paul" style="margin-top: auto; border-top: 2.5px solid #111114; background: #FFFFFF; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+    <a href="KiaPaul.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #111114">À trier</a>
+    <a href="KiaPaulExplorer.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #E3261B">Explorer</a>
+    <a href="KiaPaulPositions.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #111114">Mes positions</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1036}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      choices: [
+        {"move": "d4", "wp": false, "bp": true, "bn": false, "idea": "", "count": "2 parties", "fiches": "", "href": "KiaPaulExplorer.dc.html", "min": "50px"},
+        {"move": "e6", "wp": false, "bp": true, "bn": false, "idea": "", "count": "1 partie", "fiches": "", "href": "KiaPaulExplorer.dc.html", "min": "50px"}
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Paul, mes fiches</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=PT+Mono&amp;family=PT+Sans:ital,wght@0,400;0,700;1,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+html,body,.sans-barre{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.sans-barre::-webkit-scrollbar{display:none}
+a{color:#171412;text-decoration:none}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; min-height: 877px; box-sizing: border-box; background: #ECE3CE; color: #171412; font-family: 'PT Sans', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="position: relative; height: 152px; flex: none">
+    <svg aria-hidden="true" width="390" height="156" viewBox="0 0 390 156" style="position: absolute; left: 0; top: 0"><path d="M0 88L390 6V68L0 150Z" fill="#CF2318"></path></svg>
+    <span style="position: absolute; left: 16px; top: 8px; height: 44px; display: flex; align-items: center; gap: 8px; font: 700 20px 'Oswald', sans-serif; text-transform: uppercase">L'atelier</span>
+    <h1 style="position: absolute; left: 26px; top: 86px; margin: 0; transform: rotate(-11.9deg); transform-origin: 0 100%; font: 700 42px/56px 'Oswald', sans-serif; text-transform: uppercase; color: #FFF9EA; white-space: nowrap">Mes fiches</h1>
+    
+  </div>
+  <div role="group" aria-label="Choix de la liste" style="flex: none; margin: 12px 16px 0; height: 50px; box-sizing: border-box; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 3px solid #171412">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+      <button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="padding: 0; border: none; background: {{t.bg}}; color: {{t.ink}}; font: 700 18px 'Oswald', sans-serif; cursor: pointer">{{t.label}}</button>
+    </sc-for>
+  </div>
+
+  <div style="padding: 20px 16px 12px; display: flex; flex-direction: column">
+    <sc-for list="{{list}}" as="f" hint-placeholder-count="3">
+      <a href="SovPaulRelire.dc.html" style="display: flex; gap: 14px; align-items: center; padding: 14px 0 16px; border-top: 5px solid #171412">
+        <dc-import name="Board" fen="{{ f.fen }}" size="{{ 88 }}" light="#F6F0E0" dark="#B5A98F" label="{{ f.title }}" hint-size="92px,92px"></dc-import>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <span style="font: {{f.font}}; color: #CF2318">{{f.top}}</span>
+          <span style="font: 700 20px/1.2 'Oswald', sans-serif; text-transform: uppercase">{{f.title}}</span>
+          <span style="font: 400 16px/1.3 'PT Sans', sans-serif">{{f.note}}</span>
+        </span>
+        <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#CF2318" stroke-width="3.4" style="flex: none"><path d="M2 12H21M13 4L21 12L13 20"></path></svg>
+      </a>
+    </sc-for>
+    <p style="margin: 0; padding: 14px 0; border-top: 5px solid #171412; font: 700 18px/1.3 'PT Sans', sans-serif">{{reste}}</p>
+  </div>
+
+  <nav aria-label="Navigation de Paul" style="margin-top: auto; background: #171412; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+    <a href="SovPaul.dc.html" style="padding: 14px 0; text-align: center; font: 500 14px 'Oswald', sans-serif; color: #ECE3CE">À trier</a>
+    <a href="SovPaulExplorer.dc.html" style="padding: 14px 0; text-align: center; font: 500 14px 'Oswald', sans-serif; color: #ECE3CE">Explorer</a>
+    <a href="SovPaulPositions.dc.html" style="padding: 14px 0; text-align: center; font: 500 14px 'Oswald', sans-serif; color: #FF7A66">Mes fiches</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":877}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'b' };
+  }
+  renderVals() {
+    const { tab } = this.state;
+    const tabs = [['a', 'Pas finies · 2'], ['b', 'Publiées · 40']].map(([id, label]) => ({
+      label, on: tab === id,
+      bg: tab === id ? '#171412' : '#ECE3CE', ink: tab === id ? '#FFF9EA' : '#171412',
+      pick: () => this.setState({ tab: id })
+    }));
+    const list = (tab === 'a' ? [
+      { top: 'Racontée hier · 0:47', title: '[Titre proposé]', note: 'À relire', fen: 'r1bq1rk1/pp2bppp/2n1pn2/2pp4/4P3/3P1NP1/PPPN1PBP/R1BQ1RK1' },
+      { top: 'Racontée le 2 déc. · 1:12', title: '[Titre proposé]', note: 'Un coup à vérifier', fen: 'r1bqkbnr/pp2pppp/2np4/2p5/4P3/3P1NP1/PPP2P1P/RNBQKB1R' }
+    ] : [
+      { top: '08', title: 'Ils ont ton adresse', note: 'Vue dans 7 parties', fen: 'r1bqkb1r/pp2pppp/2n2n2/2pp4/8/3P1NP1/PPP1PPBP/RNBQ1RK1' },
+      { top: '07', title: 'Ne donne pas ton adresse', note: 'Vue dans 12 parties', fen: 'r1bqkb1r/pp2pppp/2n2n2/2pp4/8/5NP1/PPPPPPBP/RNBQ1RK1' },
+      { top: '06', title: '[Titre de la fiche]', note: 'Vue dans [x] parties', fen: 'r1bq1rk1/pp2bppp/2n1pn2/2pp4/4P3/3P1NP1/PPPN1PBP/R1BQ1RK1' },
+      { top: '05', title: '[Titre de la fiche]', note: 'Vue dans [x] parties', fen: 'r1bqkbnr/pp2pppp/2np4/2p5/4P3/3P1NP1/PPP2P1P/RNBQKB1R' }
+    ]).map((f) => ({ ...f, font: tab === 'a' ? "700 15px/1.3 'PT Sans', sans-serif" : "700 30px/32px 'Oswald', sans-serif" }));
+    return { tabs, list, reste: tab === 'a' ? 'Touche, relis, publie. Rien ne presse.' : '+ 36 autres fiches' };
+  }
+}
+</script>
+</body>
+</html>

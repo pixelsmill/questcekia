@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Paul, positions à trier</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800;1,900&amp;family=Barlow:ital,wght@0,400;0,500;0,700;1,600;1,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+html,body,.sans-barre{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.sans-barre::-webkit-scrollbar{display:none}
+a{color:#111114;text-decoration:none}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; min-height: 1445px; box-sizing: border-box; background: #FFD422; color: #111114; font-family: 'Barlow', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="position: relative; height: 214px; flex: none">
+    <svg aria-hidden="true" width="390" height="156" viewBox="0 0 390 156" style="position: absolute; left: 0; top: 0"><path d="M0 0H390V68L0 132Z" fill="#1D4ED8"></path><path d="M0 132L390 68V80L0 144Z" fill="#111114"></path></svg>
+    <span style="position: absolute; left: 16px; top: 8px; height: 44px; display: flex; align-items: center; gap: 8px; font: italic 900 24px 'Barlow Condensed', sans-serif; text-transform: uppercase; color: #FFFFFF">L'atelier</span>
+    <h1 style="position: absolute; left: 20px; top: 66px; margin: 0; transform: rotate(-9.3deg); transform-origin: 0 100%; font: italic 900 52px/56px 'Barlow Condensed', sans-serif; text-transform: uppercase; color: #FFFFFF; white-space: nowrap">Salut Paul !</h1>
+    <p style="position: absolute; left: 16px; right: 12px; top: 154px; margin: 0; font: 500 16px/21px 'Barlow', sans-serif">Cette semaine, 6 joueurs ont partagé 14 parties. Trois positions t'attendent.</p>
+  </div>
+
+  <div style="padding: 0 16px 12px; display: flex; flex-direction: column; gap: 16px">
+    <sc-for list="{{cards}}" as="c" hint-placeholder-count="3">
+      <article style="padding-top: 10px; border-top: 8px solid #111114">
+        <span style="display: block; margin-bottom: 10px; font: italic 900 20px/1.2 'Barlow Condensed', sans-serif; text-transform: uppercase; color: #E3261B">{{c.kicker}}</span>
+        <div style="display: flex; gap: 14px; align-items: flex-start">
+          <dc-import name="Board" fen="{{ c.fen }}" size="{{ 136 }}" light="#FFFFFF" dark="#7FA5F5" label="{{ c.alt }}" hint-size="140px,140px"></dc-import>
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0">
+            <p style="margin: 0; font: 700 18px/1.28 'Barlow', sans-serif">{{c.question}}</p>
+            <span style="font: 400 14px/1.35 'Barlow', sans-serif; color: #3A3A40">{{c.moves}}</span>
+            <a href="KiaPaulExplorer.dc.html" style="min-height: 44px; display: flex; align-items: center; font: 700 16px 'Barlow', sans-serif; text-decoration: underline">Ils ont joué quoi ?</a>
+          </div>
+        </div>
+        <div style="margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+          <a href="KiaRaconter.dc.html" style="grid-column: 1 / -1; height: 60px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 10px; border: none; background: #E3261B; color: #FFFFFF; font: italic 900 24px 'Barlow Condensed', sans-serif; text-transform: uppercase; cursor: pointer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" style="flex: none"><rect x="8.5" y="1" width="7" height="13" rx="3.5" fill="#FFFFFF" stroke="none"></rect><path d="M4.500 10.500a7.500 7.500 0 0 0 15 0M12 18V23"></path></svg>Raconter</a>
+          <button type="button" style="height: 50px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 10px; border: none; background: #111114; color: #FFFFFF; font: italic 900 18px 'Barlow Condensed', sans-serif; text-transform: uppercase; cursor: pointer">C'est KIA</button>
+          <button type="button" style="height: 50px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 3px solid #111114; background: #FFFFFF; color: #111114; font: italic 900 18px 'Barlow Condensed', sans-serif; text-transform: uppercase; cursor: pointer">Hors sujet</button>
+          <button type="button" style="grid-column: 1 / -1; height: 44px; border: none; background: none; color: #111114; font: 400 16px 'Barlow', sans-serif; text-decoration: underline; cursor: pointer">Passer, plus tard</button>
+        </div>
+      </article>
+    </sc-for>
+  </div>
+
+  <nav aria-label="Navigation de Paul" style="margin-top: auto; border-top: 2.5px solid #111114; background: #FFFFFF; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+    <a href="KiaPaul.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #E3261B">À trier</a>
+    <a href="KiaPaulExplorer.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #111114">Explorer</a>
+    <a href="KiaPaulPositions.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #111114">Mes positions</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1445}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      cards: [
+        { kicker: '8 parties, 5 joueurs', question: 'Elle revient souvent. Position clé ou pas ?', moves: '1.Cf3 d5 2.g3 Cf6 3.Fg2 c5 4.O-O Cc6', fen: 'r1bqkb1r/pp2pppp/2n2n2/2pp4/8/5NP1/PPPPPPBP/RNBQ1RK1', alt: 'Position KIA après le petit roque' },
+        { kicker: 'Nouvelle branche', question: 'Celle-ci, c’est vraiment de la KIA ?', moves: '1.e4 c5 2.Cf3 d6 3.d3 Cc6 4.g3', fen: 'r1bqkbnr/pp2pppp/2np4/2p5/4P3/3P1NP1/PPP2P1P/RNBQKB1R', alt: 'Sicilienne avec d3 et g3' },
+        { kicker: '3 défaites ici', question: 'Trois joueurs ont perdu après ce moment. Un conseil ?', moves: '1.e4 e6 2.d3 d5 3.Cd2 Cf6 4.Cgf3 c5 5.g3 Cc6 6.Fg2 Fe7 7.O-O O-O', fen: 'r1bq1rk1/pp2bppp/2n1pn2/2pp4/4P3/3P1NP1/PPPN1PBP/R1BQ1RK1', alt: 'KIA contre la française, les deux camps ont roqué' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

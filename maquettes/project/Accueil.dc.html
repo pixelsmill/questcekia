@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Accueil</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&amp;family=DM+Sans:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1B1A2E;text-decoration:none}a:hover{color:#E8442E}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1280px; box-sizing: border-box; background: #F4ECD8; font-family: 'DM Sans', sans-serif; color: #1B1A2E; display: flex; flex-direction: column">
+
+  <header style="padding: 20px 24px 8px; display: flex; align-items: center; justify-content: space-between">
+    <span style="font: 400 20px 'Bungee', sans-serif">Qu'est-ce <span style="color: #E8442E">KIA</span> ?</span>
+  </header>
+
+  <section style="margin: 8px 24px 22px; display: flex; flex-direction: column; gap: 10px">
+    <h1 style="margin: 0; font: 400 22px/1.15 'Bungee', sans-serif">Bientôt tout sur l'attaque est-indienne.</h1>
+    <p style="margin: 0; font: 400 15px/1.45 'DM Sans', sans-serif">C'est une ouverture d'échecs avec les Blancs. Sindarov l'a sortie deux fois au championnat du monde. La première, il gagne. La deuxième… on t'expliquera. Ici, on apporte ses parties et Paul raconte les positions qui comptent. Une position après l'autre, on finira bien par tout savoir. Ou presque.</p>
+  </section>
+
+  <section style="margin: 0 16px; padding: 16px; background: #2F4FD8; color: #FFF8E8; border-radius: 8px; display: flex; flex-direction: column; gap: 10px">
+    <span style="font: 700 12px 'Space Mono', monospace; letter-spacing: 1px; color: #F2B135">TU DÉCOUVRES ?</span>
+    <span style="font: 400 18px/1.2 'Bungee', sans-serif">La KIA en une minute, racontée par Paul</span>
+    <button type="button" style="align-self: flex-start; height: 44px; padding: 0 18px; display: flex; align-items: center; gap: 10px; border: 1.5px solid #FFF8E8; border-radius: 999px; background: #F2B135; color: #1B1A2E; font: 700 14px 'DM Sans', sans-serif; cursor: pointer">
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="#1B1A2E"><path d="M7 4l13 8-13 8z"></path></svg>
+      Écouter · 1:05
+    </button>
+  </section>
+
+  <a href="Explorer.dc.html" style="margin: 16px 16px 0; display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #1B1A2E; color: #F4ECD8; border-radius: 12px">
+    <span style="font: 700 12px 'Space Mono', monospace; letter-spacing: 1px; color: #F2B135">EXPLORER LA KIA</span>
+    <span style="font: 400 20px/1.15 'Bungee', sans-serif">Depuis le premier coup, choisis ton chemin</span>
+    <span style="display: flex; justify-content: center; padding: 6px 4px 8px 0">
+      <dc-import name="Board" fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR" size="{{ 240 }}" arrows="{{ startArrows }}" label="Position de départ avec les premiers coups de la KIA" hint-size="244px,244px"></dc-import>
+    </span>
+    <span style="height: 48px; display: flex; align-items: center; justify-content: center; background: #F2B135; color: #1B1A2E; border-radius: 999px; font: 700 15px 'DM Sans', sans-serif">Commencer →</span>
+  </a>
+
+  <a href="Fiches.dc.html" style="margin: 16px 16px 0; height: 212px; box-sizing: border-box; padding: 16px; display: flex; align-items: flex-end; justify-content: space-between; background: #E8442E; color: #FFF8E8; border-radius: 12px">
+    <span style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font: 400 120px/112px 'Bungee', sans-serif">40</span>
+      <span style="font: 400 26px/28px 'Bungee', sans-serif">positions<br>commentées</span>
+    </span>
+    <span aria-hidden="true" style="flex: none; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #1B1A2E"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2B135" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></span>
+  </a>
+
+  <a href="MesParties.dc.html" style="margin: 16px 16px 24px; height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; background: #F2B135; border-radius: 8px">
+    <span style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font: 400 16px/20px 'Bungee', sans-serif">C'est quoi ton problème ?</span>
+      <span style="font: 500 14px/18px 'DM Sans', sans-serif">Partager une partie</span>
+    </span>
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B1A2E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"></path></svg>
+  </a>
+
+  <nav aria-label="Navigation" style="margin-top: auto; border-top: 1.5px solid #1B1A2E; background: #FFF8E8; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+    <a href="Accueil.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif; color: #E8442E">Accueil</a>
+    <a href="Fiches.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif">Positions</a>
+    <a href="Explorer.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif">Explorer</a>
+    <a href="MesParties.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif">Mes parties</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1280}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      startArrows: [
+        { from: 'g1', to: 'f3', color: '#E8442E', label: 'Cf3' },
+        { from: 'e2', to: 'e4', color: '#1F8A8A', label: 'e4' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

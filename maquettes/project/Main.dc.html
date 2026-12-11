@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Une position commentée</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&amp;family=DM+Sans:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+html,body,.sans-barre{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.sans-barre::-webkit-scrollbar{display:none}
+a{color:#1B1A2E;text-decoration:none}a:hover{color:#E8442E}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1198px; box-sizing: border-box; background: #F4ECD8; font-family: 'DM Sans', sans-serif; color: #1B1A2E; display: flex; flex-direction: column">
+
+  <header style="padding: 20px 24px 16px; display: flex; flex-direction: column; gap: 4px">
+    <span style="font: 700 12px 'Space Mono', monospace; letter-spacing: 1px; color: #4A4860">EXPLORER</span>
+    <h1 style="margin: 0; font: 400 24px/1.1 'Bungee', sans-serif"><a href="ExplorerFiche.dc.html">&lt; RETOUR</a></h1>
+  </header>
+
+  <section style="margin: 0 16px 22px; background: #FFF8E8; border: 3px solid #1B1A2E; border-radius: 16px; box-shadow: 6px 6px 0 #1B1A2E; overflow: hidden">
+    <div style="background: #E8442E; color: #FFF8E8; height: 38px; box-sizing: border-box; padding: 0 16px; display: flex; justify-content: space-between; align-items: center; font: 700 12px 'Space Mono', monospace; letter-spacing: 1px">
+      <span>POSITION N°07</span>
+      <span>KIA · BLANCS</span>
+    </div>
+    <div style="padding: 12px 16px 0; display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0 0 -2px; height: 56px; overflow: hidden; font: 400 26px/28px 'Bungee', sans-serif; color: #1B1A2E">Ne donne pas ton adresse</h2>
+      <div style="height: 26px; margin-bottom: 22px; display: flex; gap: 8px; align-items: center; white-space: nowrap; overflow: hidden">
+        <span style="background: #1F8A8A; color: #FFF8E8; font: 700 12px 'DM Sans', sans-serif; padding: 5px 10px; border-radius: 999px">Vue dans 12 parties</span>
+        <span style="background: #F2B135; color: #1B1A2E; font: 700 12px 'DM Sans', sans-serif; padding: 5px 10px; border-radius: 999px">1000 – 1800 Elo</span>
+      </div>
+      <div style="display: flex; justify-content: center; margin: 0 -19px; padding: 4px 0 0 0">
+        <div style="flex: none; width: 358px; height: 358px; box-sizing: border-box; border: 3px solid #1B1A2E; overflow: hidden"><div style="margin: -2px"><dc-import name="Board" size="{{ 352 }}" arrows="{{ arrows }}" label="Position après 1.Cf3 d5 2.g3 Cf6 3.Fg2 c5 4.O-O Cc6" hint-size="356px,356px"></dc-import></div></div>
+      </div>
+      <sc-if value="{{ ligneDesCoups }}" hint-placeholder-val="{{ false }}">
+      <div class="sans-barre" style="display: flex; gap: 4px; align-items: center; overflow-x: auto; white-space: nowrap">
+        <span style="font: 700 11px 'Space Mono', monospace; background: #1B1A2E; color: #F4ECD8; padding: 5px 6px; border-radius: 6px">1.Cf3 d5</span>
+        <span style="font: 700 11px 'Space Mono', monospace; background: #1B1A2E; color: #F4ECD8; padding: 5px 6px; border-radius: 6px">2.g3 Cf6</span>
+        <span style="font: 700 11px 'Space Mono', monospace; background: #1B1A2E; color: #F4ECD8; padding: 5px 6px; border-radius: 6px">3.Fg2 c5</span>
+        <span style="font: 700 11px 'Space Mono', monospace; background: #E8442E; color: #FFF8E8; padding: 5px 6px; border-radius: 6px">4.O-O Cc6</span>
+        <span style="font: 700 11px 'Space Mono', monospace; padding: 4px 6px; border: 1.5px dashed #1B1A2E; border-radius: 6px">5.?</span>
+      </div>
+      </sc-if>
+      <sc-if value="{{ fleches }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; gap: 10px">
+        <button type="button" aria-label="Coup précédent" style="flex: 1; height: 44px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #1B1A2E; border-radius: 8px; background: #FFF8E8; cursor: pointer">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B1A2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
+        </button>
+        <button type="button" aria-label="Coup suivant" style="flex: 1; height: 44px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #1B1A2E; border-radius: 8px; background: #FFF8E8; cursor: pointer">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B1A2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+        </button>
+      </div>
+      </sc-if>
+    </div>
+
+    <article style="background: #FFF8E8">
+      <div style="background: #1B1A2E; color: #F2B135; padding: 8px 16px; font: 400 14px 'Bungee', sans-serif">Le réflexe</div>
+      <p style="margin: 0; padding: 14px 16px; font: 700 18px/1.35 'DM Sans', sans-serif">Avant de jouer d3, demande-toi : qu'est-ce que mon adversaire apprend de ce coup ?</p>
+    </article>
+
+    <article style="background: #FFF8E8">
+      <div style="background: #1F8A8A; color: #FFF8E8; padding: 8px 16px; font: 400 14px 'Bungee', sans-serif">Comprendre</div>
+      <ul style="margin: 0; padding: 14px 16px 14px 34px; display: flex; flex-direction: column; gap: 8px; font: 400 15px/1.45 'DM Sans', sans-serif">
+        <li>Tant que d3 n'est pas joué, les Noirs ne savent pas si tu vises la KIA, un Réti avec c4 ou autre chose.</li>
+        <li>Chaque coup d'attente utile (roque, Te1…) les oblige à se découvrir en premier.</li>
+        <li>[Variantes et nuances de Paul à compléter]</li>
+      </ul>
+    </article>
+
+    <article style="background: #F2B135">
+      <div style="background: #1B1A2E; color: #F2B135; padding: 8px 16px; font: 400 14px 'Bungee', sans-serif">Et alors ?</div>
+      <blockquote style="margin: 0; padding: 14px 16px 16px; font: 500 italic 17px/1.4 'DM Sans', sans-serif">« Les jeunes qui annoncent leurs vacances sur les réseaux, ils rentrent et la maison est vide. d3 trop tôt, c'est pareil : tu donnes ton adresse. »</blockquote>
+      <sc-if value="{{ audio }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 4px 16px 16px">
+        <button type="button" aria-label="Écouter Paul" style="width: 48px; height: 48px; border-radius: 50%; border: 3px solid #1B1A2E; background: #E8442E; display: flex; align-items: center; justify-content: center; cursor: pointer">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#FFF8E8"><path d="M7 4l13 8-13 8z"></path></svg>
+        </button>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+          <div style="height: 6px; background: #1B1A2E; opacity: 0.25; border-radius: 3px"></div>
+          <span style="font: 700 12px 'Space Mono', monospace">La voix de Paul · 0:42</span>
+        </div>
+      </div>
+      </sc-if>
+    </article>
+  </section>
+
+  <nav aria-label="Navigation" style="margin-top: auto; border-top: 1.5px solid #1B1A2E; background: #FFF8E8; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+    <a href="Accueil.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif">Accueil</a>
+    <a href="Fiches.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif">Positions</a>
+    <a href="Explorer.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif; color: #E8442E">Explorer</a>
+    <a href="MesParties.dc.html" style="padding: 12px 0; text-align: center; font: 700 12px 'DM Sans', sans-serif">Mes parties</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"audio":{"editor":"boolean","default":false},"ligneDesCoups":{"editor":"boolean","default":false},"fleches":{"editor":"boolean","default":false},"$preview":{"width":390,"height":1198}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      audio: this.props.audio ?? false,
+      ligneDesCoups: this.props.ligneDesCoups ?? false,
+      fleches: this.props.fleches ?? false,
+      arrows: [
+        { from: 'd2', to: 'd4', color: '#2F4FD8', label: 'd4' },
+        { from: 'b2', to: 'b3', color: '#2F4FD8', label: 'b3' },
+        { from: 'c2', to: 'c4', color: '#2F4FD8', label: 'c4' },
+        { from: 'd2', to: 'd3', color: '#2F4FD8', label: 'd3' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

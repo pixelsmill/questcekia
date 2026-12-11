@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Explorer, sur une position commentée</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800;1,900&amp;family=Barlow:ital,wght@0,400;0,500;0,700;1,600;1,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+html,body,.sans-barre{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.sans-barre::-webkit-scrollbar{display:none}
+a{color:#111114;text-decoration:none}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; min-height: 1096px; box-sizing: border-box; background: #FFD422; color: #111114; font-family: 'Barlow', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <a href="KiaPosition.dc.html" style="position: relative; display: block; height: 264px; flex: none">
+    <svg aria-hidden="true" width="390" height="264" viewBox="0 0 390 264" style="position: absolute; left: 0; top: 0"><path d="M0 0H390V150L0 214Z" fill="#1D4ED8"></path><path d="M0 214L390 150V164L0 228Z" fill="#111114"></path></svg>
+    <span style="position: absolute; left: 16px; top: 8px; height: 44px; display: flex; align-items: center; gap: 8px; font: italic 900 24px 'Barlow Condensed', sans-serif; text-transform: uppercase; color: #FFFFFF">Explorer</span>
+    <span style="position: absolute; right: 96px; top: 22px; font: italic 800 18px/22px 'Barlow Condensed', sans-serif; color: #FFFFFF">Position</span>
+    <span style="position: absolute; right: 16px; top: 4px; font: italic 900 64px/60px 'Barlow Condensed', sans-serif; color: #FFD422">07</span>
+    <strong style="position: absolute; left: 20px; top: 102px; margin: 0; transform: rotate(-9.3deg); transform-origin: 0 100%; font: italic 900 48px/44px 'Barlow Condensed', sans-serif; text-transform: uppercase; color: #FFFFFF; white-space: nowrap">Ne donne pas<br>ton adresse</strong>
+    <span aria-hidden="true" style="position: absolute; left: 316px; top: 70px; width: 52px; height: 52px; border-radius: 50%; background: #E3261B; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" style="flex: none"><path d="M12 2V21M4 13L12 21L20 13"></path></svg></span><span style="position: absolute; right: 16px; top: 230px"><span style="display: flex; gap: 8px; justify-content: flex-end"><span style="padding: 6px 11px; background: #111114; color: #FFFFFF; transform: skewX(-10deg); font: italic 800 16px/1 'Barlow Condensed', sans-serif">Vue dans 12 parties</span><span style="padding: 6px 11px; background: #FFFFFF; color: #111114; transform: skewX(-10deg); font: italic 800 16px/1 'Barlow Condensed', sans-serif">1000 – 1800 Elo</span></span></span>
+  </a>
+  <div style="flex: none; margin: 0 8px; padding: 11px; background: #E3261B"><div style="width: 352px; height: 352px; overflow: hidden"><div style="margin: -2px"><dc-import name="Board" size="{{ 352 }}" fen="r1bqkb1r/pp2pppp/2n2n2/2pp4/8/5NP1/PPPPPPBP/RNBQ1RK1" light="#FFFFFF" dark="#7FA5F5" arrows="{{ arrows }}" label="Position après 1.Cf3 d5 2.g3 Cf6 3.Fg2 c5 4.O-O Cc6" hint-size="356px,356px"></dc-import></div></div></div>
+  <div style="margin: 4px 16px 0; display: flex; align-items: center">
+    <a href="KiaExplorer.dc.html" aria-label="Coup précédent" style="flex: none; width: 36px; height: 44px; padding: 0; display: flex; align-items: center; border: none; background: none; cursor: pointer; justify-content: flex-start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111114" stroke-width="3.4" style="flex: none"><path d="M22 12H3M11 4L3 12L11 20"></path></svg></a>
+    <div class="sans-barre" style="flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap"><div style="width: max-content; margin: 0 auto; display: flex; gap: 7px; font: 400 15px/20px 'Barlow', sans-serif"><span>1.Cf3 d5</span><span>2.g3 Cf6</span><span>3.Fg2 c5</span><strong style="color: #B01A10">4.O-O Cc6</strong><span>5.?</span></div></div>
+    <button type="button" aria-label="Coup suivant" style="flex: none; width: 36px; height: 44px; padding: 0; display: flex; align-items: center; border: none; background: none; cursor: pointer; justify-content: flex-end"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111114" stroke-width="3.4" style="flex: none"><path d="M2 12H21M13 4L21 12L13 20"></path></svg></button>
+  </div>
+  <div style="margin: 18px 0 14px"><div style="position: relative; flex: none; height: 44px; box-sizing: border-box; border-top: 2.5px solid #111114; border-bottom: 2.5px solid #111114; background: #111114; color: #FFFFFF"><h2 style="margin: 0; padding-left: 16px; font: italic 900 26px/38px 'Barlow Condensed', sans-serif; text-transform: uppercase">Tu vas faire quoi ?</h2><svg aria-hidden="true" width="110" height="76" viewBox="0 0 110 76" style="position: absolute; right: 14px; top: -8px"><g stroke="#8A8A93" stroke-width="2.5" stroke-linejoin="round"><path d="M46 34L10 58L22 74L62 44Z" fill="#111114"></path><path d="M48 44L86 75L98 60L64 32Z" fill="#111114"></path><path d="M19 52L31 67L22 74L10 58Z" fill="#E3261B"></path><path d="M77 68L90 53L98 60L86 75Z" fill="#E3261B"></path><path d="M38 12Q55 4 72 12Q80 28 72 44Q55 52 38 44Q30 28 38 12Z" fill="#111114"></path><path d="M37 34Q54 32 70 13" fill="none"></path></g></svg></div></div>
+  <div style="padding: 0 16px 24px; display: flex; flex-direction: column; gap: 10px">
+    <sc-for list="{{choices}}" as="c" hint-placeholder-count="4">
+      <a href="{{c.href}}" style="min-height: {{c.min}}; box-sizing: border-box; display: flex; gap: 12px; align-items: center; padding: 6px 12px 6px 8px; background: #FFFFFF; border: 2.5px solid #111114">
+        <span style="flex: none; width: 84px; display: flex; gap: 4px; align-items: center; font: italic 900 24px/30px 'Barlow Condensed', sans-serif"><sc-if value="{{c.wp}}" hint-placeholder-val="{{ false }}"><img src="/_blob/d7a1ab8bea701ad3f4324259703677c0" alt="" style="width: 34px; height: 34px"></sc-if>{{c.move}}</span>
+        <span style="flex: 1; min-width: 0; font: 700 16px/1.25 'Barlow', sans-serif">{{c.idea}}</span>
+        <span style="flex: none; display: flex; flex-direction: column; gap: 4px; align-items: flex-end; font: 400 14px/18px 'Barlow', sans-serif">
+          <sc-if value="{{c.fiches}}" hint-placeholder-val="{{ false }}"><span style="padding: 4px 9px; background: #E3261B; color: #FFFFFF; transform: skewX(-10deg); font: italic 800 16px/18px 'Barlow Condensed', sans-serif">{{c.fiches}}</span></sc-if>
+          <span>{{c.count}}</span>
+        </span>
+      </a>
+    </sc-for>
+  </div>
+
+  <nav aria-label="Navigation" style="margin-top: auto; border-top: 2.5px solid #111114; background: #FFFFFF; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+    <a href="AccueilKia.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #111114">Accueil</a>
+    <a href="KiaFiches.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #111114">Positions</a>
+    <a href="KiaExplorer.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #E3261B">Explorer</a>
+    <a href="KiaMesParties.dc.html" style="padding: 13px 0; text-align: center; font: italic 800 17px 'Barlow Condensed', sans-serif; color: #111114">Mes parties</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1096}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      arrows: [['d2', 'd4'], ['b2', 'b3'], ['c2', 'c4'], ['d2', 'd3']].map(([from, to]) => ({ from, to, color: '#E3261B', label: to })),
+      choices: [
+        {"move": "c4", "wp": true, "bp": false, "bn": false, "idea": "Garder le flou, frapper au centre", "count": "3 parties", "fiches": "2 positions", "href": "KiaExplorerFiche.dc.html", "min": "66px"},
+        {"move": "d3", "wp": true, "bp": false, "bn": false, "idea": "Tranquille, j'installe la maison", "count": "7 parties", "fiches": "1 position", "href": "KiaExplorerMouais.dc.html", "min": "66px"},
+        {"move": "d4", "wp": true, "bp": false, "bn": false, "idea": "", "count": "2 parties", "fiches": "", "href": "KiaHorsSujet.dc.html", "min": "50px"},
+        {"move": "b3", "wp": true, "bp": false, "bn": false, "idea": "", "count": "1 partie", "fiches": "", "href": "KiaExplorerFiche.dc.html", "min": "50px"}
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
