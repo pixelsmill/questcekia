@@ -1,0 +1,89 @@
+<div class="echiquier" [class.echiquier--sans-coordonnees]="!coordonnees()">
+  @if (coordonnees()) {
+    <span class="echiquier__rangees" aria-hidden="true">
+      @for (r of rangees(); track r) {
+        <span>{{ r }}</span>
+      }
+    </span>
+  }
+
+  <div
+    class="echiquier__cadre"
+    [attr.role]="interactif() ? 'group' : 'img'"
+    [attr.aria-label]="label()"
+  >
+    <div #plateau class="echiquier__plateau" [class.echiquier__plateau--inerte]="!interactif()">
+      <div class="echiquier__cases" [attr.aria-hidden]="interactif() ? null : 'true'">
+        @for (c of cases(); track c.nom) {
+          <button
+            type="button"
+            class="case"
+            [class.case--claire]="c.claire"
+            [class.case--foncee]="!c.claire"
+            [class.case--selectionnee]="c.selectionnee"
+            [class.case--dernier-coup]="c.dernierCoup"
+            [class.case--echec]="c.echec"
+            [attr.data-case]="c.nom"
+            [attr.aria-label]="c.label"
+            [attr.aria-pressed]="interactif() ? c.selectionnee : null"
+            [tabindex]="interactif() ? 0 : -1"
+            (click)="onCaseClic(c.nom)"
+          >
+            @if (c.destination) {
+              <span class="case__cible" [class.case__cible--prise]="c.prise"></span>
+            }
+          </button>
+        }
+      </div>
+
+      <div class="echiquier__pieces" aria-hidden="true">
+        @for (p of pieces(); track p.id) {
+          @let g = glisse();
+          <img
+            class="piece"
+            [class.piece--glisse]="g?.id === p.id && g?.bouge"
+            [src]="image(p.piece)"
+            alt=""
+            draggable="false"
+            [attr.data-case]="p.square"
+            [style.left.%]="gauche(p.square)"
+            [style.top.%]="haut(p.square)"
+            [style.transform]="
+              g?.id === p.id && g?.bouge
+                ? 'translate(' + g!.dx + 'px, ' + g!.dy + 'px) scale(1.12)'
+                : null
+            "
+            (pointerdown)="onPointerDown($event, p)"
+            (pointermove)="onPointerMove($event)"
+            (pointerup)="onPointerUp($event)"
+            (pointercancel)="onPointerCancel()"
+          />
+        }
+      </div>
+
+      @if (flechesAffichees().length) {
+        <svg class="echiquier__fleches" viewBox="0 0 8 8" aria-hidden="true">
+          @for (f of flechesAffichees(); track $index) {
+            <g [attr.fill]="f.couleur" [attr.stroke]="f.couleur">
+              <path [attr.d]="f.d" stroke-width="0.2" stroke-linecap="round" fill="none" />
+              <polygon [attr.points]="f.tete" stroke="none" />
+            </g>
+          }
+        </svg>
+      }
+
+      <div class="echiquier__decor">
+        <ng-content />
+      </div>
+    </div>
+  </div>
+
+  @if (coordonnees()) {
+    <span></span>
+    <span class="echiquier__colonnes" aria-hidden="true">
+      @for (c of colonnes(); track c) {
+        <span>{{ c }}</span>
+      }
+    </span>
+  }
+</div>
