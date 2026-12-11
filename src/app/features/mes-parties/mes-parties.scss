@@ -1,0 +1,16 @@
+:host {
+  display: block;
+}
+
+.page {
+  padding: 24px var(--marge);
+
+  &__titre {
+    font-size: 34px;
+    line-height: 1.15;
+  }
+
+  &__texte {
+    margin: 12px 0 0;
+  }
+}

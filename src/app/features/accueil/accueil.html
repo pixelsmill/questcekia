@@ -1,0 +1,91 @@
+<div class="titre" role="img" aria-label="Qu'est-ce KIA ?">
+  <svg class="titre__fond" aria-hidden="true" viewBox="0 0 390 372">
+    <circle cx="322" cy="84" r="78" fill="#171412" />
+    <path d="M0 92L390 10V104L0 186Z" fill="#CF2318" />
+    <path d="M0 356L390 274" stroke="#171412" stroke-width="10" />
+    <path d="M0 372L390 290" stroke="#171412" stroke-width="2.5" />
+  </svg>
+  <span class="titre__haut" aria-hidden="true">Qu'est-ce</span>
+  <span class="titre__kia" aria-hidden="true">KIA<span class="titre__question">?</span></span>
+</div>
+
+<section class="intro">
+  <h1 class="intro__titre">Bientôt tout sur l'attaque est-indienne.</h1>
+  <p class="intro__texte">
+    C'est une ouverture d'échecs avec les Blancs. Sindarov l'a sortie deux fois au championnat du
+    monde. La première, il gagne. La deuxième… on t'expliquera. Ici, on apporte ses parties et Paul
+    raconte les positions qui comptent. Une fiche après l'autre, on finira bien par tout savoir. Ou
+    presque.
+  </p>
+</section>
+
+<section class="video">
+  <button
+    type="button"
+    class="video__lecture"
+    aria-label="Écouter Paul, 1 minute 05 (bientôt)"
+    aria-disabled="true"
+  >
+    <tabler-icon icon="player-play-filled" [size]="34" color="#FFF9EA" />
+  </button>
+  <div>
+    <span class="surtitre">Tu découvres ? · 1:05</span>
+    <h2 class="video__titre">La KIA en une minute, racontée par Paul</h2>
+  </div>
+</section>
+
+<section class="explorer">
+  <span class="surtitre">Explorer la KIA</span>
+  <h2 class="explorer__titre">Depuis le premier coup, prépare la victoire</h2>
+
+  <app-echiquier [fen]="fenKia" [interactif]="false" [label]="labelEchiquier">
+    <div class="desordre">
+      @for (n of noirs; track $index) {
+        <img
+          class="desordre__piece"
+          [src]="n.image"
+          alt=""
+          [style.left.%]="n.gauche"
+          [style.top.%]="n.haut"
+          [style.transform]="'rotate(' + n.rotation + 'deg)'"
+        />
+      }
+      <span
+        class="desordre__disque"
+        [style.left.%]="disque.gauche"
+        [style.top.%]="disque.haut"
+        [style.width.%]="disque.taille"
+        >!!</span
+      >
+    </div>
+  </app-echiquier>
+
+  <a class="bouton-rouge" routerLink="/explorer">
+    Tu vas faire quoi ?
+    <tabler-icon icon="arrow-right" [size]="26" [stroke]="3.4" color="#FFF9EA" />
+  </a>
+</section>
+
+<a class="tuile-fiches" routerLink="/fiches">
+  <svg
+    class="tuile-fiches__coin"
+    aria-hidden="true"
+    viewBox="0 0 390 64"
+    preserveAspectRatio="none"
+  >
+    <path d="M0 -1H390L0 63Z" fill="#ECE3CE" />
+  </svg>
+  <span class="tuile-fiches__nombre">40</span>
+  <span class="tuile-fiches__libelle">fiches KIA</span>
+  <span class="tuile-fiches__rond">
+    <tabler-icon icon="arrow-right" [size]="28" [stroke]="3.4" color="#FFF9EA" />
+  </span>
+</a>
+
+<a class="probleme" routerLink="/mes-parties">
+  <span>
+    <span class="probleme__titre">C'est quoi ton problème ?</span>
+    <span class="probleme__texte">Partager une partie</span>
+  </span>
+  <tabler-icon icon="arrow-right" [size]="30" [stroke]="3.4" color="#CF2318" />
+</a>

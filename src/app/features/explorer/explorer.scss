@@ -1,0 +1,108 @@
+:host {
+  display: block;
+}
+
+.entete {
+  padding: 8px var(--marge) 12px;
+
+  &__marque {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 700 20px var(--police-titre);
+    text-transform: uppercase;
+  }
+
+  &__qu {
+    padding: 0 6px;
+    background: var(--rouge);
+    color: var(--creme);
+  }
+
+  &__kia {
+    font-size: 26px;
+  }
+}
+
+.plateau {
+  margin: 0 var(--marge);
+}
+
+.coups {
+  margin: 4px var(--marge) 0;
+  display: flex;
+  align-items: center;
+
+  &__chevron {
+    flex: none;
+    width: 36px;
+    height: 44px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    border: none;
+    background: none;
+    cursor: pointer;
+
+    &--droite {
+      justify-content: flex-end;
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+  }
+
+  &__liste {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    justify-content: safe center;
+    gap: 7px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    font: 400 15px/20px var(--police-texte);
+  }
+
+  &__coup {
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+
+    &--actif {
+      font-weight: 700;
+      color: var(--rouge-texte);
+    }
+  }
+}
+
+.bandeau {
+  margin: 12px 0 16px;
+  padding: 4px var(--marge);
+  background: var(--encre);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  &__titre {
+    font-size: 34px;
+    line-height: 52px;
+    color: var(--creme);
+    white-space: nowrap;
+  }
+}
+
+.consigne {
+  margin: 0;
+  padding: 0 var(--marge) 24px;
+  font-size: 16px;
+  line-height: 21px;
+}

@@ -1,0 +1,215 @@
+:host {
+  display: block;
+}
+
+/* Titre penché : positions de la maquette (390 × 372 px) converties en unités de largeur. */
+.titre {
+  position: relative;
+  aspect-ratio: 390 / 372;
+  overflow: hidden;
+  container-type: inline-size;
+
+  &__fond {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__haut,
+  &__kia {
+    position: absolute;
+    transform: rotate(-11.9deg);
+    transform-origin: 0 100%;
+    font-family: var(--police-titre);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  &__haut {
+    left: 4.615cqw;
+    top: 20cqw;
+    font-size: 17.436cqw;
+    line-height: 23.077cqw;
+    text-transform: uppercase;
+    color: var(--creme);
+  }
+
+  &__kia {
+    left: 11.795cqw;
+    top: 41.538cqw;
+    font-size: 38.462cqw;
+    line-height: 46.154cqw;
+    letter-spacing: -0.513cqw;
+    color: var(--encre);
+  }
+
+  &__question {
+    margin-left: 3.59cqw;
+    color: var(--rouge);
+  }
+}
+
+.intro {
+  padding: 14px var(--marge) 40px;
+
+  &__titre {
+    margin-bottom: 10px;
+    font-size: 30px;
+    line-height: 1.15;
+  }
+
+  &__texte {
+    margin: 0;
+  }
+}
+
+.video {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px var(--marge);
+  background: var(--encre);
+  color: var(--fond);
+
+  &__lecture {
+    flex: none;
+    width: 76px;
+    height: 76px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--rouge);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: not-allowed;
+  }
+
+  &__titre {
+    margin-top: 4px;
+    font-size: 22px;
+    line-height: 1.2;
+  }
+}
+
+.explorer {
+  padding: 40px var(--marge);
+
+  &__titre {
+    margin: 4px 0 16px;
+    font-size: 30px;
+    line-height: 1.15;
+  }
+}
+
+/* Les Noirs en désordre, posés par-dessus l'échiquier. */
+.desordre {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+
+  &__piece {
+    position: absolute;
+    width: 12.5%;
+    height: 12.5%;
+  }
+
+  &__disque {
+    position: absolute;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--ciel);
+    box-shadow: 0 0.9cqw 0 var(--encre);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-14deg);
+    font:
+      700 14cqw/1 Georgia,
+      'Times New Roman',
+      serif;
+    color: var(--creme);
+  }
+}
+
+.bouton-rouge {
+  margin-top: 18px;
+  height: 60px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--rouge);
+  color: var(--creme);
+  font: 700 24px var(--police-titre);
+  text-transform: uppercase;
+}
+
+.tuile-fiches {
+  position: relative;
+  height: 188px;
+  padding: 0 var(--marge) 22px;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  background: var(--rouge);
+  color: var(--creme);
+  overflow: hidden;
+
+  &__coin {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 64px;
+  }
+
+  &__nombre {
+    font: 700 128px/104px var(--police-titre);
+    letter-spacing: -4px;
+    color: var(--encre);
+  }
+
+  &__libelle {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 2px;
+    font: 700 30px/32px var(--police-titre);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  &__rond {
+    flex: none;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--encre);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.probleme {
+  margin: 40px var(--marge);
+  padding: 14px 0;
+  border-top: 8px solid var(--encre);
+  border-bottom: 2px solid var(--encre);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  &__titre {
+    display: block;
+    font: 700 25px/1.2 var(--police-titre);
+    text-transform: uppercase;
+  }
+
+  &__texte {
+    display: block;
+    margin-top: 4px;
+    font: 400 17px/1.3 var(--police-texte);
+  }
+}

@@ -1,0 +1,63 @@
+<header class="entete">
+  <span class="entete__marque">
+    <span class="entete__qu">Qu'est-ce</span><span class="entete__kia">KIA&nbsp;?</span>
+  </span>
+  <h1 class="visuellement-cache">Explorer</h1>
+</header>
+
+<app-echiquier
+  class="plateau"
+  [fen]="nav.position()"
+  [dernierCoup]="dernierCoup()"
+  [label]="label()"
+  (coup)="onCoup($event)"
+/>
+
+<div class="coups">
+  <button
+    type="button"
+    class="coups__chevron"
+    aria-label="Coup précédent"
+    [disabled]="!nav.peutReculer()"
+    (click)="nav.precedent()"
+  >
+    <tabler-icon icon="chevron-left" [size]="24" [stroke]="3.4" />
+  </button>
+  <ol class="coups__liste" aria-label="Coups joués">
+    @for (c of ligne(); track c.index) {
+      <li>
+        <button
+          type="button"
+          class="coups__coup"
+          [class.coups__coup--actif]="c.actif"
+          [attr.aria-current]="c.actif ? 'step' : null"
+          (click)="nav.allerAuCoup(c.index)"
+        >
+          {{ c.texte }}
+        </button>
+      </li>
+    }
+    @if (!nav.peutAvancer()) {
+      <li class="coups__prochain">{{ prochain() }}</li>
+    }
+  </ol>
+  <button
+    type="button"
+    class="coups__chevron coups__chevron--droite"
+    aria-label="Coup suivant"
+    [disabled]="!nav.peutAvancer()"
+    (click)="nav.suivant()"
+  >
+    <tabler-icon icon="chevron-right" [size]="24" [stroke]="3.4" />
+  </button>
+</div>
+
+<div class="bandeau">
+  <tabler-icon icon="arrow-down" [size]="28" [stroke]="3.4" color="#FFF9EA" />
+  <h2 class="bandeau__titre">{{ traitAuxBlancs() ? 'Coup des Blancs' : 'Réponse des Noirs' }}</h2>
+</div>
+
+<p class="consigne">
+  Joue un coup sur l'échiquier, regarde où ça mène, reviens, recommence. Les fiches de Paul
+  arriveront ici.
+</p>
