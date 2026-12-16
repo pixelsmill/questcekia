@@ -1,6 +1,12 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { Coup, FEN_DEPART } from '../models/echecs.model';
+import { Coup, FEN_DEPART, Orientation } from '../models/echecs.model';
 import { ChessService } from './chess.service';
+
+/** Partie d'un joueur en cours de lecture. */
+export interface PartieOuverte {
+  adversaire: string;
+  orientation: Orientation;
+}
 
 /**
  * Historique d'une ligne de coups et navigation coup par coup.
@@ -17,6 +23,10 @@ export class GameNavigationService {
   private readonly _coups = signal<Coup[]>([]);
   private readonly _index = signal(-1);
 
+  private readonly _partie = signal<PartieOuverte | null>(null);
+
+  /** Partie du joueur affichée, ou null quand on explore librement. */
+  readonly partie = this._partie.asReadonly();
   readonly coups = this._coups.asReadonly();
   readonly index = this._index.asReadonly();
 
@@ -38,6 +48,14 @@ export class GameNavigationService {
     this.fenDepart.set(fen);
     this._coups.set([]);
     this._index.set(-1);
+    this._partie.set(null);
+  }
+
+  ouvrirPartie(coups: Coup[], index: number, partie: PartieOuverte): void {
+    this.fenDepart.set(FEN_DEPART);
+    this._coups.set(coups);
+    this._partie.set(partie);
+    this.allerAuCoup(index);
   }
 
   jouer(coup: Coup): void {
@@ -51,10 +69,11 @@ export class GameNavigationService {
     this._index.set(i + 1);
   }
 
-  chargerPgn(pgn: string): boolean {
-    const partie = this.chessService.chargerPgn(pgn);
+  async chargerPgn(pgn: string): Promise<boolean> {
+    const partie = await this.chessService.chargerPgn(pgn);
     if (!partie) return false;
     this.fenDepart.set(partie.fenDepart);
+    this._partie.set(null);
     this._coups.set(partie.coups);
     this._index.set(partie.coups.length - 1);
     return true;

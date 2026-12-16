@@ -35,4 +35,29 @@ export interface Coup {
   fen: string;
 }
 
+/** Case coloriée sur l'échiquier. */
+export interface CaseColoriee {
+  square: string;
+  color: string;
+}
+
+/** Texte et dessins posés sur une position. */
+export interface Annotation {
+  commentaire: string;
+  fleches: Fleche[];
+  cases: CaseColoriee[];
+}
+
+/** Un coup d'un PGN annoté, avec les variantes qui auraient pu le remplacer. */
+export interface CoupAnnote extends Coup, Annotation {
+  /** Commentaire placé avant le coup. */
+  commentaireAvant: string;
+  /** Avis en codes PGN : « $1 » pour !, « $2 » pour ?, « $18 » pour « les Blancs gagnent »… */
+  avis: string[];
+  /** Autres suites possibles à la place de ce coup. */
+  variantes: CoupAnnote[][];
+  /** Suites qui répondent à ce coup, hors ligne principale (certaines études les rangent ainsi). */
+  suites: CoupAnnote[][];
+}
+
 export const FEN_DEPART = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';

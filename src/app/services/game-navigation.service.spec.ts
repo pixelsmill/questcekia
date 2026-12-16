@@ -60,13 +60,13 @@ describe('GameNavigationService', () => {
     expect(nav.index()).toBe(0);
   });
 
-  it('charge un PGN, même sans « 1. »', () => {
-    expect(nav.chargerPgn('[Event "Club"]\n\nNf3 d5 2. g3')).toBe(true);
+  it('charge un PGN, même sans « 1. »', async () => {
+    expect(await nav.chargerPgn('[Event "Club"]\n\nNf3 d5 2. g3')).toBe(true);
     expect(nav.coups().map((c) => c.san)).toEqual(['Nf3', 'd5', 'g3']);
     expect(nav.index()).toBe(2);
   });
 
-  it('refuse un PGN illisible', () => {
-    expect(nav.chargerPgn('1. e5 e4')).toBe(false);
+  it('refuse un PGN illisible', async () => {
+    expect(await nav.chargerPgn('1. e5 e4')).toBe(false);
   });
 });

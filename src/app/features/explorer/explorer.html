@@ -3,11 +3,21 @@
     <span class="entete__qu">Qu'est-ce</span><span class="entete__kia">KIA&nbsp;?</span>
   </span>
   <h1 class="visuellement-cache">Explorer</h1>
+  @if (nav.partie(); as partie) {
+    <p class="entete__partie">
+      <span class="entete__adversaire">Ta partie contre {{ partie.adversaire }}</span>
+      <button type="button" class="entete__quitter" (click)="nav.reinitialiser()">
+        Quitter <tabler-icon icon="x" [size]="16" [stroke]="3" />
+      </button>
+    </p>
+  }
 </header>
 
 <app-echiquier
   class="plateau"
   [fen]="nav.position()"
+  [orientation]="nav.partie()?.orientation ?? 'white'"
+  [fleches]="fiche()?.fleches ?? []"
   [dernierCoup]="dernierCoup()"
   [label]="label()"
   (coup)="onCoup($event)"
@@ -23,7 +33,7 @@
   >
     <tabler-icon icon="chevron-left" [size]="24" [stroke]="3.4" />
   </button>
-  <ol class="coups__liste" aria-label="Coups joués">
+  <ol #liste class="coups__liste" aria-label="Coups joués">
     @for (c of ligne(); track c.index) {
       <li>
         <button
@@ -52,12 +62,105 @@
   </button>
 </div>
 
-<div class="bandeau">
-  <tabler-icon icon="arrow-down" [size]="28" [stroke]="3.4" color="#FFF9EA" />
-  <h2 class="bandeau__titre">{{ traitAuxBlancs() ? 'Coup des Blancs' : 'Réponse des Noirs' }}</h2>
-</div>
+@if (fiche(); as f) {
+  <div class="onglets">
+    @if (ficheOuverte()) {
+      <button
+        type="button"
+        class="onglets__retour"
+        [attr.aria-label]="'Revenir à ' + question()"
+        (click)="ficheOuverte.set(false)"
+      >
+        <tabler-icon icon="arrow-left" [size]="32" [stroke]="3.2" />
+      </button>
+      <h2 class="onglets__fiche onglets__fiche--ouverte">Fiche<br />#{{ f.numero }}</h2>
+    } @else {
+      <div class="onglets__question" [class.onglets__question--noirs]="!traitAuxBlancs()">
+        <tabler-icon icon="arrow-down" [size]="28" [stroke]="3.4" />
+        <h2 class="onglets__titre">
+          @if (traitAuxBlancs()) {
+            Tu vas<br />faire quoi ?
+          } @else {
+            Réponse<br />des Noirs
+          }
+        </h2>
+      </div>
+      <button
+        type="button"
+        class="onglets__fiche"
+        [attr.aria-label]="'Lire la fiche ' + f.numero + ', ' + f.titre"
+        (click)="ficheOuverte.set(true)"
+      >
+        Fiche<span class="onglets__numero"
+          >#{{ f.numero }} <tabler-icon icon="hand-click" [size]="26" [stroke]="2.2"
+        /></span>
+      </button>
+    }
+  </div>
+} @else {
+  <div class="bandeau" [class.bandeau--blancs]="traitAuxBlancs()">
+    <tabler-icon icon="arrow-down" [size]="28" [stroke]="3.4" color="#FFF9EA" />
+    <h2 class="bandeau__titre">{{ question() }}</h2>
+  </div>
+}
 
-<p class="consigne">
-  Joue un coup sur l'échiquier, regarde où ça mène, reviens, recommence. Les fiches de Paul
-  arriveront ici.
-</p>
+@if (fiche(); as f) {
+  @if (ficheOuverte()) {
+    <article class="fiche">
+      <header class="fiche__entete">
+        <h3 class="fiche__titre">{{ f.titre }}</h3>
+        @if (vues(); as n) {
+          <p class="fiche__vues">Vue dans {{ n === 1 ? 'une' : n }} de tes parties</p>
+        }
+      </header>
+      @if (f.contenu; as c) {
+        <section class="bloc">
+          <span class="bloc__numero" aria-hidden="true">1</span>
+          <div>
+            <h4 class="bloc__titre">Le réflexe</h4>
+            <p class="bloc__reflexe">{{ c.reflexe }}</p>
+          </div>
+        </section>
+        <section class="bloc bloc--filet">
+          <span class="bloc__numero" aria-hidden="true">2</span>
+          <div>
+            <h4 class="bloc__titre">Comprendre</h4>
+            @for (phrase of c.comprendre; track $index) {
+              <p class="bloc__phrase">{{ phrase }}</p>
+            }
+          </div>
+        </section>
+        <section class="bloc bloc--fin">
+          <svg
+            class="bloc__biais"
+            aria-hidden="true"
+            viewBox="0 0 390 40"
+            preserveAspectRatio="none"
+          >
+            <path d="M0 0H390L0 40Z" fill="#ECE3CE" />
+          </svg>
+          <span class="bloc__numero" aria-hidden="true">3</span>
+          <div>
+            <h4 class="bloc__titre">{{ c.fin.titre }}</h4>
+            <p class="bloc__fin">{{ c.fin.texte }}</p>
+          </div>
+        </section>
+      } @else {
+        <p class="consigne">Paul n'a pas encore raconté cette position. Ça viendra.</p>
+      }
+    </article>
+  } @else {
+    <p class="consigne">
+      {{
+        f.contenu
+          ? 'Ici, Paul a quelque chose à te dire. Réfléchis, puis ouvre la fiche.'
+          : "Paul a prévu une fiche ici. Il ne l'a pas encore racontée."
+      }}
+    </p>
+  }
+} @else {
+  <p class="consigne">
+    Joue un coup sur l'échiquier, regarde où ça mène, reviens, recommence. Si Paul a une fiche sur
+    la position, elle apparaît ici.
+  </p>
+}

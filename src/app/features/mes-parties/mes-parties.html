@@ -1,4 +1,103 @@
-<section class="page">
-  <h1 class="page__titre">Mes parties</h1>
-  <p class="page__texte">Bientôt ici : partager une partie et dire où est ton problème.</p>
+<header class="entete">
+  <svg class="entete__fond" aria-hidden="true" viewBox="0 0 390 156">
+    <path d="M0 88L390 6V68L0 150Z" fill="#CF2318" />
+  </svg>
+  <span class="entete__marque">
+    <tabler-icon icon="lock-filled" [size]="20" />
+    Toi et Paul
+  </span>
+  <h1 class="entete__titre">Mes parties</h1>
+</header>
+<p class="intro">
+  Partage une partie : si elle passe par une fiche de Paul, on t'y emmène. Pour l'instant, tes
+  parties restent sur cet appareil. Bientôt, Paul les verra aussi.
+</p>
+
+<section class="partage">
+  <button
+    type="button"
+    class="partage__bouton"
+    aria-controls="panneau-partage"
+    [attr.aria-expanded]="ouvert()"
+    (click)="basculer()"
+  >
+    Partager une partie
+    <tabler-icon [icon]="ouvert() ? 'x' : 'upload'" [size]="28" [stroke]="3" />
+  </button>
+
+  @if (ouvert()) {
+    <div id="panneau-partage" class="partage__panneau">
+      @if (aConfirmer(); as partie) {
+        <p #question class="partage__question" tabindex="-1">Tu jouais qui ?</p>
+        <div class="partage__camps">
+          <button type="button" class="camp" (click)="choisir('w')">
+            <img src="/pieces/wk.png" alt="Blancs" width="44" height="44" />
+            <span class="camp__nom">{{ partie.blancs }}</span>
+          </button>
+          <button type="button" class="camp" (click)="choisir('b')">
+            <img src="/pieces/bk.png" alt="Noirs" width="44" height="44" />
+            <span class="camp__nom">{{ partie.noirs }}</span>
+          </button>
+        </div>
+      } @else {
+        <form (submit)="envoyer($event, lien.value)">
+          <label class="partage__label" for="lien-partie">Le lien de ta partie Lichess</label>
+          <div class="partage__ligne">
+            <input
+              #lien
+              id="lien-partie"
+              class="partage__champ"
+              type="text"
+              inputmode="url"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="lichess.org/…"
+              aria-describedby="partage-message"
+              [attr.aria-invalid]="!!erreur()"
+            />
+            <button type="submit" class="partage__envoyer" [disabled]="enCours()">
+              {{ enCours() ? 'Attends…' : 'Envoyer' }}
+            </button>
+          </div>
+        </form>
+      }
+      <p id="partage-message" class="partage__erreur" role="alert">{{ erreur() }}</p>
+    </div>
+  }
 </section>
+
+@if (lignes().length) {
+  <ul class="parties">
+    @for (l of lignes(); track l.partie.id) {
+      <li class="partie">
+        <app-echiquier
+          class="partie__plateau"
+          aria-hidden="true"
+          [fen]="l.fen"
+          [orientation]="l.partie.camp === 'w' ? 'white' : 'black'"
+          [interactif]="false"
+          [coordonnees]="false"
+        />
+        <div class="partie__texte">
+          <button type="button" class="partie__ouvrir" (click)="ouvrir(l.partie)">
+            <span class="partie__resultat" [class.partie__resultat--perdu]="l.perdu">{{
+              l.partie.resultat
+            }}</span>
+            contre {{ l.adversaire }}
+          </button>
+          <span class="partie__meta">{{ l.meta }}</span>
+          <span class="partie__note" [class.partie__note--fiche]="l.fiche">{{ l.note }}</span>
+        </div>
+        <button
+          type="button"
+          class="partie__retirer"
+          [attr.aria-label]="'Retirer la partie contre ' + l.adversaire"
+          (click)="retirer(l.partie)"
+        >
+          <tabler-icon icon="x" [size]="18" [stroke]="3" />
+        </button>
+      </li>
+    }
+  </ul>
+}

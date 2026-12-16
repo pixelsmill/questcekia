@@ -1,7 +1,18 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  afterRenderEffect,
+  computed,
+  inject,
+  linkedSignal,
+  viewChild,
+} from '@angular/core';
 import { TablerIconComponent } from '@tabler/icons-angular';
 import { Coup } from '../../models/echecs.model';
+import { FichesService } from '../../services/fiches.service';
 import { GameNavigationService } from '../../services/game-navigation.service';
+import { PartiesService } from '../../services/parties.service';
 import { EchiquierComponent } from '../../shared/echiquier/echiquier';
 
 export interface CoupAffiche {
@@ -20,6 +31,20 @@ export interface CoupAffiche {
 })
 export class ExplorerComponent {
   readonly nav = inject(GameNavigationService);
+  private readonly fiches = inject(FichesService);
+  private readonly parties = inject(PartiesService);
+  private readonly liste = viewChild.required<ElementRef<HTMLElement>>('liste');
+
+  readonly fiche = computed(() => this.fiches.pourPosition(this.nav.position()));
+  /** Une fiche s'ouvre sur demande, et se referme quand on change de position. */
+  readonly ficheOuverte = linkedSignal({ source: this.nav.position, computation: () => false });
+  readonly vues = computed(
+    () =>
+      this.parties
+        .parties()
+        .filter((p) => p.coups.some((c) => this.fiches.pourPosition(c.fen) === this.fiche()))
+        .length,
+  );
 
   /** Coups numérotés comme dans la maquette : « 1.Cf3 », « 1…d5 ». */
   readonly ligne = computed<CoupAffiche[]>(() => {
@@ -47,6 +72,10 @@ export class ExplorerComponent {
 
   readonly traitAuxBlancs = computed(() => this.nav.position().split(' ')[1] !== 'b');
 
+  readonly question = computed(() =>
+    this.traitAuxBlancs() ? 'Tu vas faire quoi ?' : 'Réponse des Noirs',
+  );
+
   readonly dernierCoup = computed(() => {
     const coup = this.nav.dernierCoup();
     return coup ? { from: coup.from, to: coup.to } : null;
@@ -58,6 +87,18 @@ export class ExplorerComponent {
       ? `Échiquier, position après ${this.ligne()[this.nav.index()].texte}`
       : 'Échiquier, position de départ';
   });
+
+  constructor() {
+    // Garde le coup affiché au milieu de la ligne, même dans une longue partie.
+    afterRenderEffect(() => {
+      this.nav.position();
+      const liste = this.liste().nativeElement;
+      const actif = liste.querySelector<HTMLElement>('.coups__coup--actif');
+      liste.scrollLeft = actif
+        ? actif.offsetLeft - liste.offsetLeft - (liste.clientWidth - actif.offsetWidth) / 2
+        : 0;
+    });
+  }
 
   onCoup(coup: Coup): void {
     this.nav.jouer(coup);

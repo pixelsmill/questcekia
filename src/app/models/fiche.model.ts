@@ -1,0 +1,19 @@
+import { Fleche } from './echecs.model';
+
+/** Ce que Paul raconte sur une position. */
+export interface Fiche {
+  numero: string;
+  titre: string;
+  /** Position de la fiche : pièces, trait, roques, prise en passant (FEN sans les compteurs). */
+  position: string;
+  fleches: Fleche[];
+  /** Absent tant que Paul n'a pas raconté la position. */
+  contenu?: ContenuFiche;
+}
+
+export interface ContenuFiche {
+  reflexe: string;
+  comprendre: string[];
+  /** Troisième bloc, au titre libre (« Et alors ? », « Bref »…). */
+  fin: { titre: string; texte: string };
+}

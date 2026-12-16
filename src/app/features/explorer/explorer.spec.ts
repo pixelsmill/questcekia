@@ -2,8 +2,11 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
   provideTablerIcons,
   IconArrowDown,
+  IconArrowLeft,
   IconChevronLeft,
   IconChevronRight,
+  IconHandClick,
+  IconX,
 } from '@tabler/icons-angular';
 import { GameNavigationService } from '../../services/game-navigation.service';
 import { ExplorerComponent } from './explorer';
@@ -15,7 +18,16 @@ describe('ExplorerComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ExplorerComponent],
-      providers: [provideTablerIcons({ IconArrowDown, IconChevronLeft, IconChevronRight })],
+      providers: [
+        provideTablerIcons({
+          IconArrowDown,
+          IconArrowLeft,
+          IconChevronLeft,
+          IconChevronRight,
+          IconHandClick,
+          IconX,
+        }),
+      ],
     }).compileComponents();
     TestBed.inject(GameNavigationService).reinitialiser();
     fixture = TestBed.createComponent(ExplorerComponent);
@@ -30,7 +42,9 @@ describe('ExplorerComponent', () => {
 
   it('attend le premier coup des Blancs', () => {
     expect(element.querySelector('.coups__prochain')?.textContent?.trim()).toBe('1. ?');
-    expect(element.querySelector('.bandeau__titre')?.textContent?.trim()).toBe('Coup des Blancs');
+    expect(element.querySelector('.bandeau__titre')?.textContent?.trim()).toBe(
+      'Tu vas faire quoi ?',
+    );
   });
 
   it('écrit le coup joué en notation française puis attend les Noirs', async () => {
@@ -51,5 +65,20 @@ describe('ExplorerComponent', () => {
     expect(
       element.querySelector<HTMLButtonElement>('button[aria-label="Coup suivant"]')?.disabled,
     ).toBe(false);
+  });
+
+  it('propose la fiche de la position, l’ouvre, puis la referme', async () => {
+    await TestBed.inject(GameNavigationService).chargerPgn(
+      '1. g3 d5 2. Bg2 c5 3. Nf3 Nc6 4. O-O Nf6',
+    );
+    await fixture.whenStable();
+    expect(element.querySelector('.onglets__titre')?.textContent).toContain('faire quoi');
+    expect(element.querySelectorAll('.echiquier__fleches g').length).toBe(4);
+
+    await clic('button.onglets__fiche');
+    expect(element.querySelector('.fiche__titre')?.textContent).toBe('Ne donne pas ton adresse');
+
+    await clic('.onglets__retour');
+    expect(element.querySelector('.fiche')).toBeNull();
   });
 });

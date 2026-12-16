@@ -2,15 +2,234 @@
   display: block;
 }
 
-.page {
-  padding: 24px var(--marge);
+/* Titre penché de la maquette (390 × 156 px), en unités de largeur. */
+.entete {
+  position: relative;
+  aspect-ratio: 390 / 152;
+  container-type: inline-size;
+
+  &__fond {
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+  }
+
+  &__marque {
+    position: absolute;
+    left: var(--marge);
+    top: 8px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 700 20px var(--police-titre);
+    text-transform: uppercase;
+  }
 
   &__titre {
-    font-size: 34px;
-    line-height: 1.15;
+    position: absolute;
+    left: 6.667cqw;
+    top: 22.051cqw;
+    transform: rotate(-11.9deg);
+    transform-origin: 0 100%;
+    font-size: 10.769cqw;
+    line-height: 14.359cqw;
+    color: var(--creme);
+    white-space: nowrap;
+  }
+}
+
+.intro {
+  margin: 0;
+  padding: 2px var(--marge) 16px;
+  font-size: 16px;
+  line-height: 21px;
+}
+
+.partage {
+  margin: 0 var(--marge) 24px;
+
+  &__bouton,
+  &__envoyer {
+    border: none;
+    background: var(--encre);
+    color: var(--creme);
+    font: 700 22px var(--police-titre);
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  &__bouton {
+    width: 100%;
+    height: 60px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__panneau {
+    padding: 16px;
+    border: 3px solid var(--encre);
+    border-top: none;
+    background: var(--clair);
+  }
+
+  &__label,
+  &__question {
+    display: block;
+    margin: 0 0 8px;
+    font: 700 18px/24px var(--police-texte);
+  }
+
+  &__question {
+    outline: none;
+  }
+
+  &__ligne {
+    display: flex;
+  }
+
+  &__champ {
+    flex: 1;
+    min-width: 0;
+    height: 50px;
+    padding: 0 12px;
+    border: 3px solid var(--encre);
+    border-right: none;
+    border-radius: 0;
+    background: var(--creme);
+    color: var(--encre);
+    font: 400 16px var(--police-texte);
+  }
+
+  &__envoyer {
+    flex: none;
+    padding: 0 16px;
+    background: var(--rouge);
+    font-size: 18px;
+
+    &:disabled {
+      cursor: progress;
+    }
+  }
+
+  &__camps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  &__erreur {
+    margin: 10px 0 0;
+    font-weight: 700;
+    color: var(--rouge-texte);
+
+    &:empty {
+      display: none;
+    }
+  }
+}
+
+.camp {
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: 3px solid var(--encre);
+  background: var(--gris);
+  cursor: pointer;
+
+  &__nom {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 700;
+  }
+}
+
+.parties {
+  margin: 0;
+  padding: 0 var(--marge) 12px;
+  list-style: none;
+}
+
+.partie {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding: 14px 0 18px;
+  border-top: 5px solid var(--encre);
+
+  &__plateau {
+    flex: none;
+    width: 102px;
+    pointer-events: none;
   }
 
   &__texte {
-    margin: 12px 0 0;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__ouvrir {
+    padding: 0 32px 0 0;
+    border: none;
+    background: none;
+    text-align: left;
+    font: 700 17px var(--police-texte);
+    overflow-wrap: anywhere;
+    cursor: pointer;
+
+    /* Toute la ligne ouvre la partie. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  &__resultat {
+    margin-right: 6px;
+    font: 700 34px/36px var(--police-titre);
+
+    &--perdu {
+      color: var(--rouge);
+    }
+  }
+
+  &__meta {
+    font-size: 14px;
+    line-height: 1.35;
+    color: #4f463c;
+  }
+
+  &__note {
+    font-size: 16px;
+    line-height: 1.3;
+
+    &--fiche {
+      font-weight: 700;
+    }
+  }
+
+  &__retirer {
+    position: absolute;
+    z-index: 1;
+    top: 8px;
+    right: -12px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: none;
+    cursor: pointer;
   }
 }

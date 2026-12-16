@@ -4,10 +4,15 @@ import { provideServiceWorker } from '@angular/service-worker';
 import {
   provideTablerIcons,
   IconArrowDown,
+  IconArrowLeft,
   IconArrowRight,
   IconChevronLeft,
   IconChevronRight,
+  IconHandClick,
+  IconLockFilled,
   IconPlayerPlayFilled,
+  IconUpload,
+  IconX,
 } from '@tabler/icons-angular';
 
 import { routes } from './app.routes';
@@ -18,10 +23,15 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideTablerIcons({
       IconArrowDown,
+      IconArrowLeft,
       IconArrowRight,
       IconChevronLeft,
       IconChevronRight,
+      IconHandClick,
+      IconLockFilled,
       IconPlayerPlayFilled,
+      IconUpload,
+      IconX,
     }),
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),
