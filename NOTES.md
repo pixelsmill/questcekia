@@ -1,6 +1,27 @@
 # Qu'est-ce KIA ? — notes de conception
 
-**Vocabulaire (08/12/2026) :** à l'écran, on ne dit plus « fiche » mais « position » ou « position commentée ». Les notes ci-dessous disent encore « fiche ».
+**Vocabulaire :** à l'écran on dit « fiche » (« position commentée », essayé le 08/12/2026, est abandonné).
+
+## La règle du projet : ne pas refaire Lichess (Hubert, 16/12/2026)
+
+« Si à la fin on fait comme Lichess, on a perdu notre temps. » On investit sur ce qui nous différencie ou complète Lichess.
+
+**Question à poser avant chaque fonction : est-ce qu'une étude Lichess le fait déjà ?** Si oui, on s'y branche ou on s'en passe.
+
+| À nous (différenciant) | Avec Lichess (complémentaire) | On ne refait pas |
+|---|---|---|
+| Paul parle, l'appli range en fiches courtes | Importer une partie par son lien | Un éditeur d'études ou de variantes |
+| Ta partie t'amène à la bonne fiche | Lire une étude (coups, variantes, flèches) | L'analyse par ordinateur |
+| Les fiches reviennent pour qu'on les retienne | Les réponses des Noirs les plus jouées | Une base de parties |
+| Le ton, l'humour, les parties du club | Exporter avec des liens vers nos fiches | Le jeu en ligne |
+
+**Choix techniques qui en découlent** (proposés, rien n'est codé) :
+- Format d'échange : PGN, import et export. Chess.com est abandonné.
+- Une fiche s'attache à une position (pièces, trait, roques, prise en passant), pas à un nœud : Lichess ne donne pas
+  d'identifiant de nœud, et la même position arrive par plusieurs ordres de coups.
+- Lecteur de PGN : `@mliebelt/pgn-parser` (Apache 2.0). Pas `chessops` (GPL) dans le navigateur.
+- Études publiques pour les essais : `3eer0qec` (Masterclass 5, Sylvain Ravot, en français), `OJMYqqiT`, `nZi1Nmny`.
+  Leurs textes appartiennent à leurs auteurs : essais seulement, jamais publiés dans l'appli.
 
 ## Le dernier bloc d'une fiche : titre libre (piste du 08/12/2026)
 
