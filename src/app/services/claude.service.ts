@@ -42,6 +42,8 @@ export class ClaudeService {
     this.enCours.set(true);
     try {
       const { stream, data } = await appel.stream(demande);
+      // En cas d'échec, `stream` lève déjà l'erreur : évite un second rejet non géré sur `data`.
+      data.catch(() => undefined);
       for await (const morceau of stream) {
         this.brouillon.update((texte) => texte + morceau);
       }
