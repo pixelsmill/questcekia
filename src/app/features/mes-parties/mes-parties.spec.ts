@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Router } from '@angular/router';
+import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
 import { provideTablerIcons, IconLockFilled, IconUpload, IconX } from '@tabler/icons-angular';
 import { vi } from 'vitest';
 import { PartieRecue } from '../../models/partie.model';
@@ -16,6 +16,7 @@ describe('MesPartiesComponent', () => {
   const enregistrer = vi.fn();
   const retirer = vi.fn();
   let aUnCode = true;
+  let recu: Record<string, string> = {};
   const navigateByUrl = vi.fn().mockResolvedValue(true);
 
   const recue = async (id: string, coups: string): Promise<PartieRecue> => ({
@@ -45,6 +46,7 @@ describe('MesPartiesComponent', () => {
     enregistrer.mockReset().mockResolvedValue({ partie: 'p1', jeton: 'j1' });
     retirer.mockReset().mockResolvedValue(undefined);
     aUnCode = true;
+    recu = {};
     await TestBed.configureTestingModule({
       imports: [MesPartiesComponent],
       providers: [
@@ -52,11 +54,30 @@ describe('MesPartiesComponent', () => {
         { provide: LichessService, useValue: { lirePartie } },
         { provide: PartageService, useValue: { enregistrer, retirer, aUnCode: () => aUnCode } },
         { provide: Router, useValue: { navigateByUrl } },
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            get snapshot() {
+              return { queryParamMap: convertToParamMap(recu) };
+            },
+          },
+        },
       ],
     }).compileComponents();
     fixture = TestBed.createComponent(MesPartiesComponent);
     await fixture.whenStable();
     element = fixture.nativeElement as HTMLElement;
+  });
+
+  it('lit tout de suite une partie reçue par le menu de partage du téléphone', async () => {
+    lirePartie.mockResolvedValue(await recue('aaaaaaaa', FICHE_07));
+    recu = { text: '[Event "Partie"]\n[Site "https://lichess.org/aaaaaaaa"]\n\n1. Nf3 d5' };
+    fixture = TestBed.createComponent(MesPartiesComponent);
+    await fixture.whenStable();
+    element = fixture.nativeElement as HTMLElement;
+
+    expect(lirePartie.mock.calls[0][0]).toContain('https://lichess.org/aaaaaaaa');
+    expect(element.querySelector('.partage__question')?.textContent).toContain('Tu jouais qui ?');
   });
 
   it('demande le camp, puis ouvre la partie au début', async () => {

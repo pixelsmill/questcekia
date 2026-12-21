@@ -53,6 +53,12 @@
 Sur l'Explorer, l'échiquier est toujours à la même hauteur. Rien ne s'ajoute entre le titre et lui : tout ce qui
 apparaît ou disparaît (partie ouverte, fiches à lire, messages) va en dessous du bandeau.
 
+## Partager depuis l'appli Lichess (22/12/2026)
+
+L'appli installée apparaît dans le menu de partage d'Android (`share_target` du manifeste). Lichess y envoie le lien
+de la partie ou son PGN, brut ou annoté, en texte. On n'en garde que l'identifiant, et la partie est relue chez
+Lichess. L'iPhone ne propose pas les applis web dans ce menu : là, on copie et on colle le lien ou le PGN.
+
 ## Les deux grandes flèches (Hubert, 21/12/2026)
 
 Partout, coup précédent à gauche et coup suivant à droite, toujours à la même place. En exploration, « suivant »

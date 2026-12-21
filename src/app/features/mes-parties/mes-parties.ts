@@ -8,7 +8,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { Router } from '@angular/router';
+import { Location } from '@angular/common';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TablerIconComponent } from '@tabler/icons-angular';
 import { Couleur, FEN_DEPART } from '../../models/echecs.model';
 import { Partie, PartieRecue } from '../../models/partie.model';
@@ -62,6 +63,8 @@ export class MesPartiesComponent {
   );
 
   constructor() {
+    this.recevoirPartage();
+
     // Amène le curseur sur ce qu'il faut remplir ou choisir.
     afterRenderEffect(() => {
       (this.question() ?? this.champ())?.nativeElement.focus();
@@ -76,8 +79,26 @@ export class MesPartiesComponent {
     this.souci.set('');
   }
 
-  async envoyer(event: Event, texte: string): Promise<void> {
+  envoyer(event: Event, texte: string): void {
     event.preventDefault();
+    void this.lire(texte);
+  }
+
+  /**
+   * Arrivée par le menu de partage du téléphone (`share_target` du manifeste) : Lichess y envoie
+   * le lien de la partie ou son PGN, qui contient ce lien.
+   */
+  private recevoirPartage(): void {
+    const recu = inject(ActivatedRoute).snapshot.queryParamMap;
+    const texte = ['url', 'text', 'title'].map((cle) => recu.get(cle) ?? '').join('\n');
+    if (!texte.trim()) return;
+    // Recharger la page ne doit pas repartager la partie.
+    inject(Location).replaceState('/mes-parties');
+    this.ouvert.set(true);
+    void this.lire(texte);
+  }
+
+  private async lire(texte: string): Promise<void> {
     if (this.enCours()) return;
     this.erreur.set('');
     this.enCours.set(true);
