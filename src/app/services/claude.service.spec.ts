@@ -4,7 +4,7 @@ import { ClaudeService } from './claude.service';
 
 // Aucun appel réseau : la vraie fonction est en ligne, les tests ne doivent pas la toucher.
 const { stream } = vi.hoisted(() => ({ stream: vi.fn() }));
-vi.mock('firebase/app', () => ({ initializeApp: () => ({}) }));
+vi.mock('firebase/app', () => ({ getApps: () => [], initializeApp: () => ({}) }));
 vi.mock('firebase/functions', () => ({
   getFunctions: () => ({}),
   httpsCallable: () => ({ stream }),

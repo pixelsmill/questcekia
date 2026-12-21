@@ -64,8 +64,13 @@
       @if (flechesAffichees().length) {
         <svg class="echiquier__fleches" viewBox="0 0 8 8" aria-hidden="true">
           @for (f of flechesAffichees(); track $index) {
-            <g [attr.fill]="f.couleur" [attr.stroke]="f.couleur">
-              <path [attr.d]="f.d" stroke-width="0.2" stroke-linecap="round" fill="none" />
+            <g [attr.fill]="f.couleur" [attr.stroke]="f.couleur" [attr.opacity]="f.opacite">
+              <path
+                [attr.d]="f.d"
+                [attr.stroke-width]="f.largeur"
+                stroke-linecap="round"
+                fill="none"
+              />
               <polygon [attr.points]="f.tete" stroke="none" />
             </g>
           }

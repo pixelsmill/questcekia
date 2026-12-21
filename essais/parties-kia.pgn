@@ -1,0 +1,461 @@
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.09.01"]
+[Round "?"]
+[White "Inès"]
+[Black "tourbillon_10"]
+[Result "1-0"]
+[WhiteElo "2086"]
+[BlackElo "1794"]
+[Variant "Standard"]
+
+1. Nf3 Nf6 2. g3 c5 3. Bg2 Nc6 4. O-O d5 5. d3 e5 6. c3 Bd6 7. Nbd2 O-O 8. Qc2 e4 9. dxe4 dxe4
+10. Nxe4 Nxe4 11. Qxe4 g6 12. Bg5 Qd7 13. Bh6 Re8 14. Qh4 Ne5 15. Nxe5 Bxe5 16. Rad1 Qe6 17. c4 Bg7
+18. Bxg7 Kxg7 19. Bd5 Qf5 20. e4 Qg4 21. Qxg4 Bxg4 22. f3 Be6 23. Rf2 Bxd5 24. cxd5 b5 25. Rc1 c4
+26. Rfc2 Rac8 27. a4 a6 28. axb5 axb5 29. b3 Kf6 30. bxc4 bxc4 31. Rxc4 Rxc4 32. Rxc4 Ke5 33. Rc6 Kd4
+34. Kf2 Rb8 35. g4 Rb2+ 36. Kg3 Ke3 37. h4 h6 38. Rf6 Rb1 39. Rxf7 g5 40. hxg5 hxg5 41. d6 1-0
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.10.08"]
+[Round "?"]
+[White "Malo"]
+[Black "pion_perdu_17"]
+[Result "0-1"]
+[WhiteElo "1710"]
+[BlackElo "2240"]
+[Variant "Standard"]
+
+1. Nf3 Nf6 2. g3 g6 3. Bg2 Bg7 4. O-O d6 5. d3 O-O 6. Nbd2 Nc6 7. Re1 e5 8. e4 Ne8 9. Nf1 f5
+10. exf5 gxf5 11. Bg5 Bf6 12. Bxf6 Qxf6 13. c3 f4 14. Qc2 Qg6 15. Nh4 Qh5 16. Bf3 Bg4 17. Bxg4 Qxg4
+18. h3 Qh5 19. Qe2 Nf6 20. Qxh5 Nxh5 21. g4 Nf6 22. f3 Rae8 23. Ng2 d5 24. Nd2 e4 25. dxe4 dxe4
+26. Nxe4 Nxe4 27. fxe4 f3 28. Nh4 Ne5 29. Re3 f2+ 30. Kg2 Nc4 31. Rf3 Rxe4 32. Rxf8+ Kxf8 33. Nf5 Rf4
+34. Rf1 Nd2 35. Rxf2 Rxf2+ 36. Kxf2 Nc4 37. Kg3 Nxb2 38. Kh4 Nc4 39. Nd4 Ne5 40. Ne6+ Ke7
+41. Nxc7 Kd6 42. Nd5 Nd3 43. Nf6 Kc5 44. Ne4+ Kc4 45. Nf6 Kxc3 46. Nxh7 b5 47. Ng5 a5 48. Nf3 b4
+49. g5 a4 50. Nd4 Ne5 51. Nc6 Ng6+ 52. Kg3 Ne5 53. h4 Nxc6 54. h5 Ne5 0-1
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.11.15"]
+[Round "?"]
+[White "Yanis"]
+[Black "Grisou_24"]
+[Result "0-1"]
+[WhiteElo "1807"]
+[BlackElo "1853"]
+[Variant "Standard"]
+
+1. g3 e6 2. Bg2 d5 3. d3 Nf6 4. a3 Bd6 5. Nd2 O-O 6. b4 a6 7. Rb1 Nbd7 8. Bb2 b6 9. c4 Bb7
+10. Ngf3 c5 11. bxc5 Nxc5 12. O-O Qc7 13. Qc2 Be7 14. Nb3 Nxb3 15. Qxb3 dxc4 16. dxc4 Rac8
+17. Bxf6 Bxf6 18. Qxb6 Qxb6 19. Rxb6 Bxf3 20. Bxf3 Rxc4 21. Rxa6 Rc2 22. a4 Ra2 23. Kg2 g6
+24. Rb1 Bd4 25. Rb4 e5 26. Rb7 h5 27. h4 Kg7 28. Kh3 Bxf2 29. Be4 Kh6 30. Bd3 Ra3 31. Rf6 Be1
+32. Re7 Rxa4 33. Rxe5 Rg4 34. Rf3 f5 35. Re6 Kg7 36. Re7+ Rf7 37. Rxf7+ Kxf7 38. Rf4 Rxf4
+39. gxf4 Ke6 40. Kg2 Bxh4 41. Kf3 g5 42. fxg5 Bxg5 43. Kg3 Ke5 0-1
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.12.22"]
+[Round "?"]
+[White "Léna"]
+[Black "fou_du_roi_31"]
+[Result "0-1"]
+[WhiteElo "1422"]
+[BlackElo "1744"]
+[Variant "Standard"]
+
+1. Nf3 c5 2. g3 d5 3. Bg2 Nc6 4. O-O e5 5. d3 Nf6 6. Bg5 Be7 7. Bxf6 Bxf6 8. Nbd2 O-O 9. e4 d4
+10. c3 h6 11. Qe2 Bg4 12. h3 Bxf3 13. Bxf3 a6 14. a4 Rc8 15. a5 b5 16. axb6 Qxb6 17. Rfb1 Rcd8
+18. Bg2 Qa7 19. Nc4 Rb8 20. Na5 Nxa5 21. Rxa5 Rfd8 22. Raa1 dxc3 23. b4 cxb4 24. Qc2 a5 25. Rb3 Qc5
+26. Rab1 Rd4 27. Bf1 Rbd8 28. f3 Bg5 29. Kf2 Rxd3+ 30. Kg2 Rd2+ 31. Qxd2 Rxd2+ 32. Kh1 Qf2
+33. R3b2 Qg2+ 34. Bxg2 Rxb2 35. Rxb2 cxb2 0-1
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.09.01"]
+[Round "?"]
+[White "Sacha"]
+[Black "Kasparoff_38"]
+[Result "1-0"]
+[WhiteElo "2422"]
+[BlackElo "2048"]
+[Variant "Standard"]
+
+1. Nf3 Nf6 2. d3 g6 3. g3 d6 4. Bg2 Bg7 5. O-O O-O 6. e4 Nbd7 7. Nc3 Rb8 8. a4 b6 9. a5 b5 10. b4 Bb7
+11. Qe2 Ba8 12. Bd2 c5 13. Rfb1 c4 14. d4 e6 15. a6 e5 16. d5 Nh5 17. Ra5 f5 18. Rxb5 Rxb5
+19. Nxb5 fxe4 20. Qxe4 Nhf6 21. Qe2 Bxd5 22. Nxd6 Qc7 23. Nb5 Qc6 24. Nc3 Bf7 25. Nxe5 Qe6
+26. Nxf7 Qxf7 27. b5 Kh8 28. h3 Nc5 29. Qe3 Nfd7 30. Nd5 Ne6 31. Bc3 Bxc3 32. Qxc3+ Kg8 33. f4 g5
+34. Rf1 gxf4 35. Nxf4 Nxf4 36. Rxf4 Qg6 37. Rg4 1-0
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.10.08"]
+[Round "?"]
+[White "Noé"]
+[Black "echecetmat_45"]
+[Result "1-0"]
+[WhiteElo "2091"]
+[BlackElo "2109"]
+[Variant "Standard"]
+
+1. Nf3 Nf6 2. d3 d6 3. g3 g6 4. Bg2 Bg7 5. O-O O-O 6. c3 c6 7. Nbd2 Bg4 8. Qc2 Qc8 9. e4 Bh3
+10. Ng5 Bxg2 11. Kxg2 h6 12. Ngf3 Nbd7 13. d4 e5 14. dxe5 Nxe5 15. Nxe5 dxe5 16. Nc4 Qc7 17. Ne3 Rfe8
+18. Bd2 Rad8 19. Rad1 Nh5 20. Bc1 f5 21. exf5 gxf5 22. Nxf5 e4 23. Nxh6+ Bxh6 24. Bxh6 Qf7
+25. Rxd8 Rxd8 26. Qxe4 Re8 27. Qg4+ Ng7 28. Qxg7+ Qxg7 29. Bxg7 Kxg7 30. f4 Re2+ 31. Rf2 Re1
+32. h4 Re7 33. f5 1-0
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.11.15"]
+[Round "?"]
+[White "Jade"]
+[Black "LaCavalerie_52"]
+[Result "1-0"]
+[WhiteElo "2089"]
+[BlackElo "1885"]
+[Variant "Standard"]
+
+1. Nf3 c5 2. g3 Nc6 3. Bg2 d5 4. O-O e5 5. d3 f5 6. e4 fxe4 7. dxe4 d4 8. c3 h5 9. cxd4 cxd4
+10. Nbd2 b6 11. Qa4 a5 12. Qxc6+ Bd7 13. Qd5 Nf6 14. Qxe5+ Be7 15. Nxd4 O-O 16. Nf5 Bxf5 17. Qxf5 Ng4
+18. Qxh5 Qd7 19. Qd5+ Rf7 20. Qxd7 Raf8 21. Qxg4 1-0
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.12.22"]
+[Round "?"]
+[White "Inès"]
+[Black "roque_long_59"]
+[Result "1-0"]
+[WhiteElo "1780"]
+[BlackElo "1917"]
+[Variant "Standard"]
+
+1. g3 d5 2. Bg2 Nf6 3. a3 e6 4. d3 Bd6 5. Nd2 O-O 6. b4 Bd7 7. Rb1 a6 8. Bb2 Re8 9. c4 c6
+10. Ngf3 dxc4 11. Nxc4 Bc7 12. O-O Nd5 13. Nce5 Qe7 14. Nxd7 Nxd7 15. e4 N5f6 16. e5 Nd5 17. d4 Bb6
+18. Qd3 Rad8 19. Bc1 Rc8 20. Ng5 g6 21. Nf3 Bd8 22. h4 Qf8 23. Bg5 Bxg5 24. Nxg5 Rcd8 25. Bxd5 cxd5
+26. b5 Rc8 27. bxa6 bxa6 28. Rb7 Nb8 29. Rxf7 Qxf7 30. Nxf7 Kxf7 31. Qf3+ Kg7 32. h5 Rf8 33. Qg4 Rf5
+34. hxg6 hxg6 35. Kg2 Rc2 36. Qd1 Rc4 37. Qb1 Nc6 38. Qb7+ Rf7 39. Qxa6 Nxd4 40. a4 Nb3 41. a5 Nc5
+42. Qb5 Ra7 43. Qe8 Re4 44. Rh1 Rxe5 45. Qh8+ Kf7 46. Rh7# 1-0
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.09.01"]
+[Round "?"]
+[White "Malo"]
+[Black "zugzwang_66"]
+[Result "0-1"]
+[WhiteElo "1982"]
+[BlackElo "1697"]
+[Variant "Standard"]
+
+1. d3 d5 2. Nf3 c5 3. g3 Nc6 4. Bg2 e5 5. O-O f5 6. Nc3 Be6 7. Ng5 Qd7 8. Nxe6 Qxe6 9. e4 d4
+10. exf5 Qxf5 11. Ne4 Nf6 12. Nxf6+ Qxf6 13. Qf3 Qxf3 14. Bxf3 Bd6 15. Re1 O-O 16. Bd5+ Kh8
+17. Bxc6 bxc6 18. Re2 a5 19. Bd2 Rae8 20. Rae1 Re6 21. f4 Rfe8 22. fxe5 Rxe5 23. Rxe5 Rxe5
+24. Rxe5 Bxe5 25. Kg2 a4 26. c3 dxc3 27. Bxc3 Bxc3 28. bxc3 Kg8 29. Kf3 Kf7 30. Ke4 Ke6 31. d4 Kd6
+32. dxc5+ Kxc5 33. Kd3 Kb5 34. a3 c5 35. g4 c4+ 36. Kd4 g5 37. Ke5 h6 38. Kf5 Kc5 39. Kg6 Kd5
+40. Kxh6 Ke4 41. Kxg5 Kd3 42. h4 Kxc3 43. h5 Kb3 44. h6 c3 45. h7 c2 46. h8=Q c1=Q+ 47. Kf6 Qc3+
+48. Kg6 Qxh8 49. g5 Qg8+ 50. Kh6 Kxa3 51. g6 Kb4 52. g7 a3 53. Kg6 a2 54. Kf6 a1=Q+ 55. Ke7 Qaxg7+
+56. Kd6 Q8h8 57. Ke6 Qhh6+ 58. Kf5 Qgg5+ 59. Ke4 Qhh4+ 60. Kf3 Qgg3+ 61. Ke2 Qhh2+ 62. Kf1 Qgg1# 0-1
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.10.08"]
+[Round "?"]
+[White "Yanis"]
+[Black "petitpion_73"]
+[Result "0-1"]
+[WhiteElo "1781"]
+[BlackElo "2046"]
+[Variant "Standard"]
+
+1. g3 Nf6 2. Bg2 g6 3. Nf3 d6 4. O-O Bg7 5. d3 O-O 6. Bg5 Nbd7 7. Nbd2 Rb8 8. a3 b6 9. a4 Bb7
+10. a5 Re8 11. axb6 cxb6 12. Rxa7 h6 13. Be3 e5 14. Nb3 d5 15. Nfd2 d4 16. Bxh6 Bxh6 17. Bxb7 Nc5
+18. Nxc5 bxc5 19. Be4 Qb6 20. Ra1 Nxe4 21. Nxe4 f5 22. Nd2 e4 23. dxe4 fxe4 24. e3 dxe3
+25. fxe3 Bxe3+ 26. Kg2 Rbd8 27. Re1 Rxd2+ 28. Qxd2 Bxd2 29. Re2 e3 30. b3 c4 31. bxc4 Qf6 32. Rg1 Rf8
+33. Kh3 Qf3 34. Reg2 Qh5# 0-1
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.11.15"]
+[Round "?"]
+[White "Léna"]
+[Black "tourbillon_80"]
+[Result "1-0"]
+[WhiteElo "2080"]
+[BlackElo "2088"]
+[Variant "Standard"]
+
+1. g3 c5 2. Bg2 Nc6 3. d3 d5 4. Nf3 e5 5. O-O Nf6 6. Nc3 Bd6 7. Bg5 h6 8. Bxf6 gxf6 9. Nxd5 Be6
+10. Nc3 h5 11. h4 Nd4 12. Nxd4 exd4 13. Ne4 Rb8 14. Nxd6+ Qxd6 15. c3 Bd5 16. cxd4 Bxg2 17. Kxg2 Rg8
+18. dxc5 Qxc5 19. d4 Qf5 20. Qd2 Qg4 21. Kh2 Kf8 22. Rac1 Re8 23. e3 Qf3 24. Qd1 Qe4 25. Qxh5 Rg6
+26. Qc5+ Kg7 27. Qc2 Qg4 28. Qd1 Qe4 29. Rc5 Rh8 30. h5 Rg5 31. Rxg5+ fxg5 32. g4 f5 33. f3 1-0
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.12.22"]
+[Round "?"]
+[White "Sacha"]
+[Black "pion_perdu_87"]
+[Result "1-0"]
+[WhiteElo "1695"]
+[BlackElo "1324"]
+[Variant "Standard"]
+
+1. g3 d5 2. Bg2 e6 3. d3 Nf6 4. Bd2 c5 5. Qc1 d4 6. h3 Nc6 7. c4 dxc3 8. Nxc3 Bd6 9. Nf3 Qc7
+10. Bf4 e5 11. Bg5 h6 12. Bxf6 gxf6 13. Nd5 Qb8 14. Nxf6+ Ke7 15. Nd5+ Ke6 16. e4 Ne7 17. h4 Nxd5
+18. Bh3+ Ke7 19. exd5 Bxh3 20. Rxh3 e4 21. dxe4 c4 22. Qe3 Bb4+ 23. Kf1 Qc7 24. e5 Bc5 25. d6+ 1-0
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.09.01"]
+[Round "?"]
+[White "Noé"]
+[Black "Grisou_94"]
+[Result "0-1"]
+[WhiteElo "1656"]
+[BlackElo "1615"]
+[Variant "Standard"]
+
+1. g3 c5 2. Bg2 e6 3. d3 d5 4. Nf3 Nc6 5. O-O Nf6 6. c3 Be7 7. Re1 O-O 8. e4 dxe4 9. dxe4 Nd7
+10. Nbd2 Bf6 11. e5 Bg5 12. Ne4 Bxc1 13. Rxc1 Ndxe5 14. Nxc5 Qxd1 15. Rcxd1 Nxf3+ 16. Bxf3 h6
+17. b4 a6 18. Kg2 Rb8 19. a4 Na7 20. c4 b6 21. Nd7 Bxd7 22. Rxd7 Nc8 23. Red1 Re8 24. Rc7 Ne7
+25. Rdd7 Nf5 26. Bc6 Rf8 27. Ra7 a5 28. bxa5 bxa5 29. Rxa5 Rb4 30. Bb5 f6 31. Raa7 e5 32. g4 Nh4+
+33. Kh3 g5 34. Rg7+ Kh8 35. Rgd7 Rb3+ 36. Rd3 Rxd3+ 37. f3 Rxf3# 0-1
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.10.08"]
+[Round "?"]
+[White "Jade"]
+[Black "fou_du_roi_11"]
+[Result "1-0"]
+[WhiteElo "1820"]
+[BlackElo "1892"]
+[Variant "Standard"]
+
+1. Nf3 c5 2. g3 e6 3. Bg2 d5 4. d3 Nf6 5. Nbd2 h5 6. O-O Bd6 7. h4 Qc7 8. e4 Nc6 9. c3 Bd7
+10. Qe2 O-O-O 11. b4 cxb4 12. cxb4 Nxb4 13. e5 Be7 14. Ba3 Ng4 15. Bxb4 Bxb4 16. Rfc1 Bc6 17. Nd4 Qd7
+18. Rab1 Ba5 19. N2b3 Bb6 20. Nxc6 bxc6 21. Nc5 Qc7 22. d4 Bxc5 23. Rxc5 Kd7 24. Rbc1 Rc8 25. Qa6 f6
+26. Bf1 fxe5 27. Rxc6 Qxc6 28. Bb5 Qxb5 29. Qxb5+ Ke7 30. Qb7+ 1-0
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.11.15"]
+[Round "?"]
+[White "Inès"]
+[Black "Kasparoff_18"]
+[Result "1-0"]
+[WhiteElo "1201"]
+[BlackElo "1588"]
+[Variant "Standard"]
+
+1. Nf3 Nc6 2. d3 Nf6 3. Nbd2 e5 4. g3 e4 5. Ng5 h6 6. Ngxe4 d5 7. Nxf6+ Qxf6 8. Nf3 Bg4 9. Bg2 Bb4+
+10. Bd2 O-O 11. c3 Bd6 12. O-O Rad8 13. Qb3 Be6 14. Qxb7 Bd7 15. c4 Rb8 16. Qa6 Rxb2 17. Rac1 Rfb8
+18. Bc3 Qe6 19. Bxb2 Rxb2 20. Rb1 Rxb1 21. Rxb1 dxc4 22. e3 cxd3 23. Nd4 Qg6 24. Bxc6 d2 25. Rd1 Bxc6
+26. Qxc6 h5 27. Qe8+ Kh7 28. Rxd2 Qb1+ 29. Kg2 1-0
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.12.22"]
+[Round "?"]
+[White "Malo"]
+[Black "echecetmat_25"]
+[Result "1-0"]
+[WhiteElo "1691"]
+[BlackElo "1569"]
+[Variant "Standard"]
+
+1. g3 e5 2. Bg2 Nf6 3. d3 c6 4. Bd2 d5 5. Qc1 Be7 6. Nc3 Be6 7. h3 Nbd7 8. Nf3 O-O 9. h4 h6
+10. Bxh6 gxh6 11. Qxh6 Nh7 12. Ng5 Ndf6 13. f3 Bf5 14. e4 dxe4 15. Ncxe4 Bg6 16. Nxf6+ Bxf6
+17. O-O-O Bg7 18. Nxf7 Rxf7 19. Qe3 Nf6 20. Bh3 Qf8 21. Be6 Bh6 22. Bxf7+ Kxf7 23. f4 exf4
+24. gxf4 Re8 25. Qxa7 Bxf4+ 26. Kb1 Bh5 27. Rdf1 Bd6 28. Qxb7+ Qe7 29. Qxc6 Qe1+ 30. Rxe1 Rxe1+
+31. Rxe1 1-0
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.09.01"]
+[Round "?"]
+[White "Yanis"]
+[Black "LaCavalerie_32"]
+[Result "1-0"]
+[WhiteElo "1612"]
+[BlackElo "1565"]
+[Variant "Standard"]
+
+1. e4 e6 2. d3 d5 3. exd5 exd5 4. Nf3 Nf6 5. h3 c5 6. g3 Nc6 7. Bg2 Bd6 8. O-O Qb6 9. Re1+ Be6
+10. Re2 O-O 11. Qe1 Rfe8 12. Bg5 Qxb2 13. Nbd2 Qxc2 14. Ne4 Nxe4 15. Rxc2 Nxg5 16. Nxg5 Bxh3
+17. Qxe8+ Rxe8 18. Nxh3 Nb4 19. Rd2 Be5 20. Re1 Kf8 21. f4 Bc3 22. Rxe8+ Kxe8 23. Re2+ Kd7
+24. a3 Nxd3 25. Bxd5 f6 26. Bxb7 c4 27. Ba6 Bd4+ 28. Kg2 Nb2 29. Rd2 Nd3 30. Bxc4 Bb6 31. Rxd3+ Kc6
+32. Bg8 h6 33. Nf2 Kb5 34. Ne4 Ka4 1-0
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.10.08"]
+[Round "?"]
+[White "Léna"]
+[Black "roque_long_39"]
+[Result "0-1"]
+[WhiteElo "1677"]
+[BlackElo "1642"]
+[Variant "Standard"]
+
+1. g3 d6 2. Bg2 c6 3. c3 Qc7 4. d3 Nf6 5. Nd2 e5 6. Ngf3 Bg4 7. O-O Be7 8. Qc2 O-O 9. Re1 Bh5
+10. e4 h6 11. Nc4 b5 12. Ncd2 a5 13. Nf1 Nbd7 14. Be3 Rac8 15. Qd2 a4 16. Nh4 Ng4 17. f3 Bxh4
+18. fxg4 Bxg4 19. gxh4 Nf6 20. Ng3 Kh7 21. Qf2 Nd7 22. Bf3 Bxf3 23. Qxf3 g6 24. h5 Nf6 25. hxg6+ fxg6
+26. Qg2 Qd7 27. Rf1 Ng4 28. Bb6 h5 29. Rxf8 Rxf8 30. Rf1 Qe7 31. Rxf8 Qxf8 32. Ba5 Qf7 33. Bb4 c5
+34. Ba5 Qxa2 35. Bc7 Qb1+ 36. Nf1 Qxd3 37. h3 Nh6 38. Qg5 Qf3 39. Qe7+ Nf7 40. Bxd6 g5 41. Bxe5 Kg6
+42. Qe6+ Kh7 43. Qf6 Qxf6 44. Bxf6 Nd6 45. Be7 Nxe4 46. Ne3 Kg6 47. Kg2 c4 48. Kf3 Nd2+ 49. Kg3 h4+
+50. Kg4 Ne4 0-1
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.11.15"]
+[Round "?"]
+[White "Sacha"]
+[Black "zugzwang_46"]
+[Result "0-1"]
+[WhiteElo "1314"]
+[BlackElo "1329"]
+[Variant "Standard"]
+
+1. Nf3 d5 2. g3 Nc6 3. Bg2 e5 4. O-O Nf6 5. d3 e4 6. dxe4 dxe4 7. Qxd8+ Nxd8 8. Nfd2 Bf5 9. Nc3 e3
+10. fxe3 Bxc2 11. e4 Ne6 12. b3 O-O-O 13. a3 Nc5 14. Ra2 Bxb3 15. Nxb3 Nxb3 16. Rb2 Nc5 17. Be3 b6
+18. Bxc5 bxc5 19. Nb5 a6 20. Nc3 Bd6 21. Bf3 Be5 22. Rc2 Kd7 23. Na4 Kc8 24. Nxc5 Bd4+ 25. Kg2 Bxc5
+26. Rxc5 Nd7 27. Rc3 Nb6 28. Rb3 Kd7 29. Rd1+ Ke7 0-1
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.12.22"]
+[Round "?"]
+[White "Noé"]
+[Black "petitpion_53"]
+[Result "1-0"]
+[WhiteElo "1671"]
+[BlackElo "1400"]
+[Variant "Standard"]
+
+1. g3 e5 2. Bg2 d6 3. c3 Nf6 4. d3 Nc6 5. Nd2 Bd7 6. Ngf3 Be7 7. O-O O-O 8. Re1 a6 9. e4 h6
+10. Nb3 Be6 11. d4 exd4 12. Nbxd4 Nxd4 13. Nxd4 Bd7 14. Bf4 Bg4 15. Qb3 Qd7 16. Qxb7 Rab8
+17. Qxa6 Rxb2 18. a4 Re8 19. a5 Rbb8 20. Qc6 Qc8 21. a6 Ra8 22. Reb1 Qd8 23. a7 Bd7 24. Qa6 Bc8
+25. Qa5 Bd7 26. Rb7 Kh7 27. Qxc7 Qxc7 28. Rxc7 Red8 29. Nc6 Bxc6 30. Rxc6 Rd7 31. Rca6 Ne8
+32. e5 dxe5 33. Bxa8 exf4 34. gxf4 Nc7 35. Bc6 Nxa6 36. Bxd7 Nc5 37. a8=Q Nxd7 38. Qe4+ Kh8
+39. Qxe7 Nf6 40. Ra8+ Kh7 41. Qxf7 Ng4 42. Qf5+ g6 43. Qf7# 1-0
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.09.01"]
+[Round "?"]
+[White "Jade"]
+[Black "tourbillon_60"]
+[Result "1-0"]
+[WhiteElo "2090"]
+[BlackElo "1938"]
+[Variant "Standard"]
+
+1. Nf3 c6 2. g3 d5 3. Bg2 Nf6 4. O-O Bg4 5. d3 Qc8 6. c3 Bh3 7. Nbd2 Bxg2 8. Kxg2 h5 9. h4 e6
+10. e4 dxe4 11. dxe4 Nbd7 12. Qc2 Bd6 13. Nc4 Bc7 14. Bg5 e5 15. Rad1 b5 16. Ne3 Qb7 17. Nf5 g6
+18. Nd6+ Bxd6 19. Rxd6 Ke7 20. Bxf6+ Nxf6 21. Rdd1 Qc7 22. Rfe1 Rad8 23. Rxd8 Rxd8 24. Ng5 Ng4
+25. Qb3 Rf8 26. Rd1 Qc8 27. c4 f5 28. cxb5 fxe4 29. Qb4+ Ke8 30. Qd6 Rxf2+ 31. Kg1 1-0
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.10.08"]
+[Round "?"]
+[White "Inès"]
+[Black "pion_perdu_67"]
+[Result "0-1"]
+[WhiteElo "1282"]
+[BlackElo "1483"]
+[Variant "Standard"]
+
+1. Nf3 Nf6 2. d3 d5 3. Nbd2 Bf5 4. g3 h6 5. Bg2 c6 6. O-O Nbd7 7. Nh4 Bh7 8. c4 e6 9. cxd5 cxd5
+10. Re1 Be7 11. e4 dxe4 12. dxe4 O-O 13. e5 Nd5 14. Nc4 N7b6 15. Nd6 Bxd6 16. exd6 Qxd6 17. Qf3 Rfe8
+18. Rd1 Rad8 19. Bf4 Qb4 20. b3 g5 21. Bc7 Nxc7 22. Rxd8 Rxd8 23. Qxb7 Qc5 24. Nf3 g4 25. Ne1 Rd2
+26. Bc6 Qxf2+ 27. Kh1 Qxh2# 0-1
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.11.15"]
+[Round "?"]
+[White "Malo"]
+[Black "Grisou_74"]
+[Result "1-0"]
+[WhiteElo "1833"]
+[BlackElo "1802"]
+[Variant "Standard"]
+
+1. Nf3 c5 2. d3 Nc6 3. g3 Nf6 4. Bg2 g6 5. Nbd2 Bg7 6. e4 O-O 7. c3 d6 8. O-O Bg4 9. Qe1 Qc8
+10. h4 Bh3 11. Bxh3 Qxh3 12. Ng5 Qg4 13. f3 Qd7 14. Kh2 h6 15. Nh3 Nh5 16. Rg1 Ne5 17. Nf4 g5
+18. Nxh5 Nxd3 19. Qe3 Ne5 20. Nxg7 Kxg7 21. hxg5 hxg5 22. Qxg5+ Ng6 23. Kg2 Rh8 24. g4 Qb5 25. c4 Qa6
+26. b3 Rh7 27. f4 f6 28. Bb2 Qa5 29. Nf3 Rah8 30. f5 Rh2+ 31. Nxh2 Qd2+ 32. Qxd2 Nh4+ 33. Kg3 a6
+34. g5 Kf7 35. g6+ Kg7 36. Ng4 Rh5 37. Qd5 Kh8 38. Qf7 Nxf5+ 39. exf5 Rxf5 40. Qf8# 1-0
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.12.22"]
+[Round "?"]
+[White "Yanis"]
+[Black "fou_du_roi_81"]
+[Result "1-0"]
+[WhiteElo "1709"]
+[BlackElo "1697"]
+[Variant "Standard"]
+
+1. Nf3 Nf6 2. b4 g6 3. Bb2 Bg7 4. g3 O-O 5. Bg2 d6 6. O-O c5 7. b5 b6 8. a4 a6 9. c4 Bb7 10. d3 axb5
+11. cxb5 Nbd7 12. Nbd2 Nd5 13. Bxg7 Kxg7 14. Qb3 Ra5 15. e4 N5f6 16. h3 Kg8 17. Nc4 Ra7 18. Rfe1 d5
+19. exd5 Bxd5 20. Re3 Bxc4 21. Qxc4 Qc7 22. Rxe7 Re8 23. Rae1 Rxe7 24. Rxe7 Qd6 25. Qxf7+ 1-0
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.09.01"]
+[Round "?"]
+[White "Léna"]
+[Black "Kasparoff_88"]
+[Result "0-1"]
+[WhiteElo "1577"]
+[BlackElo "1661"]
+[Variant "Standard"]
+
+1. d3 d5 2. g3 d4 3. Bg2 c5 4. Nf3 Nc6 5. e3 e5 6. exd4 exd4 7. O-O Be7 8. Bf4 Be6 9. Ne5 Bd5
+10. Bxd5 Qxd5 11. Nxc6 bxc6 12. Qg4 Qe6 13. Qxg7 Bf6 14. Qxh8 Bxh8 15. Nd2 Be5 16. Rae1 f6
+17. Bxe5 fxe5 18. f4 O-O-O 19. Ne4 Qxa2 20. Nxc5 exf4 21. gxf4 Qxb2 22. Rb1 Qxc2 23. Rb7 Qxc5
+24. Rfb1 Ne7 25. Rb8+ Kd7 26. R1b7+ Ke8 27. Rxd8+ Kxd8 0-1
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.10.08"]
+[Round "?"]
+[White "Sacha"]
+[Black "echecetmat_95"]
+[Result "1/2-1/2"]
+[WhiteElo "1534"]
+[BlackElo "1585"]
+[Variant "Standard"]
+
+1. d3 e5 2. g3 c6 3. Bg2 d5 4. Nf3 Nd7 5. Nc3 f6 6. O-O Bb4 7. Bd2 Ne7 8. a3 Bxc3 9. Bxc3 d4
+10. Bd2 Nd5 11. c3 dxc3 12. bxc3 O-O 13. c4 Ne7 14. Bb4 c5 15. Bd2 Rb8 16. e4 Nc6 17. Nh4 g5
+18. Nf5 Nb6 19. Qh5 Bxf5 20. exf5 Nd4 21. Ba5 Nxf5 22. Be4 Qd7 23. f4 exf4 24. gxf4 Ne3 25. Rf3 Qg4+
+26. Qxg4 Nxg4 27. h3 Nh6 28. fxg5 fxg5 29. Raf1 Rxf3 30. Rxf3 Rf8 31. Rxf8+ Kxf8 32. Bxb7 Nf5
+33. Bxb6 axb6 34. Be4 Nh4 35. Bxh7 Kg7 36. Be4 Kf6 37. Kf2 Ke5 38. Ke3 Nf5+ 39. Bxf5 Kxf5 40. Kf3 Ke5
+41. Kg4 Kf6 42. a4 Kg6 43. h4 gxh4 44. Kxh4 Kf5 45. Kg3 Ke5 46. Kf2 Kd4 47. Ke2 Kc3 48. Ke3 Kb4
+49. Ke4 Kxa4 50. Kd5 Kb4 51. Kc6 Ka5 52. Kd5 Kb4 53. Kc6 Ka5 54. Kd5 b5 55. cxb5 Kxb5 56. Kd6 c4
+57. dxc4+ Kxc4 1/2-1/2
+
+[Event "Partie d'essai (fausse, pour simuler)"]
+[Site "-"]
+[Date "2026.11.15"]
+[Round "?"]
+[White "Noé"]
+[Black "LaCavalerie_12"]
+[Result "1-0"]
+[WhiteElo "1819"]
+[BlackElo "1537"]
+[Variant "Standard"]
+
+1. Nf3 e5 2. g3 Nc6 3. d3 d5 4. Nbd2 Bg4 5. Bg2 Nf6 6. e4 d4 7. a3 Be7 8. O-O h5 9. Qe1 Qd7
+10. h4 Bh3 11. Bxh3 Qxh3 12. Ng5 Qg4 13. f3 Qd7 14. b4 Ng8 15. Nc4 f5 16. b5 Nd8 17. Nxe5 Qxb5
+18. c4 dxc3 19. Qxc3 Bf6 20. d4 Nc6 21. Bf4 O-O-O 22. Rab1 Qa5 23. Qxa5 Nxa5 24. Ne6 Re8
+25. Nxc7 Bxe5 26. Bxe5 Rxe5 27. dxe5 Kxc7 28. Rbc1+ Kb8 29. Rfd1 Ne7 30. exf5 Nxf5 31. Kf2 g6
+32. Rd7 Re8 33. f4 Nb3 34. Rcc7 Na5 35. Kf3 Rc8 36. Rxc8+ Kxc8 37. Rh7 Nc6 38. g4 Ncd4+ 39. Ke4 hxg4
+40. h5 g3 41. hxg6 g2 42. g7 Ne7 43. g8=Q+ Nxg8 44. Rg7 Nc2 45. Rxg8+ Kc7 46. Rxg2 Nxa3 47. e6 Nc4
+48. f5 Nd6+ 49. Ke5 Kd8 50. Kxd6 1-0
+

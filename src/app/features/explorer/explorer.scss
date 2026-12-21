@@ -296,3 +296,42 @@
     font: italic 700 18px/1.4 var(--police-texte);
   }
 }
+
+/* Coups joués depuis la position, dans les parties en base. */
+.joues {
+  margin: 0 var(--marge) 24px;
+
+  &__titre {
+    margin: 0 0 8px;
+    font: 700 18px/1.2 var(--police-titre);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  &__liste {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__coup {
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 3px solid var(--encre);
+    background: var(--clair);
+    font: 400 15px var(--police-texte);
+    cursor: pointer;
+  }
+
+  &__san {
+    margin-right: 4px;
+    font: 700 18px var(--police-titre);
+  }
+
+  &__vide {
+    margin: 0;
+  }
+}

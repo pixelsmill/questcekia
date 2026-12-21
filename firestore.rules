@@ -1,10 +1,14 @@
 rules_version = '2';
 
-// Pour l'instant, personne ne lit ni n'écrit directement depuis l'appli :
-// les clés d'accès (cles/) et le compteur d'usage (usage/) ne sont lus que par les Cloud Functions.
-// Les règles s'ouvriront avec le lot « accès par lien secret ».
+// Lignes `passages` : une par position traversée dans une partie (position, partie, demiCoup, coup, origine).
+// Lisibles par tous : c'est l'arbre des coups joués, sans nom ni lien Lichess.
+// Parties (`parties/`), clés d'accès (`cles/`) et compteur d'usage (`usage/`) restent fermés :
+// ils s'ouvriront avec le lot « accès par lien secret ». Personne n'écrit depuis l'appli pour l'instant.
 service cloud.firestore {
   match /databases/{database}/documents {
+    match /passages/{passage} {
+      allow read: if true;
+    }
     match /{document=**} {
       allow read, write: if false;
     }

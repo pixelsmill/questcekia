@@ -39,6 +39,8 @@ export interface FlecheAffichee {
   d: string;
   tete: string;
   couleur: string;
+  largeur: number;
+  opacite: number;
 }
 
 interface Glisse {
@@ -311,8 +313,9 @@ export class EchiquierComponent {
     const ux = (b.col - a.col) / longueur;
     const uy = (b.lig - a.lig) / longueur;
     const bout = longueur - 0.15;
-    const tete = 0.42;
-    const demiLargeur = 0.28;
+    const e = f.epaisseur ?? 1;
+    const tete = 0.42 * Math.max(0.6, Math.sqrt(e));
+    const demiLargeur = 0.28 * Math.max(0.6, Math.sqrt(e));
     const xb = x1 + ux * bout;
     const yb = y1 + uy * bout;
     const xt = x1 + ux * (bout - tete);
@@ -328,6 +331,8 @@ export class EchiquierComponent {
         .map(([x, y]) => `${r(x)},${r(y)}`)
         .join(' '),
       couleur: f.color ?? 'var(--rouge)',
+      opacite: f.opacite ?? 1,
+      largeur: Math.round(0.2 * e * 1000) / 1000,
     };
   }
 }

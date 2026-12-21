@@ -6,10 +6,13 @@ import {
   computed,
   inject,
   linkedSignal,
+  resource,
   viewChild,
 } from '@angular/core';
 import { TablerIconComponent } from '@tabler/icons-angular';
-import { Coup } from '../../models/echecs.model';
+import { Chess } from 'chess.js';
+import { Coup, Fleche } from '../../models/echecs.model';
+import { ArbreService } from '../../services/arbre.service';
 import { FichesService } from '../../services/fiches.service';
 import { GameNavigationService } from '../../services/game-navigation.service';
 import { PartiesService } from '../../services/parties.service';
@@ -33,6 +36,36 @@ export class ExplorerComponent {
   readonly nav = inject(GameNavigationService);
   private readonly fiches = inject(FichesService);
   private readonly parties = inject(PartiesService);
+  private readonly arbre = inject(ArbreService);
+
+  /** Coups joués depuis la position affichée, dans les parties en base. */
+  readonly coupsJoues = resource({
+    params: () => this.nav.position(),
+    loader: ({ params }) => this.arbre.coupsDepuis(params),
+  });
+
+  /** Coups joués, en clair : « Cf3 », 14 parties. */
+  readonly coupsAffiches = computed(() =>
+    (this.coupsJoues.hasValue() ? this.coupsJoues.value() : []).map((c) => ({
+      ...c,
+      texte: this.enFrancais(c.san),
+    })),
+  );
+
+  /** Flèches de Paul s'il a une fiche ici, sinon celles des parties, plus épaisses quand plus jouées. */
+  readonly fleches = computed<Fleche[]>(() => {
+    const fiche = this.fiche();
+    if (fiche?.fleches.length) return fiche.fleches;
+    const coups = this.coupsAffiches();
+    const max = Math.max(1, ...coups.map((c) => c.parties));
+    return coups.map((c) => ({
+      from: c.from,
+      to: c.to,
+      color: this.traitAuxBlancs() ? 'var(--rouge)' : 'var(--encre)',
+      opacite: 0.6,
+      epaisseur: 0.35 + 0.9 * (c.parties / max),
+    }));
+  });
   private readonly liste = viewChild.required<ElementRef<HTMLElement>>('liste');
 
   readonly fiche = computed(() => this.fiches.pourPosition(this.nav.position()));
@@ -98,6 +131,11 @@ export class ExplorerComponent {
         ? actif.offsetLeft - liste.offsetLeft - (liste.clientWidth - actif.offsetWidth) / 2
         : 0;
     });
+  }
+
+  jouerCoup({ san }: { san: string }): void {
+    const { from, to, promotion, after } = new Chess(this.nav.position()).move(san);
+    this.nav.jouer({ san, from, to, promotion, fen: after });
   }
 
   onCoup(coup: Coup): void {

@@ -1,6 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 import type { Functions } from 'firebase/functions';
-import { REGION_FONCTIONS, firebaseConfig, firebaseConfigure } from '../firebase.config';
+import { REGION_FONCTIONS, firebaseConfigure } from '../firebase.config';
+import { appFirebase } from '../firebase';
 
 export interface DemandeFiche {
   /** Clé d'accès (lien secret) avec le rôle « paul » ou « admin ». */
@@ -54,9 +55,8 @@ export class ClaudeService {
   }
 
   private chargerFunctions(): Promise<Functions> {
-    this.functions ??= Promise.all([import('firebase/app'), import('firebase/functions')]).then(
-      ([{ initializeApp }, { getFunctions }]) =>
-        getFunctions(initializeApp(firebaseConfig), REGION_FONCTIONS),
+    this.functions ??= Promise.all([appFirebase(), import('firebase/functions')]).then(
+      ([app, { getFunctions }]) => getFunctions(app, REGION_FONCTIONS),
     );
     return this.functions;
   }

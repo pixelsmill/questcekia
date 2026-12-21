@@ -17,7 +17,7 @@
   class="plateau"
   [fen]="nav.position()"
   [orientation]="nav.partie()?.orientation ?? 'white'"
-  [fleches]="fiche()?.fleches ?? []"
+  [fleches]="fleches()"
   [dernierCoup]="dernierCoup()"
   [label]="label()"
   (coup)="onCoup($event)"
@@ -158,9 +158,28 @@
       }}
     </p>
   }
-} @else {
-  <p class="consigne">
-    Joue un coup sur l'échiquier, regarde où ça mène, reviens, recommence. Si Paul a une fiche sur
-    la position, elle apparaît ici.
-  </p>
+}
+
+@if (!ficheOuverte()) {
+  <section class="joues" aria-live="polite">
+    <h3 class="joues__titre">Joué ici dans les parties</h3>
+    @if (coupsAffiches().length) {
+      <ul class="joues__liste">
+        @for (c of coupsAffiches(); track c.san) {
+          <li>
+            <button type="button" class="joues__coup" (click)="jouerCoup(c)">
+              <span class="joues__san">{{ c.texte }}</span>
+              {{ c.parties }} {{ c.parties > 1 ? 'parties' : 'partie' }}
+            </button>
+          </li>
+        }
+      </ul>
+    } @else if (coupsJoues.isLoading()) {
+      <p class="joues__vide">On regarde les parties…</p>
+    } @else if (coupsJoues.error()) {
+      <p class="joues__vide">Impossible de lire les parties pour l'instant.</p>
+    } @else {
+      <p class="joues__vide">Personne n'a encore joué de coup ici.</p>
+    }
+  </section>
 }

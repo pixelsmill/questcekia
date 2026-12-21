@@ -8,6 +8,7 @@ import {
   IconHandClick,
   IconX,
 } from '@tabler/icons-angular';
+import { ArbreService } from '../../services/arbre.service';
 import { GameNavigationService } from '../../services/game-navigation.service';
 import { ExplorerComponent } from './explorer';
 
@@ -19,6 +20,7 @@ describe('ExplorerComponent', () => {
     await TestBed.configureTestingModule({
       imports: [ExplorerComponent],
       providers: [
+        { provide: ArbreService, useValue: { coupsDepuis: async () => [] } },
         provideTablerIcons({
           IconArrowDown,
           IconArrowLeft,

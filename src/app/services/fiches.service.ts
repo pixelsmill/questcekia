@@ -2,6 +2,9 @@ import { Injectable } from '@angular/core';
 import { FICHES } from '../data/fiches';
 import { Coup } from '../models/echecs.model';
 import { Fiche } from '../models/fiche.model';
+import { clePosition } from './position';
+
+export { clePosition } from './position';
 
 /** Ce qu'une partie a à voir avec nos fiches, et le coup où s'arrêter. */
 export interface Rencontre {
@@ -13,14 +16,6 @@ export interface Rencontre {
 
 /** Au-delà, la structure KIA ne dit plus rien de l'ouverture. */
 const DEMI_COUPS_OUVERTURE = 24;
-
-/**
- * Identifiant d'une position : la même, quel que soit l'ordre des coups qui y mène.
- * Pièces, trait, roques, prise en passant ; sans les compteurs de coups.
- */
-export function clePosition(fen: string): string {
-  return fen.split(' ').slice(0, 4).join(' ');
-}
 
 /** Les Blancs ont-ils posé la KIA : Cf3, g3, Fg2 et d3 ? */
 export function estKia(fen: string): boolean {

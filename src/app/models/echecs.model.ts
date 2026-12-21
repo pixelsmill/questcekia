@@ -23,6 +23,10 @@ export interface Fleche {
   from: string;
   to: string;
   color?: string;
+  /** Multiplie la largeur du trait (1 par défaut). */
+  epaisseur?: number;
+  /** Opacité de 0 à 1 (1 par défaut). */
+  opacite?: number;
 }
 
 /** Coup joué, tel que l'échiquier l'émet et que l'historique le garde. */

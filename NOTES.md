@@ -23,6 +23,31 @@
 - Études publiques pour les essais : `3eer0qec` (Masterclass 5, Sylvain Ravot, en français), `OJMYqqiT`, `nZi1Nmny`.
   Leurs textes appartiennent à leurs auteurs : essais seulement, jamais publiés dans l'appli.
 
+## Stockage des parties et de l'arbre (décidé avec Hubert, 17/12/2026)
+
+- **Pas d'étude stockée en un bloc JSON.** L'étude Lichess (PGN) n'est qu'un format d'import et d'export,
+  fabriqué à la demande. En fonctionnement normal, on part d'une base vide que les joueurs remplissent en
+  partageant leurs parties.
+- **Pas d'optimisation de volume** : on vise au mieux 200 parties, gardées entières (pas de coupe au 12e ou 25e coup).
+- **Une partie = un document privé** (le joueur et Paul) : joueurs, date, résultat, lien Lichess, PGN d'origine.
+- **Une ligne par position traversée, avec tout ce qu'on sait** (garder le potentiel, Hubert 17/12) :
+
+  | position | partie | n° du demi-coup | coup joué ensuite |
+  |---|---|---|---|
+  | hash de la position | id de la partie (tiré au hasard, pas l'id Lichess) | 7 | d3 (vide en fin de partie) |
+
+  Pas de colonne « parent » : la position d'avant ou d'après est au demi-coup précédent ou suivant.
+  Ces lignes sont lisibles par le club. La confidentialité n'est pas un enjeu fort : les noms et le lien
+  Lichess restent dans le document de la partie (joueur et Paul), et l'appli ne propose pas de relire
+  la partie d'un autre, sans que la base l'empêche.
+- Une position atteinte par plusieurs ordres de coups n'existe qu'une fois : c'est un graphe, pas un arbre.
+- **Hash** de la position (pièces, trait, roques, prise en passant) comme identifiant, texte de la position à côté.
+- **Les fiches** se rangent à part, sous le même hash.
+- **Pas d'import d'étude** (Hubert, 17/12) : le stockage est fait pour des parties. **Export en étude Lichess : oui, plus tard.**
+- **En base depuis le 17/12** : 27 parties d'essai (`essais/parties-kia.pgn`, vraies parties de tournois Lichess,
+  noms inventés), marquées `origine: "dev"` sur chaque document, plus une `note` « pas une partie du club » sur chaque partie
+  (`parties/` et `passages/`). Hash : FNV-1a 64 bits de la clé de position (`src/app/services/position.ts`).
+
 ## Le dernier bloc d'une fiche : titre libre (piste du 08/12/2026)
 
 Une fiche a trois blocs : « Le réflexe », « Comprendre », puis un bloc au ton différent.
