@@ -29,6 +29,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/explorer/explorer').then((m) => m.ExplorerComponent),
   },
   {
+    path: 'installer',
+    title: "Mode d'emploi · Qu'est-ce KIA ?",
+    loadComponent: () => import('./features/installer/installer').then((m) => m.InstallerComponent),
+  },
+  {
     path: '**',
     redirectTo: '',
   },

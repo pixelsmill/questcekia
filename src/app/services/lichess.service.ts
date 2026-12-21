@@ -30,7 +30,7 @@ export class LichessService {
   async lirePartie(texte: string): Promise<PartieRecue> {
     const id = idPartieLichess(texte);
     if (!id) {
-      throw new ErreurPartage("Ce n'est pas un lien de partie Lichess.");
+      throw new ErreurPartage("Je n'y trouve pas de partie Lichess.");
     }
 
     let reponse: Response;

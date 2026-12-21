@@ -1,6 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { provideTablerIcons, IconArrowRight, IconPlayerPlayFilled } from '@tabler/icons-angular';
+import {
+  provideTablerIcons,
+  IconArrowRight,
+  IconDeviceMobile,
+  IconPlayerPlayFilled,
+} from '@tabler/icons-angular';
 import { AccueilComponent } from './accueil';
 
 describe('AccueilComponent', () => {
@@ -10,7 +15,10 @@ describe('AccueilComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AccueilComponent],
-      providers: [provideRouter([]), provideTablerIcons({ IconArrowRight, IconPlayerPlayFilled })],
+      providers: [
+        provideRouter([]),
+        provideTablerIcons({ IconArrowRight, IconDeviceMobile, IconPlayerPlayFilled }),
+      ],
     }).compileComponents();
     fixture = TestBed.createComponent(AccueilComponent);
     await fixture.whenStable();
@@ -29,9 +37,9 @@ describe('AccueilComponent', () => {
     expect(element.querySelector('.desordre__disque')?.textContent?.trim()).toBe('!!');
   });
 
-  it('mène vers Explorer, Fiches et Mes parties', () => {
+  it('mène vers le mode d’emploi, Explorer, Fiches et Mes parties', () => {
     const liens = Array.from(element.querySelectorAll('a')).map((a) => a.getAttribute('href'));
-    expect(liens).toEqual(['/explorer', '/fiches', '/mes-parties']);
+    expect(liens).toEqual(['/installer', '/explorer', '/fiches', '/mes-parties']);
   });
 
   it('annonce les 40 fiches', () => {

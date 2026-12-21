@@ -64,7 +64,9 @@
         </button>
       } @else {
         <form (submit)="envoyer($event, lien.value)">
-          <label class="partage__label" for="lien-partie">Le lien de ta partie Lichess</label>
+          <label class="partage__label" for="lien-partie"
+            >Le lien ou le PGN de ta partie Lichess</label
+          >
           <div class="partage__ligne">
             <input
               #lien
@@ -84,6 +86,16 @@
             </button>
           </div>
         </form>
+        @if (peutColler) {
+          <button
+            type="button"
+            class="partage__plus-tard"
+            [disabled]="enCours()"
+            (click)="coller()"
+          >
+            Coller ma partie
+          </button>
+        }
       }
       <p id="partage-message" class="partage__erreur" role="alert">{{ erreur() }}</p>
     </div>

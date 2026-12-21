@@ -1,0 +1,169 @@
+<header class="entete">
+  <svg class="entete__fond" aria-hidden="true" viewBox="0 0 390 156">
+    <path d="M0 88L390 6V68L0 150Z" fill="#CF2318" />
+  </svg>
+  <a class="entete__retour" routerLink="/">
+    <tabler-icon icon="arrow-left" [size]="24" [stroke]="3.2" /> Accueil
+  </a>
+  <h1 class="entete__titre">Mode d'emploi</h1>
+</header>
+
+<p class="intro">
+  Mets l'appli sur ton téléphone. Après chaque partie sur Lichess, tu la partages, et tu vois
+  quelles fiches lire.
+</p>
+
+@if (installation.installee()) {
+  <p class="installee">
+    <tabler-icon icon="check" [size]="24" [stroke]="3" /> L'appli est installée ici.
+  </p>
+}
+
+@for (a of appareils; track a) {
+  <details class="appareil" [open]="a === installation.appareil">
+    @switch (a) {
+      @case ('android') {
+        <summary class="appareil__nom">Android</summary>
+        <h2 class="etape"><span class="etape__numero">1</span> Installe l'appli</h2>
+        @if (installation.peutInstaller()) {
+          <button type="button" class="bouton" (click)="installation.installer()">
+            Installer l'appli
+          </button>
+        } @else {
+          <ol>
+            <li>Ouvre cette page dans <b>Chrome</b>.</li>
+            <li>Touche le menu <b>⋮</b>, en haut à droite.</li>
+            <li>
+              Choisis <b>«&nbsp;Installer l'application&nbsp;»</b> ou
+              <b>«&nbsp;Ajouter à l'écran d'accueil&nbsp;»</b>.
+            </li>
+          </ol>
+        }
+        <h2 class="etape"><span class="etape__numero">2</span> Partage ta partie</h2>
+        <ol>
+          <li>Dans l'appli <b>Lichess</b>, ouvre une partie finie.</li>
+          <li>Touche <b>Partager</b>, puis le lien de la partie ou son <b>PGN</b>.</li>
+          <li>Choisis <b>«&nbsp;KIA ?&nbsp;»</b> dans la liste. Rien à copier.</li>
+        </ol>
+        <p class="note">
+          «&nbsp;KIA ?&nbsp;» n'apparaît dans la liste que si l'appli est installée.
+        </p>
+      }
+      @case ('iphone') {
+        <summary class="appareil__nom">iPhone</summary>
+        <h2 class="etape"><span class="etape__numero">1</span> Installe l'appli</h2>
+        <ol>
+          <li>Ouvre cette page dans <b>Safari</b>.</li>
+          <li>
+            Touche <b>Partager</b>, le carré avec une flèche vers le haut. Il est parfois rangé
+            derrière <b>«&nbsp;···&nbsp;»</b>.
+          </li>
+          <li>Choisis <b>«&nbsp;Sur l'écran d'accueil&nbsp;»</b>, puis <b>Ajouter</b>.</li>
+        </ol>
+        <h2 class="etape"><span class="etape__numero">2</span> Partage ta partie</h2>
+        @if (raccourci) {
+          <p>
+            L'iPhone ne propose pas les applis comme la nôtre quand tu partages. On passe par un
+            raccourci, à installer une seule fois.
+          </p>
+          <a class="bouton" [href]="raccourci" target="_blank" rel="noopener">
+            Installer le raccourci
+          </a>
+          <ol>
+            <li>Dans l'appli <b>Lichess</b>, ouvre une partie finie.</li>
+            <li>Touche <b>Partager</b>, puis le <b>lien de la partie</b>.</li>
+            <li>Choisis <b>«&nbsp;Envoyer à KIA&nbsp;»</b>. Ta partie s'ouvre dans Safari.</li>
+          </ol>
+          <p class="note">
+            Safari garde ses parties à part : elles ne sont pas dans l'appli de l'écran d'accueil.
+          </p>
+        } @else {
+          <ol>
+            <li>Dans l'appli <b>Lichess</b>, ouvre une partie finie.</li>
+            <li>Touche <b>Partager</b>, puis le <b>lien de la partie</b>, puis <b>Copier</b>.</li>
+            <li>
+              Ici, dans <b>Mes parties</b>, touche <b>Partager une partie</b>, puis
+              <b>Coller ma partie</b>.
+            </li>
+          </ol>
+          <details class="organisateur">
+            <summary>Sans copier : créer le raccourci du club</summary>
+            <p>
+              À faire une seule fois, par une seule personne. Les autres l'installeront d'un lien.
+            </p>
+            <ol>
+              <li>
+                Ouvre l'app <b>Raccourcis</b>, touche <b>+</b> et nomme-le
+                <b>«&nbsp;Envoyer à KIA&nbsp;»</b>.
+              </li>
+              <li>
+                Dans ses détails (ⓘ), active <b>«&nbsp;Dans la feuille de partage&nbsp;»</b>. Types
+                acceptés : <b>URL</b> et <b>Texte</b> seulement.
+              </li>
+              <li>
+                Ajoute une action <b>Texte</b> : colle l'adresse ci-dessous et, juste après, sans
+                espace, la variable <b>Entrée du raccourci</b>.
+              </li>
+              <li>Ajoute l'action <b>Ouvrir les URL</b>, avec ce texte.</li>
+              <li>
+                Essaie avec le <b>lien</b> d'une partie, puis partage le raccourci par
+                <b>Copier le lien iCloud</b>.
+              </li>
+            </ol>
+            <div class="a-copier">
+              <code>{{ adresseRaccourci }}</code>
+              <button
+                type="button"
+                class="a-copier__bouton"
+                aria-label="Copier l'adresse du raccourci"
+                (click)="copier(adresseRaccourci)"
+              >
+                <tabler-icon icon="copy" [size]="24" />
+              </button>
+            </div>
+          </details>
+        }
+      }
+      @case ('ordinateur') {
+        <summary class="appareil__nom">Ordinateur</summary>
+        @if (installation.peutInstaller()) {
+          <button type="button" class="bouton" (click)="installation.installer()">
+            Installer l'appli
+          </button>
+        }
+        <ol>
+          <li>Sur <b>lichess.org</b>, ouvre ta partie et copie son adresse.</li>
+          <li>Ici, dans <b>Mes parties</b>, touche <b>Partager une partie</b>, puis colle-la.</li>
+        </ol>
+      }
+    }
+  </details>
+}
+
+<section class="suite">
+  <h2 class="suite__titre">Et après ?</h2>
+  <ol>
+    <li>Dis quel camp tu jouais. La première fois, on te demande aussi le <b>code du club</b>.</li>
+    <li>Les fiches à lire sont marquées dans ta partie. Avance avec les deux grandes flèches.</li>
+    <li>
+      Envie d'essayer autre chose ? Joue-le sur l'échiquier. Ta partie ne bouge pas : tu y reviens
+      quand tu veux.
+    </li>
+  </ol>
+</section>
+
+<section class="suite">
+  <h2 class="suite__titre">Invite un copain</h2>
+  <div class="a-copier">
+    <code>{{ adresse }}</code>
+    <button
+      type="button"
+      class="a-copier__bouton"
+      aria-label="Copier l'adresse de l'appli"
+      (click)="copier(adresse)"
+    >
+      <tabler-icon icon="copy" [size]="24" />
+    </button>
+  </div>
+  <p class="message" role="status">{{ message() }}</p>
+</section>

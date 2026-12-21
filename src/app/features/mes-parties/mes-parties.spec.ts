@@ -80,6 +80,25 @@ describe('MesPartiesComponent', () => {
     expect(element.querySelector('.partage__question')?.textContent).toContain('Tu jouais qui ?');
   });
 
+  it('colle la partie copiée, ou le dit si le téléphone refuse', async () => {
+    lirePartie.mockResolvedValue(await recue('aaaaaaaa', FICHE_07));
+    const readText = vi.fn().mockRejectedValueOnce(new Error('refus'));
+    readText.mockResolvedValue('https://lichess.org/aaaaaaaa');
+    vi.stubGlobal('navigator', { clipboard: { readText } });
+    fixture = TestBed.createComponent(MesPartiesComponent);
+    await fixture.whenStable();
+    element = fixture.nativeElement as HTMLElement;
+    await clic('.partage__bouton');
+    await fixture.componentInstance.coller();
+    await fixture.whenStable();
+    expect(element.querySelector('.partage__erreur')?.textContent).toContain("n'a pas voulu");
+    await fixture.componentInstance.coller();
+    await fixture.whenStable();
+    vi.unstubAllGlobals();
+    expect(lirePartie).toHaveBeenCalledWith('https://lichess.org/aaaaaaaa');
+    expect(element.querySelector('.partage__question')?.textContent).toContain('Tu jouais qui ?');
+  });
+
   it('demande le camp, puis ouvre la partie au début', async () => {
     lirePartie.mockResolvedValue(await recue('aaaaaaaa', FICHE_07));
     await partager();

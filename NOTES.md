@@ -8,14 +8,15 @@
 
 **Question à poser avant chaque fonction : est-ce qu'une étude Lichess le fait déjà ?** Si oui, on s'y branche ou on s'en passe.
 
-| À nous (différenciant) | Avec Lichess (complémentaire) | On ne refait pas |
-|---|---|---|
-| Paul parle, l'appli range en fiches courtes | Importer une partie par son lien | Un éditeur d'études ou de variantes |
-| Ta partie t'amène à la bonne fiche | Lire une étude (coups, variantes, flèches) | L'analyse par ordinateur |
-| Les fiches reviennent pour qu'on les retienne | Les réponses des Noirs les plus jouées | Une base de parties |
-| Le ton, l'humour, les parties du club | Exporter avec des liens vers nos fiches | Le jeu en ligne |
+| À nous (différenciant)                        | Avec Lichess (complémentaire)              | On ne refait pas                    |
+| --------------------------------------------- | ------------------------------------------ | ----------------------------------- |
+| Paul parle, l'appli range en fiches courtes   | Importer une partie par son lien           | Un éditeur d'études ou de variantes |
+| Ta partie t'amène à la bonne fiche            | Lire une étude (coups, variantes, flèches) | L'analyse par ordinateur            |
+| Les fiches reviennent pour qu'on les retienne | Les réponses des Noirs les plus jouées     | Une base de parties                 |
+| Le ton, l'humour, les parties du club         | Exporter avec des liens vers nos fiches    | Le jeu en ligne                     |
 
 **Choix techniques qui en découlent** (proposés, rien n'est codé) :
+
 - Format d'échange : PGN, import et export. Chess.com est abandonné.
 - Une fiche s'attache à une position (pièces, trait, roques, prise en passant), pas à un nœud : Lichess ne donne pas
   d'identifiant de nœud, et la même position arrive par plusieurs ordres de coups.
@@ -32,14 +33,15 @@
 - **Une partie = un document privé** (le joueur et Paul) : joueurs, date, résultat, lien Lichess, PGN d'origine.
 - **Une ligne par position traversée, avec tout ce qu'on sait** (garder le potentiel, Hubert 17/12) :
 
-  | position | partie | n° du demi-coup | coup joué ensuite |
-  |---|---|---|---|
-  | hash de la position | id de la partie (tiré au hasard, pas l'id Lichess) | 7 | d3 (vide en fin de partie) |
+  | position            | partie                                             | n° du demi-coup | coup joué ensuite          |
+  | ------------------- | -------------------------------------------------- | --------------- | -------------------------- |
+  | hash de la position | id de la partie (tiré au hasard, pas l'id Lichess) | 7               | d3 (vide en fin de partie) |
 
   Pas de colonne « parent » : la position d'avant ou d'après est au demi-coup précédent ou suivant.
   Ces lignes sont lisibles par le club. La confidentialité n'est pas un enjeu fort : les noms et le lien
   Lichess restent dans le document de la partie (joueur et Paul), et l'appli ne propose pas de relire
   la partie d'un autre, sans que la base l'empêche.
+
 - Une position atteinte par plusieurs ordres de coups n'existe qu'une fois : c'est un graphe, pas un arbre.
 - **Hash** de la position (pièces, trait, roques, prise en passant) comme identifiant, texte de la position à côté.
 - **Les fiches** se rangent à part, sous le même hash.
@@ -57,7 +59,10 @@ apparaît ou disparaît (partie ouverte, fiches à lire, messages) va en dessous
 
 L'appli installée apparaît dans le menu de partage d'Android (`share_target` du manifeste). Lichess y envoie le lien
 de la partie ou son PGN, brut ou annoté, en texte. On n'en garde que l'identifiant, et la partie est relue chez
-Lichess. L'iPhone ne propose pas les applis web dans ce menu : là, on copie et on colle le lien ou le PGN.
+Lichess. L'iPhone ne propose pas les applis web dans ce menu : là, on copie, puis « Coller ma partie ». Pour s'en
+passer, un raccourci Apple à créer une fois sur un iPhone (`docs/raccourci-iphone.md`), comme pour « On chante
+quoi ? » ; son lien va dans `src/app/config.ts`. Tout est expliqué au joueur dans le mode d'emploi (`/installer`,
+picto téléphone en haut à droite de l'accueil).
 
 ## Les deux grandes flèches (Hubert, 21/12/2026)
 
@@ -83,6 +88,7 @@ les fiches à lire. » Partie partagée → fiches à lire → arbre du club →
 → nouvelle fiche utile à tous ceux qui sont déjà passés par là.
 
 **Fait le 21/12**
+
 - « Partager une partie » alimente la base (`enregistrerPartie`) : seul l'identifiant Lichess part, le serveur relit la
   partie. Elle ne compte qu'une fois. Croix = retirée aussi de la base (`retirerPartie`, jeton donné à celui qui partage).
 - Il faut le code du club, demandé une fois (`cles/{code}`, rôle `club`). Copie dans `code-du-club.local`, hors git.
@@ -91,6 +97,7 @@ les fiches à lire. » Partie partagée → fiches à lire → arbre du club →
 - 8 fiches d'essai (03 à 10), marquées à l'écran, à remplacer par celles de Paul. Aucun texte repris des études.
 
 **Idées pour renforcer la boucle (proposées, pas décidées)**
+
 1. « À raconter » : pour Paul, les positions les plus jouées sans fiche.
 2. « Là, je n'ai pas compris » : le joueur marque une position de sa partie ; elle remonte dans la liste de Paul.
 3. « Une fiche répond à ta partie » : prévenir ceux qui sont déjà passés par la position.
@@ -105,24 +112,25 @@ Une fiche a trois blocs : « Le réflexe », « Comprendre », puis un bloc au t
 Ni un réflexe, ni quelque chose à comprendre.
 
 **Son titre peut changer à chaque fiche.** Il se choisit à deux moments :
+
 - quand Paul rédige : il prend un titre dans la liste ou écrit le sien ;
 - quand l'IA trie ce que Paul a raconté à l'oral : elle propose un titre, Paul garde ou change.
 
 **Titres à disposition :**
 
-| Titre | Quand il va bien |
-|---|---|
-| Rien à voir | une histoire décalée, qui a en fait tout à voir |
-| Autrement dit | passe partout |
-| Bref | une phrase courte qui claque |
-| C'est comme… | une comparaison |
-| Et là, tu retiens | une formule à garder en tête |
-| Dans la vraie vie | une anecdote du quotidien |
-| Comme dit Paul | une formule bien à lui |
-| Paul raconte | un récit plus long |
-| L'histoire | un récit, titre neutre |
-| Pour t'en souvenir | neutre, dit à quoi ça sert |
-| L'image | une image forte, titre neutre |
+| Titre              | Quand il va bien                                |
+| ------------------ | ----------------------------------------------- |
+| Rien à voir        | une histoire décalée, qui a en fait tout à voir |
+| Autrement dit      | passe partout                                   |
+| Bref               | une phrase courte qui claque                    |
+| C'est comme…       | une comparaison                                 |
+| Et là, tu retiens  | une formule à garder en tête                    |
+| Dans la vraie vie  | une anecdote du quotidien                       |
+| Comme dit Paul     | une formule bien à lui                          |
+| Paul raconte       | un récit plus long                              |
+| L'histoire         | un récit, titre neutre                          |
+| Pour t'en souvenir | neutre, dit à quoi ça sert                      |
+| L'image            | une image forte, titre neutre                   |
 
 **Registre provoc, le ton de l'appli** (« Et alors ? » est sur la fiche N°07 en maquette) :
 Et alors ? · Ça te dérange ? · Tu disais ? · T'es sûr de toi, là ? · Vas-y, joue-le, pour voir · T'as un problème ? ·

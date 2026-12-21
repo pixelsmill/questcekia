@@ -1,5 +1,23 @@
 :host {
   display: block;
+  position: relative;
+}
+
+/* Mode d'emploi, posé en haut à droite sur le titre. */
+.telephone {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  right: 10px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--encre);
+  border-radius: 50%;
+  background: var(--creme);
+  color: var(--encre);
 }
 
 /* Titre penché : positions de la maquette (390 × 372 px) converties en unités de largeur. */

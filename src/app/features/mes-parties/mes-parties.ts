@@ -36,6 +36,7 @@ export class MesPartiesComponent {
   private readonly champ = viewChild<ElementRef<HTMLInputElement>>('lien');
   private readonly question = viewChild<ElementRef<HTMLElement>>('question');
 
+  readonly peutColler = !!globalThis.navigator?.clipboard?.readText;
   readonly ouvert = signal(false);
   readonly enCours = signal(false);
   readonly erreur = signal('');
@@ -96,6 +97,19 @@ export class MesPartiesComponent {
     inject(Location).replaceState('/mes-parties');
     this.ouvert.set(true);
     void this.lire(texte);
+  }
+
+  /** Un seul geste pour ce que Lichess vient de copier : surtout utile sur iPhone. */
+  async coller(): Promise<void> {
+    this.erreur.set('');
+    let texte = '';
+    try {
+      texte = await navigator.clipboard.readText();
+    } catch {
+      this.erreur.set("Ton téléphone n'a pas voulu. Colle ta partie dans la case.");
+      return;
+    }
+    await this.lire(texte);
   }
 
   private async lire(texte: string): Promise<void> {
