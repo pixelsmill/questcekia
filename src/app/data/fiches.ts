@@ -1,23 +1,102 @@
+import { Fleche } from '../models/echecs.model';
 import { Fiche } from '../models/fiche.model';
 
-const ROUGE = 'var(--rouge)';
+const fleches = (...coups: string[]): Fleche[] =>
+  coups.map((c) => ({ from: c.slice(0, 2), to: c.slice(2, 4), color: 'var(--rouge)' }));
 
 /**
- * Fiches d'essai, reprises de la maquette, en attendant la base et les enregistrements de Paul.
- * Seule la 07 est rédigée : on n'invente rien au nom de Paul pour les autres.
+ * Fiches d'essai, en attendant celles de Paul : textes écrits pour avancer, à remplacer.
+ * Les positions sont celles qui reviennent dans les parties en base et dans les études
+ * consultées ; aucun texte n'en est copié. `essai` le signale à l'écran.
  */
 export const FICHES: Fiche[] = [
+  {
+    // 1.Cf3 Cf6 2.g3 g6 3.Fg2 Fg7
+    numero: '03',
+    titre: 'Il te copie, laisse-le faire',
+    position: 'rnbqk2r/ppppppbp/5np1/8/8/5NP1/PPPPPPBP/RNBQK2R w KQkq -',
+    essai: true,
+    fleches: fleches('e1g1'),
+    contenu: {
+      reflexe: 'Roque. Ton roi est à l’abri, et tu gardes tous tes plans.',
+      comprendre: [
+        'La position est un miroir, mais c’est à toi de jouer. Ton avantage, c’est ce coup d’avance.',
+        'Après le roque, tu choisis : d3 puis e4 pour la KIA, ou d4 si tu veux prendre le centre tout de suite.',
+      ],
+      fin: {
+        titre: 'Le miroir',
+        texte: 'Celui qui te copie finit toujours par copier un coup de trop.',
+      },
+    },
+  },
+  {
+    // 1.e4 e6 2.d3 d5
+    numero: '04',
+    titre: 'Garde ta dame',
+    position: 'rnbqkbnr/ppp2ppp/4p3/3p4/4P3/3P4/PPP2PPP/RNBQKBNR w KQkq -',
+    essai: true,
+    fleches: fleches('b1d2'),
+    contenu: {
+      reflexe: 'Joue Cd2. Le cavalier protège e4 et ferme la colonne d.',
+      comprendre: [
+        'Regarde la menace : il prend en e4, tu reprends avec le pion, et il échange les dames en d1. Ton roi reprend et ne peut plus roquer.',
+        'Avec le cavalier en d2, tu reprends en e4 avec lui, et la colonne d reste fermée.',
+        'Oui, il bouche ton fou c1. Il repartira plus tard, souvent par f1.',
+      ],
+      fin: {
+        titre: 'Bref',
+        texte:
+          'Tu prépares une attaque sur son roi. Sans les dames, c’est tout de suite moins drôle.',
+      },
+    },
+  },
+  {
+    // 1.e4 c5 2.Cf3 d6 3.d3 Cc6 4.g3
+    numero: '05',
+    titre: 'La sicilienne sans réviser',
+    position: 'r1bqkbnr/pp2pppp/2np4/2p5/4P3/3P1NP1/PPP2P1P/RNBQKB1R b KQkq -',
+    essai: true,
+    fleches: fleches('f1g2', 'e1g1'),
+    contenu: {
+      reflexe: 'Quoi qu’il réponde, ta suite est prête : Fg2, puis le roque.',
+      comprendre: [
+        'Il espérait d4 et ses variantes apprises par cœur. Avec d3, tu l’emmènes sur ton terrain.',
+        'Ensuite, deux plans : c3 et d4 pour ouvrir le centre, ou Ch4 et f4 pour partir à l’attaque.',
+        'Lui va avancer à l’aile dame. N’essaie pas de tout arrêter : va plus vite que lui de ton côté.',
+      ],
+      fin: {
+        titre: 'C’est comme…',
+        texte: 'Il a révisé l’Italie, tu l’interroges sur le Portugal.',
+      },
+    },
+  },
+  {
+    // 1.e4 e6 2.d3 d5 3.Cd2 Cf6 4.Cgf3 c5 5.g3 Cc6 6.Fg2 Fe7 7.O-O O-O
+    numero: '06',
+    titre: 'Pose la tour, puis serre',
+    position: 'r1bq1rk1/pp2bppp/2n1pn2/2pp4/4P3/3P1NP1/PPPN1PBP/R1BQ1RK1 w - -',
+    essai: true,
+    fleches: fleches('f1e1', 'e4e5'),
+    contenu: {
+      reflexe: 'Joue Te1. Au coup suivant, e5 chasse le cavalier qui garde son roi.',
+      comprendre: [
+        'La tour soutient e4 et prépare e5. Ce pion coupera l’échiquier en deux.',
+        'Après e5, tes pièces glissent vers son roi : Cf1, h4, Ff4, puis Ch2 et Cg4.',
+        'Lui attaque à l’aile dame. Il gagnera peut-être un pion là-bas. Toi, tu vises le roi.',
+      ],
+      fin: {
+        titre: 'Et alors ?',
+        texte: 'Il te prend un pion en a2 ? Dis merci : pendant ce temps, il ne défend pas.',
+      },
+    },
+  },
   {
     // 1.Cf3 d5 2.g3 Cf6 3.Fg2 c5 4.O-O Cc6
     numero: '07',
     titre: 'Ne donne pas ton adresse',
     position: 'r1bqkb1r/pp2pppp/2n2n2/2pp4/8/5NP1/PPPPPPBP/RNBQ1RK1 w kq -',
-    fleches: [
-      { from: 'd2', to: 'd4', color: ROUGE },
-      { from: 'b2', to: 'b3', color: ROUGE },
-      { from: 'c2', to: 'c4', color: ROUGE },
-      { from: 'd2', to: 'd3', color: ROUGE },
-    ],
+    essai: true,
+    fleches: fleches('d2d4', 'b2b3', 'c2c4', 'd2d3'),
     contenu: {
       reflexe: "Avant de jouer d3, demande-toi : qu'est-ce que mon adversaire apprend de ce coup ?",
       comprendre: [
@@ -32,24 +111,62 @@ export const FICHES: Fiche[] = [
     },
   },
   {
-    // 1.e4 e6 2.d3 d5 3.Cd2 Cf6 4.Cgf3 c5 5.g3 Cc6 6.Fg2 Fe7 7.O-O O-O
-    numero: '06',
-    titre: 'Contre la française',
-    position: 'r1bq1rk1/pp2bppp/2n1pn2/2pp4/4P3/3P1NP1/PPPN1PBP/R1BQ1RK1 w - -',
-    fleches: [],
+    // 1.Cf3 Cf6 2.g3 g6 3.Fg2 Fg7 4.O-O d6 5.d3 O-O
+    numero: '08',
+    titre: 'Casse le miroir',
+    position: 'rnbq1rk1/ppp1ppbp/3p1np1/8/8/3P1NP1/PPP1PPBP/RNBQ1RK1 w - -',
+    essai: true,
+    fleches: fleches('e2e4'),
+    contenu: {
+      reflexe: 'Joue e4. Prends le centre avant qu’il ne le fasse.',
+      comprendre: [
+        'Tout est pareil des deux côtés, et c’est à toi. Si tu joues un coup pour rien, tu lui donnes ton avance.',
+        'Après e4, déplace le cavalier de f3, vers h4 ou e1 : la route est libre pour f4 et l’attaque.',
+      ],
+      fin: {
+        titre: 'Après vous',
+        texte: 'Deux personnes polies devant une porte, ça peut durer longtemps. Passe.',
+      },
+    },
   },
   {
-    // 1.e4 c5 2.Cf3 d6 3.d3 Cc6 4.g3
-    numero: '05',
-    titre: 'Contre la sicilienne',
-    position: 'r1bqkbnr/pp2pppp/2np4/2p5/4P3/3P1NP1/PPP2P1P/RNBQKB1R b KQkq -',
-    fleches: [],
+    // 1.Cf3 c5 2.g3 d5 3.Fg2 Cc6 4.O-O e5 5.d3 Cf6
+    numero: '09',
+    titre: 'Son grand centre, ta cible',
+    position: 'r1bqkb1r/pp3ppp/2n2n2/2ppp3/8/3P1NP1/PPP1PPBP/RNBQ1RK1 w kq -',
+    essai: true,
+    fleches: fleches('e2e4'),
+    contenu: {
+      reflexe: 'Joue e4, tout de suite. N’attends pas qu’il soit bien installé.',
+      comprendre: [
+        'Trois pions au centre, c’est impressionnant. Mais son roi est encore au milieu, et le tien a déjà roqué.',
+        'Tu as peur pour le pion e4 ? S’il échange les pions puis le prend avec son cavalier, tu prends le sien en e5 : ton fou g2 vise alors ce cavalier.',
+        'S’il avance d4, le centre se ferme. Tu prépares f4 et tu attaques son côté roi.',
+      ],
+      fin: {
+        titre: 'Même pas peur',
+        texte: 'Plus il avance de pions, plus il a de choses à garder.',
+      },
+    },
   },
   {
-    // 1.Cf3 Cf6 2.g3 g6 3.Fg2 Fg7
-    numero: '03',
-    titre: 'Contre g6',
-    position: 'rnbqk2r/ppppppbp/5np1/8/8/5NP1/PPPPPPBP/RNBQK2R w KQkq -',
-    fleches: [],
+    // 1.Cf3 c5 2.g3 Cc6 3.Fg2 d5 4.O-O e5 5.d3 f5
+    numero: '10',
+    titre: 'Il a oublié son roi',
+    position: 'r1bqkbnr/pp4pp/2n5/2pppp2/8/3P1NP1/PPP1PPBP/RNBQ1RK1 w kq -',
+    essai: true,
+    fleches: fleches('e2e4'),
+    contenu: {
+      reflexe: 'Joue e4 et ouvre le centre. Son roi est dessus.',
+      comprendre: [
+        'Il a joué quatre coups de pions et sorti une seule pièce. Toi, tu as roqué.',
+        'Quand tu es en avance, tu ouvres des lignes. Quand tu es en retard, tu les fermes. Là, tu es en avance.',
+        'Si tu lui laisses le temps de roquer, son grand centre devient vraiment gênant.',
+      ],
+      fin: {
+        titre: 'La maison sans toit',
+        texte: 'Quatre beaux murs, et il pleut dans le salon. N’attends pas qu’il pose les tuiles.',
+      },
+    },
   },
 ];

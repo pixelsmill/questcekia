@@ -1,20 +1,19 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { Couleur } from '../models/echecs.model';
-import { Partie, PartieRecue } from '../models/partie.model';
+import { EnBase, Partie, PartieRecue } from '../models/partie.model';
 import { GameNavigationService } from './game-navigation.service';
-import { FichesService } from './fiches.service';
+import { clePosition } from './position';
 
 const CLE_PARTIES = 'kia.parties';
 const CLE_PSEUDO = 'kia.pseudo';
 
 /**
  * Parties partagées par le joueur.
- * Elles restent sur son appareil tant que l'accès par lien secret n'existe pas.
+ * La liste reste sur son appareil ; `PartageService` les ajoute à l'arbre du club.
  */
 @Injectable({ providedIn: 'root' })
 export class PartiesService {
   private readonly nav = inject(GameNavigationService);
-  private readonly fiches = inject(FichesService);
 
   private readonly _parties = signal<Partie[]>(this.lire());
   /** Les plus récemment partagées d'abord. */
@@ -30,20 +29,38 @@ export class PartiesService {
   }
 
   ajouter(recue: PartieRecue, camp: Couleur): Partie {
-    const partie: Partie = { ...recue, camp };
+    const enBase = this._parties().find((p) => p.id === recue.id)?.enBase;
+    const partie: Partie = { ...recue, camp, enBase };
     this.ecrire(CLE_PSEUDO, camp === 'w' ? recue.blancs : recue.noirs);
     this.garder([partie, ...this._parties().filter((p) => p.id !== partie.id)]);
     return partie;
+  }
+
+  /** Retient que la partie compte dans l'arbre du club. */
+  noterEnBase(id: string, enBase: EnBase): void {
+    this.garder(this._parties().map((p) => (p.id === id ? { ...p, enBase } : p)));
   }
 
   retirer(id: string): void {
     this.garder(this._parties().filter((p) => p.id !== id));
   }
 
-  /** Pose la partie sur l'échiquier de l'Explorer, arrêtée là où il y a quelque chose à lire. */
-  ouvrir(partie: Partie): void {
-    const { index } = this.fiches.rencontre(partie.coups);
+  /** Parties du joueur passées par cette position, et le coup où elles y arrivent. */
+  passeesPar(fen: string): { partie: Partie; index: number }[] {
+    const cle = clePosition(fen);
+    return this._parties()
+      .map((partie) => ({
+        partie,
+        index: partie.coups.findIndex((c) => clePosition(c.fen) === cle),
+      }))
+      .filter((p) => p.index >= 0);
+  }
+
+  /** Pose la partie sur l'échiquier : au début, ou sur le coup demandé. */
+  ouvrir(partie: Partie, index = -1): void {
     this.nav.ouvrirPartie(partie.coups, index, {
+      id: partie.id,
+      resultat: partie.resultat,
       adversaire: partie.camp === 'w' ? partie.noirs : partie.blancs,
       orientation: partie.camp === 'w' ? 'white' : 'black',
     });

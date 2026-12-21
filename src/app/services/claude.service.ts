@@ -1,7 +1,6 @@
 import { Injectable, signal } from '@angular/core';
-import type { Functions } from 'firebase/functions';
-import { REGION_FONCTIONS, firebaseConfigure } from '../firebase.config';
-import { appFirebase } from '../firebase';
+import { fonctionsFirebase } from '../firebase';
+import { firebaseConfigure } from '../firebase.config';
 
 export interface DemandeFiche {
   /** Clé d'accès (lien secret) avec le rôle « paul » ou « admin ». */
@@ -23,8 +22,6 @@ export interface FicheProposee {
  */
 @Injectable({ providedIn: 'root' })
 export class ClaudeService {
-  private functions?: Promise<Functions>;
-
   /** Texte reçu jusqu'ici pendant la rédaction en flux. */
   readonly brouillon = signal('');
   readonly enCours = signal(false);
@@ -35,7 +32,7 @@ export class ClaudeService {
     }
     const { httpsCallable } = await import('firebase/functions');
     const appel = httpsCallable<DemandeFiche, FicheProposee, string>(
-      await this.chargerFunctions(),
+      await fonctionsFirebase(),
       'resumerFiche',
     );
 
@@ -52,12 +49,5 @@ export class ClaudeService {
     } finally {
       this.enCours.set(false);
     }
-  }
-
-  private chargerFunctions(): Promise<Functions> {
-    this.functions ??= Promise.all([appFirebase(), import('firebase/functions')]).then(
-      ([app, { getFunctions }]) => getFunctions(app, REGION_FONCTIONS),
-    );
-    return this.functions;
   }
 }

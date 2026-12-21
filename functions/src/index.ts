@@ -3,13 +3,16 @@
  *
  * resumerFiche : transforme ce que Paul a raconté (transcription) en brouillon de fiche,
  * en flux, avec Claude. La clé Anthropic reste côté serveur (secret Firebase).
+ * enregistrerPartie, retirerPartie : voir parties.ts.
  * Repris de ilovecards (src/app/api/generate/route.ts) : refus si non autorisé, plafond d'usage, flux.
  */
 import Anthropic from '@anthropic-ai/sdk';
 import { initializeApp } from 'firebase-admin/app';
-import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 import { defineSecret, defineString } from 'firebase-functions/params';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
+import { compterAppel, verifierCle } from './acces.js';
+
+export { enregistrerPartie, retirerPartie } from './parties.js';
 
 initializeApp();
 
@@ -37,32 +40,6 @@ interface DemandeFiche {
   position?: unknown;
 }
 
-/** Vérifie la clé d'accès (lien secret) : un document `cles/{cle}` avec un champ `role`. */
-async function verifierCle(cle: unknown): Promise<void> {
-  if (typeof cle !== 'string' || cle.length < 8 || cle.includes('/')) {
-    throw new HttpsError('permission-denied', 'Accès refusé.');
-  }
-  const doc = await getFirestore().collection('cles').doc(cle).get();
-  const role = doc.exists ? doc.get('role') : null;
-  if (typeof role !== 'string' || !ROLES_AUTORISES.has(role)) {
-    throw new HttpsError('permission-denied', 'Accès refusé.');
-  }
-}
-
-/** Compte l'appel du jour ; refuse au-delà du plafond. */
-async function compterAppel(): Promise<void> {
-  const jour = new Date().toISOString().slice(0, 10);
-  const ref = getFirestore().collection('usage').doc(`claude-${jour}`);
-  await getFirestore().runTransaction(async (tx) => {
-    const doc = await tx.get(ref);
-    const appels = (doc.exists ? (doc.get('appels') as number) : 0) ?? 0;
-    if (appels >= PLAFOND_JOUR) {
-      throw new HttpsError('resource-exhausted', 'Plafond du jour atteint, réessaie demain.');
-    }
-    tx.set(ref, { appels: FieldValue.increment(1), maj: FieldValue.serverTimestamp() }, { merge: true });
-  });
-}
-
 export const resumerFiche = onCall(
   {
     region: 'europe-west1',
@@ -72,7 +49,7 @@ export const resumerFiche = onCall(
   },
   async (request, response) => {
     const demande = (request.data ?? {}) as DemandeFiche;
-    await verifierCle(demande.cle);
+    await verifierCle(demande.cle, ROLES_AUTORISES);
 
     const transcription =
       typeof demande.transcription === 'string' ? demande.transcription.trim() : '';
@@ -84,7 +61,7 @@ export const resumerFiche = onCall(
     }
     const position = typeof demande.position === 'string' ? demande.position.trim() : '';
 
-    await compterAppel();
+    await compterAppel('claude', PLAFOND_JOUR);
 
     const client = new Anthropic({ apiKey: ANTHROPIC_API_KEY.value() });
     const contenu = position

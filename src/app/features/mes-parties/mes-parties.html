@@ -9,8 +9,8 @@
   <h1 class="entete__titre">Mes parties</h1>
 </header>
 <p class="intro">
-  Partage une partie : si elle passe par une fiche de Paul, on t'y emmène. Pour l'instant, tes
-  parties restent sur cet appareil. Bientôt, Paul les verra aussi.
+  Partage une partie : on te montre les fiches à lire, et tes coups rejoignent l'arbre du club, sans
+  ton nom.
 </p>
 
 <section class="partage">
@@ -39,6 +39,29 @@
             <span class="camp__nom">{{ partie.noirs }}</span>
           </button>
         </div>
+      } @else if (aCoder(); as partie) {
+        <form (submit)="envoyerCode($event, lien.value)">
+          <label class="partage__label" for="code-club">Le code du club, une seule fois</label>
+          <div class="partage__ligne">
+            <input
+              #lien
+              id="code-club"
+              class="partage__champ"
+              type="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              aria-describedby="partage-message"
+              [attr.aria-invalid]="!!erreur()"
+            />
+            <button type="submit" class="partage__envoyer" [disabled]="enCours()">
+              {{ enCours() ? 'Attends…' : 'Envoyer' }}
+            </button>
+          </div>
+        </form>
+        <button type="button" class="partage__plus-tard" (click)="terminer(partie)">
+          Plus tard, garde-la sur mon téléphone
+        </button>
       } @else {
         <form (submit)="envoyer($event, lien.value)">
           <label class="partage__label" for="lien-partie">Le lien de ta partie Lichess</label>
@@ -67,6 +90,8 @@
   }
 </section>
 
+<p class="souci" role="alert">{{ souci() }}</p>
+
 @if (lignes().length) {
   <ul class="parties">
     @for (l of lignes(); track l.partie.id) {
@@ -87,7 +112,27 @@
             contre {{ l.adversaire }}
           </button>
           <span class="partie__meta">{{ l.meta }}</span>
-          <span class="partie__note" [class.partie__note--fiche]="l.fiche">{{ l.note }}</span>
+          <span class="partie__note" [class.partie__note--fiche]="l.fiches.length">{{
+            l.note
+          }}</span>
+          @if (l.fiches.length) {
+            <ul class="partie__fiches">
+              @for (c of l.fiches; track c.fiche.numero) {
+                <li>
+                  <button type="button" class="partie__fiche" (click)="ouvrir(l.partie, c)">
+                    <span class="partie__numero">#{{ c.fiche.numero }}</span> {{ c.fiche.titre }}
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+          @if (l.partie.enBase) {
+            <span class="partie__meta">Dans l'arbre du club</span>
+          } @else if (l.rejoint) {
+            <button type="button" class="partie__rejoindre" (click)="rejoindre(l.partie)">
+              Ajouter à l'arbre du club
+            </button>
+          }
         </div>
         <button
           type="button"

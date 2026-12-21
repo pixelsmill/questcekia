@@ -1,31 +1,38 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter, Router, withRouterConfig } from '@angular/router';
 import {
   provideTablerIcons,
-  IconArrowDown,
   IconArrowLeft,
-  IconChevronLeft,
-  IconChevronRight,
+  IconArrowRight,
   IconHandClick,
   IconX,
 } from '@tabler/icons-angular';
-import { ArbreService } from '../../services/arbre.service';
+import { PartiesService } from '../../services/parties.service';
+import { ArbreService, CoupJoue } from '../../services/arbre.service';
 import { GameNavigationService } from '../../services/game-navigation.service';
 import { ExplorerComponent } from './explorer';
 
 describe('ExplorerComponent', () => {
   let fixture: ComponentFixture<ExplorerComponent>;
   let element: HTMLElement;
+  let arbre: Record<string, CoupJoue[]>;
 
   beforeEach(async () => {
+    arbre = {};
     await TestBed.configureTestingModule({
       imports: [ExplorerComponent],
       providers: [
-        { provide: ArbreService, useValue: { coupsDepuis: async () => [] } },
+        provideRouter(
+          [{ path: 'explorer', children: [] }],
+          withRouterConfig({ onSameUrlNavigation: 'reload' }),
+        ),
+        {
+          provide: ArbreService,
+          useValue: { coupsDepuis: async (fen: string) => arbre[fen] ?? [] },
+        },
         provideTablerIcons({
-          IconArrowDown,
           IconArrowLeft,
-          IconChevronLeft,
-          IconChevronRight,
+          IconArrowRight,
           IconHandClick,
           IconX,
         }),
@@ -44,7 +51,7 @@ describe('ExplorerComponent', () => {
 
   it('attend le premier coup des Blancs', () => {
     expect(element.querySelector('.coups__prochain')?.textContent?.trim()).toBe('1. ?');
-    expect(element.querySelector('.bandeau__titre')?.textContent?.trim()).toBe(
+    expect(element.querySelector('.navigation__centre')?.textContent?.trim()).toBe(
       'Tu vas faire quoi ?',
     );
   });
@@ -55,10 +62,12 @@ describe('ExplorerComponent', () => {
 
     expect(element.querySelector('.coups__coup--actif')?.textContent?.trim()).toBe('1.Cf3');
     expect(element.querySelector('.coups__prochain')?.textContent?.trim()).toBe('1… ?');
-    expect(element.querySelector('.bandeau__titre')?.textContent?.trim()).toBe('Réponse des Noirs');
+    expect(element.querySelector('.navigation__centre')?.textContent?.trim()).toBe(
+      'Réponse des Noirs',
+    );
   });
 
-  it('revient en arrière avec le chevron', async () => {
+  it('revient en arrière avec la flèche', async () => {
     await clic('button[data-case="g1"]');
     await clic('button[data-case="f3"]');
     await clic('button[aria-label="Coup précédent"]');
@@ -69,18 +78,111 @@ describe('ExplorerComponent', () => {
     ).toBe(false);
   });
 
+  it('repart du début quand on revient par le menu, même déjà sur la page', async () => {
+    const nav = TestBed.inject(GameNavigationService);
+    const router = TestBed.inject(Router);
+    for (let i = 0; i < 2; i++) {
+      await clic('button[data-case="g1"]');
+      await clic('button[data-case="f3"]');
+      expect(nav.coups().length).toBe(1);
+      await router.navigateByUrl('/explorer');
+      expect(nav.coups().length).toBe(0);
+      await fixture.whenStable();
+    }
+  });
+
+  it('suit le coup des parties avec « suivant » seulement s’il n’y en a qu’un', async () => {
+    const suivant = () =>
+      element.querySelector<HTMLButtonElement>('button[aria-label="Coup suivant"]')!;
+    expect(suivant().disabled).toBe(true);
+
+    const apresCf3 = 'rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1';
+    const apresD5 = 'rnbqkbnr/ppp1pppp/8/3p4/8/5N2/PPPPPPPP/RNBQKB1R w KQkq - 0 2';
+    arbre[apresCf3] = [{ san: 'd5', from: 'd7', to: 'd5', parties: 3 }];
+    arbre[apresD5] = [
+      { san: 'g3', from: 'g2', to: 'g3', parties: 2 },
+      { san: 'd4', from: 'd2', to: 'd4', parties: 1 },
+    ];
+    await clic('button[data-case="g1"]');
+    await clic('button[data-case="f3"]');
+    expect(suivant().disabled).toBe(false);
+
+    await clic('button[aria-label="Coup suivant"]');
+    expect(element.querySelector('.coups__coup--actif')?.textContent).toContain('1…d5');
+    expect(suivant().disabled).toBe(true);
+  });
+
   it('propose la fiche de la position, l’ouvre, puis la referme', async () => {
     await TestBed.inject(GameNavigationService).chargerPgn(
       '1. g3 d5 2. Bg2 c5 3. Nf3 Nc6 4. O-O Nf6',
     );
     await fixture.whenStable();
-    expect(element.querySelector('.onglets__titre')?.textContent).toContain('faire quoi');
+    expect(element.querySelector('.consigne')?.textContent).toContain('faire quoi');
     expect(element.querySelectorAll('.echiquier__fleches g').length).toBe(4);
 
-    await clic('button.onglets__fiche');
+    await clic('.navigation__centre--fiche');
     expect(element.querySelector('.fiche__titre')?.textContent).toBe('Ne donne pas ton adresse');
 
-    await clic('.onglets__retour');
+    await clic('.navigation__centre--fiche');
     expect(element.querySelector('.fiche')).toBeNull();
+  });
+
+  describe('dans une partie', () => {
+    const haut = () => element.querySelector('.entete')?.textContent;
+    beforeEach(async () => {
+      localStorage.clear();
+      const nav = TestBed.inject(GameNavigationService);
+      await nav.chargerPgn('1. Nf3 d5 2. g3 Nf6 3. Bg2 c5 4. O-O Nc6 5. d3 e5');
+      const parties = TestBed.inject(PartiesService);
+      const partie = parties.ajouter(
+        {
+          id: 'aaaaaaaa',
+          blancs: 'Karim',
+          noirs: 'Lou',
+          resultat: '1-0',
+          date: '2026-12-15',
+          coups: nav.coups(),
+        },
+        'w',
+      );
+      parties.ouvrir(partie);
+      expect(nav.index()).toBe(-1);
+      nav.allerAuCoup(7);
+      await fixture.whenStable();
+    });
+
+    it('ouvre la fiche d’office, entre les flèches précédent et suivant', async () => {
+      const suivant = '.navigation button[aria-label="Coup suivant"]';
+      const precedent = '.navigation button[aria-label="Coup précédent"]';
+      expect(haut()).toContain('Contre Lou');
+      expect(element.querySelector('.fiche__titre')).not.toBeNull();
+      expect(element.querySelector('.navigation__centre--fiche, .joues, .consigne')).toBeNull();
+      expect(element.querySelector('.passage__bouton')?.textContent).toContain('5.d3');
+
+      await clic(suivant);
+      expect(element.querySelector('.coups__coup--actif')?.textContent).toContain('5.d3');
+      expect(element.querySelector('.fiche, .navigation__centre, .joues')).toBeNull();
+
+      await clic(precedent);
+      expect(element.querySelector('.fiche__titre')).not.toBeNull();
+    });
+
+    it('part explorer quand on joue autre chose, et revient d’un geste', async () => {
+      await clic('button[data-case="d2"]');
+      await clic('button[data-case="d4"]');
+      expect(haut()).toContain('Retour à ta partie, coup 5');
+      expect(element.querySelector('.coups__coup--actif')?.textContent).toContain('↳');
+
+      await clic('.entete__retour');
+      expect(haut()).toContain('Contre Lou');
+    });
+
+    it('depuis l’exploration, la fiche ramène à la partie', async () => {
+      const nav = TestBed.inject(GameNavigationService);
+      await nav.chargerPgn('1. g3 d5 2. Bg2 c5 3. Nf3 Nc6 4. O-O Nf6');
+      await fixture.whenStable();
+      await clic('.navigation__centre--fiche');
+      expect(element.querySelector('.passage__bouton')?.textContent).toContain('Contre Lou');
+    });
   });
 });

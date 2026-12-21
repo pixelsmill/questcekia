@@ -48,6 +48,49 @@
   noms inventés), marquées `origine: "dev"` sur chaque document, plus une `note` « pas une partie du club » sur chaque partie
   (`parties/` et `passages/`). Hash : FNV-1a 64 bits de la clé de position (`src/app/services/position.ts`).
 
+## Règle d'écran : l'échiquier ne bouge pas (Hubert, 21/12/2026)
+
+Sur l'Explorer, l'échiquier est toujours à la même hauteur. Rien ne s'ajoute entre le titre et lui : tout ce qui
+apparaît ou disparaît (partie ouverte, fiches à lire, messages) va en dessous du bandeau.
+
+## Les deux grandes flèches (Hubert, 21/12/2026)
+
+Partout, coup précédent à gauche et coup suivant à droite, toujours à la même place. En exploration, « suivant »
+marche après un « précédent », ou quand les parties n'ont joué qu'un seul coup ici : il le joue.
+
+## Partie et exploration : deux mondes, un passage (Hubert, 21/12/2026)
+
+- Tant qu'on suit ses coups, on est dans sa partie (haut noir, onglet « Mes parties »).
+- Jouer autre chose ouvre un détour (haut rouge, onglet « Explorer »). La partie reste intacte.
+- Dans l'essai, « suivant » avance dans l'essai. Revenu au coup de départ, on est dans la partie : « suivant » reprend
+  la partie et l'essai est oublié.
+- Dans une partie, l'écran reste nu : l'échiquier, les coups, deux flèches (coup précédent, coup suivant)
+  toujours au même endroit, et entre elles la fiche, ouverte d'office s'il y en a une. Pas de question, pas de
+  commentaire du coup joué, pas de coups du club (Hubert : « dégraisse, simplifie »).
+- La fiche est le carrefour : depuis la partie, elle finit sur le coup joué ; depuis l'Explorer, sur les parties du
+  joueur passées par là.
+
+## La boucle : ce qui nous distingue d'une étude Lichess (Hubert, 21/12/2026)
+
+« Construire la connaissance partagée à partir des parties soumises, et soumettre sa partie permet d'identifier la ou
+les fiches à lire. » Partie partagée → fiches à lire → arbre du club → positions fréquentes sans fiche → Paul raconte
+→ nouvelle fiche utile à tous ceux qui sont déjà passés par là.
+
+**Fait le 21/12**
+- « Partager une partie » alimente la base (`enregistrerPartie`) : seul l'identifiant Lichess part, le serveur relit la
+  partie. Elle ne compte qu'une fois. Croix = retirée aussi de la base (`retirerPartie`, jeton donné à celui qui partage).
+- Il faut le code du club, demandé une fois (`cles/{code}`, rôle `club`). Copie dans `code-du-club.local`, hors git.
+- Seules les parties de KIA, ou qui croisent une fiche, rejoignent l'arbre.
+- Toutes les fiches croisées sont proposées, dans l'ordre de la partie.
+- 8 fiches d'essai (03 à 10), marquées à l'écran, à remplacer par celles de Paul. Aucun texte repris des études.
+
+**Idées pour renforcer la boucle (proposées, pas décidées)**
+1. « À raconter » : pour Paul, les positions les plus jouées sans fiche.
+2. « Là, je n'ai pas compris » : le joueur marque une position de sa partie ; elle remonte dans la liste de Paul.
+3. « Une fiche répond à ta partie » : prévenir ceux qui sont déjà passés par la position.
+4. « La dernière fois… » : comparer avec ce que le joueur avait joué au même endroit dans sa partie d'avant.
+5. « Et toi, tu joues quoi ? » : jouer son coup avant d'ouvrir la fiche, puis voir ce que le club a joué.
+
 ## Le dernier bloc d'une fiche : titre libre (piste du 08/12/2026)
 
 Une fiche a trois blocs : « Le réflexe », « Comprendre », puis un bloc au ton différent.

@@ -120,6 +120,17 @@
     gap: 10px;
   }
 
+  &__plus-tard {
+    margin-top: 8px;
+    min-height: 44px;
+    padding: 0;
+    border: none;
+    background: none;
+    font: 400 16px var(--police-texte);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
   &__erreur {
     margin: 10px 0 0;
     font-weight: 700;
@@ -217,6 +228,48 @@
     }
   }
 
+  /* Au-dessus de la zone qui ouvre toute la ligne. */
+  &__fiches {
+    position: relative;
+    z-index: 1;
+    margin: 4px 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 6px;
+  }
+
+  &__fiche {
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 10px;
+    border: none;
+    background: var(--encre);
+    color: var(--creme);
+    text-align: left;
+    font: 700 15px/1.2 var(--police-texte);
+    cursor: pointer;
+  }
+
+  &__numero {
+    margin-right: 4px;
+    font: 700 18px var(--police-titre);
+  }
+
+  &__rejoindre {
+    position: relative;
+    z-index: 1;
+    align-self: flex-start;
+    min-height: 44px;
+    padding: 0;
+    border: none;
+    background: none;
+    font: 700 15px var(--police-texte);
+    color: var(--rouge-texte);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
   &__retirer {
     position: absolute;
     z-index: 1;
@@ -231,5 +284,15 @@
     border: none;
     background: none;
     cursor: pointer;
+  }
+}
+
+.souci {
+  margin: 0 var(--marge) 16px;
+  font-weight: 700;
+  color: var(--rouge-texte);
+
+  &:empty {
+    display: none;
   }
 }

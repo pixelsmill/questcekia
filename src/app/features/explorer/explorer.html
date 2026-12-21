@@ -1,15 +1,28 @@
-<header class="entete">
-  <span class="entete__marque">
-    <span class="entete__qu">Qu'est-ce</span><span class="entete__kia">KIA&nbsp;?</span>
-  </span>
-  <h1 class="visuellement-cache">Explorer</h1>
+<header
+  class="entete"
+  [class.entete--partie]="suitPartie()"
+  [class.entete--detour]="nav.detour() !== null"
+>
   @if (nav.partie(); as partie) {
-    <p class="entete__partie">
-      <span class="entete__adversaire">Ta partie contre {{ partie.adversaire }}</span>
-      <button type="button" class="entete__quitter" (click)="nav.reinitialiser()">
-        Quitter <tabler-icon icon="x" [size]="16" [stroke]="3" />
+    @if (nav.detour() === null) {
+      <span class="entete__titre" aria-hidden="true">Contre {{ partie.adversaire }}</span>
+      <span class="entete__cote">{{ partie.resultat }}</span>
+      <a class="entete__fermer" routerLink="/mes-parties" aria-label="Fermer la partie">
+        <tabler-icon icon="x" [size]="26" [stroke]="3.2" />
+      </a>
+      <h1 class="visuellement-cache">Ta partie contre {{ partie.adversaire }}</h1>
+    } @else {
+      <button type="button" class="entete__retour" (click)="nav.revenirPartie()">
+        <tabler-icon icon="arrow-left" [size]="24" [stroke]="3.2" />
+        <span class="entete__nom">Retour à ta partie, coup {{ coupDepart() }}</span>
       </button>
-    </p>
+      <h1 class="visuellement-cache">Explorer à partir de ta partie</h1>
+    }
+  } @else {
+    <span class="entete__marque">
+      <span class="entete__qu">Qu'est-ce</span><span class="entete__kia">KIA&nbsp;?</span>
+    </span>
+    <h1 class="visuellement-cache">Explorer</h1>
   }
 </header>
 
@@ -24,15 +37,6 @@
 />
 
 <div class="coups">
-  <button
-    type="button"
-    class="coups__chevron"
-    aria-label="Coup précédent"
-    [disabled]="!nav.peutReculer()"
-    (click)="nav.precedent()"
-  >
-    <tabler-icon icon="chevron-left" [size]="24" [stroke]="3.4" />
-  </button>
   <ol #liste class="coups__liste" aria-label="Coups joués">
     @for (c of ligne(); track c.index) {
       <li>
@@ -43,74 +47,73 @@
           [attr.aria-current]="c.actif ? 'step' : null"
           (click)="nav.allerAuCoup(c.index)"
         >
+          @if (c.bifurcation) {
+            <span aria-hidden="true">↳</span>
+          }
           {{ c.texte }}
+          @if (c.fiche) {
+            <span class="coups__fiche" [attr.aria-label]="'fiche ' + c.fiche">#{{ c.fiche }}</span>
+          }
         </button>
       </li>
     }
-    @if (!nav.peutAvancer()) {
+    @if (!nav.peutAvancer() && !suitPartie()) {
       <li class="coups__prochain">{{ prochain() }}</li>
     }
   </ol>
+</div>
+
+<!-- Toujours là, fiche ou pas : les flèches ne changent jamais de place. -->
+<div class="navigation">
   <button
     type="button"
-    class="coups__chevron coups__chevron--droite"
-    aria-label="Coup suivant"
-    [disabled]="!nav.peutAvancer()"
-    (click)="nav.suivant()"
+    class="navigation__fleche"
+    aria-label="Coup précédent"
+    [disabled]="!nav.peutReculer()"
+    (click)="nav.precedent()"
   >
-    <tabler-icon icon="chevron-right" [size]="24" [stroke]="3.4" />
+    <tabler-icon icon="arrow-left" [size]="32" [stroke]="3.2" />
+  </button>
+  @if (fiche(); as f) {
+    @if (nav.partie()) {
+      <h2 class="navigation__centre">
+        <span>Fiche<br />#{{ f.numero }}</span>
+      </h2>
+    } @else {
+      <button
+        type="button"
+        class="navigation__centre navigation__centre--fiche"
+        [attr.aria-expanded]="ficheOuverte()"
+        [attr.aria-label]="'Fiche ' + f.numero + ', ' + f.titre"
+        (click)="ficheOuverte.set(!ficheOuverte())"
+      >
+        <span>Fiche<br />#{{ f.numero }}</span>
+        <tabler-icon [icon]="ficheOuverte() ? 'x' : 'hand-click'" [size]="32" [stroke]="2.4" />
+      </button>
+    }
+  } @else if (!nav.partie()) {
+    <h2 class="navigation__centre" [class.navigation__centre--noirs]="!traitAuxBlancs()">
+      {{ question() }}
+    </h2>
+  }
+  <button
+    type="button"
+    class="navigation__fleche navigation__fleche--droite"
+    aria-label="Coup suivant"
+    [disabled]="!nav.peutAvancer() && !seulCoup()"
+    (click)="avancer()"
+  >
+    <tabler-icon icon="arrow-right" [size]="32" [stroke]="3.2" />
   </button>
 </div>
 
 @if (fiche(); as f) {
-  <div class="onglets">
-    @if (ficheOuverte()) {
-      <button
-        type="button"
-        class="onglets__retour"
-        [attr.aria-label]="'Revenir à ' + question()"
-        (click)="ficheOuverte.set(false)"
-      >
-        <tabler-icon icon="arrow-left" [size]="32" [stroke]="3.2" />
-      </button>
-      <h2 class="onglets__fiche onglets__fiche--ouverte">Fiche<br />#{{ f.numero }}</h2>
-    } @else {
-      <div class="onglets__question" [class.onglets__question--noirs]="!traitAuxBlancs()">
-        <tabler-icon icon="arrow-down" [size]="28" [stroke]="3.4" />
-        <h2 class="onglets__titre">
-          @if (traitAuxBlancs()) {
-            Tu vas<br />faire quoi ?
-          } @else {
-            Réponse<br />des Noirs
-          }
-        </h2>
-      </div>
-      <button
-        type="button"
-        class="onglets__fiche"
-        [attr.aria-label]="'Lire la fiche ' + f.numero + ', ' + f.titre"
-        (click)="ficheOuverte.set(true)"
-      >
-        Fiche<span class="onglets__numero"
-          >#{{ f.numero }} <tabler-icon icon="hand-click" [size]="26" [stroke]="2.2"
-        /></span>
-      </button>
-    }
-  </div>
-} @else {
-  <div class="bandeau" [class.bandeau--blancs]="traitAuxBlancs()">
-    <tabler-icon icon="arrow-down" [size]="28" [stroke]="3.4" color="#FFF9EA" />
-    <h2 class="bandeau__titre">{{ question() }}</h2>
-  </div>
-}
-
-@if (fiche(); as f) {
-  @if (ficheOuverte()) {
+  @if (ficheVisible()) {
     <article class="fiche">
       <header class="fiche__entete">
         <h3 class="fiche__titre">{{ f.titre }}</h3>
-        @if (vues(); as n) {
-          <p class="fiche__vues">Vue dans {{ n === 1 ? 'une' : n }} de tes parties</p>
+        @if (f.essai) {
+          <p class="fiche__essai">Fiche d'essai : ce n'est pas encore Paul qui parle.</p>
         }
       </header>
       @if (f.contenu; as c) {
@@ -148,32 +151,66 @@
       } @else {
         <p class="consigne">Paul n'a pas encore raconté cette position. Ça viendra.</p>
       }
+      <section class="passage">
+        @if (suitPartie()) {
+          @if (suiteJouee(); as suite) {
+            <button type="button" class="passage__bouton" (click)="nav.suivant()">
+              Suite de ta partie : {{ suite }}
+              <tabler-icon icon="arrow-right" [size]="22" [stroke]="3" />
+            </button>
+          }
+        } @else if (mesPassages().length) {
+          <h4 class="passage__titre">Tu es déjà passé par ici</h4>
+          @for (p of mesPassages(); track p.partie.id) {
+            <button type="button" class="passage__bouton" (click)="ouvrirPartie(p)">
+              <span
+                >Contre {{ p.adversaire }} <span class="passage__suite">{{ p.suite }}</span></span
+              >
+              <tabler-icon icon="arrow-right" [size]="22" [stroke]="3" />
+            </button>
+          }
+        } @else {
+          <h4 class="passage__titre">Pas encore dans tes parties</h4>
+          <a class="passage__bouton" routerLink="/mes-parties">
+            Partager une partie
+            <tabler-icon icon="arrow-right" [size]="22" [stroke]="3" />
+          </a>
+        }
+      </section>
     </article>
   } @else {
     <p class="consigne">
       {{
         f.contenu
-          ? 'Ici, Paul a quelque chose à te dire. Réfléchis, puis ouvre la fiche.'
+          ? question() + ' Réfléchis, puis ouvre la fiche.'
           : "Paul a prévu une fiche ici. Il ne l'a pas encore racontée."
       }}
     </p>
   }
 }
 
-@if (!ficheOuverte()) {
-  <section class="joues" aria-live="polite">
-    <h3 class="joues__titre">Joué ici dans les parties</h3>
+@if (!ficheVisible() && !suitPartie() && (!nav.partie() || coupsAffiches().length)) {
+  <section class="joues" aria-label="Coups joués ici" aria-live="polite">
     @if (coupsAffiches().length) {
       <ul class="joues__liste">
         @for (c of coupsAffiches(); track c.san) {
           <li>
-            <button type="button" class="joues__coup" (click)="jouerCoup(c)">
-              <span class="joues__san">{{ c.texte }}</span>
-              {{ c.parties }} {{ c.parties > 1 ? 'parties' : 'partie' }}
+            <button
+              type="button"
+              class="joues__coup"
+              [class.joues__coup--noirs]="!traitAuxBlancs()"
+              [attr.aria-label]="c.texte + ', joué ' + c.parties + ' fois'"
+              (click)="jouerCoup(c)"
+            >
+              {{ c.texte }}
+              <span class="joues__puce">{{ c.parties }}</span>
             </button>
           </li>
         }
       </ul>
+      <p class="joues__aide">
+        Choisis parmi les coups les plus joués dans les parties que tout le monde a partagées.
+      </p>
     } @else if (coupsJoues.isLoading()) {
       <p class="joues__vide">On regarde les parties…</p>
     } @else if (coupsJoues.error()) {

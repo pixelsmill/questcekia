@@ -14,4 +14,12 @@ export interface PartieRecue {
 export interface Partie extends PartieRecue {
   /** Camp du joueur qui partage sa partie. */
   camp: Couleur;
+  /** Présent quand la partie compte dans l'arbre du club. */
+  enBase?: EnBase;
+}
+
+/** Place de la partie en base ; le jeton permet de la retirer. */
+export interface EnBase {
+  partie: string;
+  jeton: string | null;
 }

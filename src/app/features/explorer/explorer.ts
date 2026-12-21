@@ -9,9 +9,12 @@ import {
   resource,
   viewChild,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, NavigationEnd, Router, RouterLink } from '@angular/router';
 import { TablerIconComponent } from '@tabler/icons-angular';
 import { Chess } from 'chess.js';
-import { Coup, Fleche } from '../../models/echecs.model';
+import { Couleur, Coup, Fleche } from '../../models/echecs.model';
+import { Partie } from '../../models/partie.model';
 import { ArbreService } from '../../services/arbre.service';
 import { FichesService } from '../../services/fiches.service';
 import { GameNavigationService } from '../../services/game-navigation.service';
@@ -22,12 +25,15 @@ export interface CoupAffiche {
   index: number;
   texte: string;
   actif: boolean;
+  /** Premier coup de l'essai : c'est là qu'on quitte la partie. */
+  bifurcation: boolean;
+  fiche: string | null;
 }
 
 @Component({
   selector: 'app-explorer',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TablerIconComponent, EchiquierComponent],
+  imports: [RouterLink, TablerIconComponent, EchiquierComponent],
   templateUrl: './explorer.html',
   styleUrl: './explorer.scss',
   host: { '(document:keydown)': 'onTouche($event)' },
@@ -37,6 +43,7 @@ export class ExplorerComponent {
   private readonly fiches = inject(FichesService);
   private readonly parties = inject(PartiesService);
   private readonly arbre = inject(ArbreService);
+  private readonly router = inject(Router);
 
   /** Coups joués depuis la position affichée, dans les parties en base. */
   readonly coupsJoues = resource({
@@ -52,16 +59,26 @@ export class ExplorerComponent {
     })),
   );
 
+  /** En exploration, au bout de la ligne : le coup à suivre quand il n'y en a qu'un. */
+  readonly seulCoup = computed(() => {
+    const coups = this.coupsAffiches();
+    return !this.nav.peutAvancer() && !this.suitPartie() && coups.length === 1 ? coups[0] : null;
+  });
+
   /** Flèches de Paul s'il a une fiche ici, sinon celles des parties, plus épaisses quand plus jouées. */
   readonly fleches = computed<Fleche[]>(() => {
     const fiche = this.fiche();
     if (fiche?.fleches.length) return fiche.fleches;
+    if (this.suitPartie()) {
+      const suite = this.nav.suitePartie();
+      return suite ? [{ from: suite.from, to: suite.to, color: this.couleur(), opacite: 0.6 }] : [];
+    }
     const coups = this.coupsAffiches();
     const max = Math.max(1, ...coups.map((c) => c.parties));
     return coups.map((c) => ({
       from: c.from,
       to: c.to,
-      color: this.traitAuxBlancs() ? 'var(--rouge)' : 'var(--encre)',
+      color: this.couleur(),
       opacite: 0.6,
       epaisseur: 0.35 + 0.9 * (c.parties / max),
     }));
@@ -71,13 +88,25 @@ export class ExplorerComponent {
   readonly fiche = computed(() => this.fiches.pourPosition(this.nav.position()));
   /** Une fiche s'ouvre sur demande, et se referme quand on change de position. */
   readonly ficheOuverte = linkedSignal({ source: this.nav.position, computation: () => false });
-  readonly vues = computed(
-    () =>
-      this.parties
-        .parties()
-        .filter((p) => p.coups.some((c) => this.fiches.pourPosition(c.fen) === this.fiche()))
-        .length,
+  /** Dans une partie, la fiche s'ouvre d'elle-même. */
+  readonly ficheVisible = computed(
+    () => !!this.fiche() && (!!this.nav.partie() || this.ficheOuverte()),
   );
+
+  /** Parties du joueur passées par ici, avec le coup qu'il y a vu jouer. */
+  readonly mesPassages = computed(() =>
+    this.parties.passeesPar(this.nav.position()).map(({ partie, index }) => ({
+      partie,
+      index,
+      adversaire: partie.camp === 'w' ? partie.noirs : partie.blancs,
+      suite: this.raconter(partie.coups[index + 1], partie.camp),
+    })),
+  );
+
+  /** On suit sa partie : ni exploration libre, ni détour. */
+  readonly suitPartie = computed(() => !!this.nav.partie() && this.nav.detour() === null);
+  /** Numéro du coup où on a quitté la partie. */
+  readonly coupDepart = computed(() => Math.floor(((this.nav.detour() ?? -1) + 1) / 2) + 1);
 
   /** Coups numérotés comme dans la maquette : « 1.Cf3 », « 1…d5 ». */
   readonly ligne = computed<CoupAffiche[]>(() => {
@@ -91,6 +120,8 @@ export class ExplorerComponent {
         index,
         texte: `${numero}${blanc ? '.' : '…'}${this.enFrancais(coup.san)}`,
         actif: index === this.nav.index(),
+        bifurcation: this.nav.detour() !== null && index === this.nav.detour()! + 1,
+        fiche: this.fiches.pourPosition(coup.fen)?.numero ?? null,
       };
     });
   });
@@ -104,6 +135,14 @@ export class ExplorerComponent {
   });
 
   readonly traitAuxBlancs = computed(() => this.nav.position().split(' ')[1] !== 'b');
+
+  private readonly couleur = computed(() =>
+    this.traitAuxBlancs() ? 'var(--rouge)' : 'var(--encre)',
+  );
+  /** Coup suivant de la partie, proposé à la fin de la fiche. */
+  readonly suiteJouee = computed(() =>
+    this.nav.suitePartie() ? this.ligne()[this.nav.index() + 1].texte : '',
+  );
 
   readonly question = computed(() =>
     this.traitAuxBlancs() ? 'Tu vas faire quoi ?' : 'Réponse des Noirs',
@@ -122,6 +161,14 @@ export class ExplorerComponent {
   });
 
   constructor() {
+    inject(ActivatedRoute)
+      .paramMap.pipe(takeUntilDestroyed())
+      .subscribe((params) => this.arriver(params.get('id')));
+    // Onglet « Explorer » touché alors qu'on y est déjà : l'adresse ne change pas, on repart quand même.
+    this.router.events.pipe(takeUntilDestroyed()).subscribe((e) => {
+      if (e instanceof NavigationEnd && e.urlAfterRedirects === '/explorer') this.arriver(null);
+    });
+
     // Garde le coup affiché au milieu de la ligne, même dans une longue partie.
     afterRenderEffect(() => {
       this.nav.position();
@@ -131,6 +178,18 @@ export class ExplorerComponent {
         ? actif.offsetLeft - liste.offsetLeft - (liste.clientWidth - actif.offsetWidth) / 2
         : 0;
     });
+  }
+
+  /** Depuis la fiche, passe à une partie du joueur, sur la même position. */
+  ouvrirPartie({ partie, index }: { partie: Partie; index: number }): void {
+    this.parties.ouvrir(partie, index);
+    void this.router.navigateByUrl(`/mes-parties/${partie.id}`);
+  }
+
+  avancer(): void {
+    const seul = this.seulCoup();
+    if (seul) this.jouerCoup(seul);
+    else this.nav.suivant();
   }
 
   jouerCoup({ san }: { san: string }): void {
@@ -146,7 +205,25 @@ export class ExplorerComponent {
     const cible = event.target as HTMLElement | null;
     if (cible?.closest('input, textarea, select')) return;
     if (event.key === 'ArrowLeft') this.nav.precedent();
-    if (event.key === 'ArrowRight') this.nav.suivant();
+    if (event.key === 'ArrowRight') this.avancer();
+  }
+
+  /** L'adresse dit où on est : une partie, ou l'exploration libre, qui repart du début. */
+  private arriver(id: string | null): void {
+    if (!id) {
+      this.nav.reinitialiser();
+      return;
+    }
+    if (this.nav.partie()?.id === id) return;
+    const partie = this.parties.parties().find((p) => p.id === id);
+    if (partie) this.parties.ouvrir(partie);
+    else void this.router.navigateByUrl('/mes-parties');
+  }
+
+  private raconter(coup: Coup | undefined, camp: Couleur): string {
+    if (!coup) return '';
+    const joueur = coup.fen.split(' ')[1] === 'b' ? 'w' : 'b';
+    return `${joueur === camp ? 'Tu as joué' : 'En face :'} ${this.enFrancais(coup.san)}`;
   }
 
   /** Notation française : C (cavalier), F (fou), T (tour), D (dame), R (roi). */

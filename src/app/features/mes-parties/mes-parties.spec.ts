@@ -6,12 +6,16 @@ import { PartieRecue } from '../../models/partie.model';
 import { ChessService } from '../../services/chess.service';
 import { GameNavigationService } from '../../services/game-navigation.service';
 import { ErreurPartage, LichessService } from '../../services/lichess.service';
+import { CodeRefuse, PartageService } from '../../services/partage.service';
 import { MesPartiesComponent } from './mes-parties';
 
 describe('MesPartiesComponent', () => {
   let fixture: ComponentFixture<MesPartiesComponent>;
   let element: HTMLElement;
   const lirePartie = vi.fn<(texte: string) => Promise<PartieRecue>>();
+  const enregistrer = vi.fn();
+  const retirer = vi.fn();
+  let aUnCode = true;
   const navigateByUrl = vi.fn().mockResolvedValue(true);
 
   const recue = async (id: string, coups: string): Promise<PartieRecue> => ({
@@ -38,11 +42,15 @@ describe('MesPartiesComponent', () => {
     localStorage.clear();
     lirePartie.mockReset();
     navigateByUrl.mockClear();
+    enregistrer.mockReset().mockResolvedValue({ partie: 'p1', jeton: 'j1' });
+    retirer.mockReset().mockResolvedValue(undefined);
+    aUnCode = true;
     await TestBed.configureTestingModule({
       imports: [MesPartiesComponent],
       providers: [
         provideTablerIcons({ IconLockFilled, IconUpload, IconX }),
         { provide: LichessService, useValue: { lirePartie } },
+        { provide: PartageService, useValue: { enregistrer, retirer, aUnCode: () => aUnCode } },
         { provide: Router, useValue: { navigateByUrl } },
       ],
     }).compileComponents();
@@ -51,19 +59,20 @@ describe('MesPartiesComponent', () => {
     element = fixture.nativeElement as HTMLElement;
   });
 
-  it('demande le camp, puis ouvre la partie là où Paul a une fiche', async () => {
+  it('demande le camp, puis ouvre la partie au début', async () => {
     lirePartie.mockResolvedValue(await recue('aaaaaaaa', FICHE_07));
     await partager();
     expect(element.querySelector('.partage__question')?.textContent).toContain('Tu jouais qui ?');
 
     await clic('.camp');
     const nav = TestBed.inject(GameNavigationService);
-    expect(nav.dernierCoup()?.san).toBe('Nc6');
-    expect(nav.partie()).toEqual({ adversaire: 'Lou', orientation: 'white' });
-    expect(navigateByUrl).toHaveBeenCalledWith('/explorer');
-    expect(element.querySelector('.partie__note')?.textContent).toContain(
-      'Passe par la fiche 07, Ne donne pas ton adresse',
-    );
+    expect(nav.index()).toBe(-1);
+    expect(nav.partie()).toMatchObject({ adversaire: 'Lou', orientation: 'white' });
+    expect(navigateByUrl).toHaveBeenCalledWith('/mes-parties/aaaaaaaa');
+    await fixture.whenStable();
+    const fiches = [...element.querySelectorAll('.partie__fiche')].map((f) => f.textContent);
+    expect(fiches.join()).toContain('Ne donne pas ton adresse');
+    expect(element.textContent).toContain("Dans l'arbre du club");
   });
 
   it('se souvient du pseudo et reste sur la liste sans fiche', async () => {
@@ -84,5 +93,41 @@ describe('MesPartiesComponent', () => {
     await partager();
     expect(element.querySelector('.partage__erreur')?.textContent).toContain('ne trouve pas');
     expect(element.querySelector('#lien-partie')).not.toBeNull();
+  });
+
+  it('demande le code du club, le garde ouvert si ce n’est pas le bon', async () => {
+    aUnCode = false;
+    localStorage.setItem('kia.pseudo', 'karim');
+    lirePartie.mockResolvedValue(await recue('aaaaaaaa', FICHE_07));
+    await partager();
+    expect(element.querySelector('#code-club')).not.toBeNull();
+    expect(enregistrer).not.toHaveBeenCalled();
+
+    enregistrer.mockRejectedValueOnce(new CodeRefuse("Ce n'est pas le code du club."));
+    await clic('.partage__envoyer');
+    await fixture.whenStable();
+    expect(element.querySelector('.partage__erreur')?.textContent).toContain('pas le code');
+
+    await clic('.partage__plus-tard');
+    expect(navigateByUrl).toHaveBeenCalledWith('/mes-parties/aaaaaaaa');
+    expect(element.querySelector('.partie__rejoindre')).not.toBeNull();
+  });
+
+  it('retire aussi la partie de la base, et la garde si ça rate', async () => {
+    localStorage.setItem('kia.pseudo', 'karim');
+    lirePartie.mockResolvedValue(await recue('aaaaaaaa', FICHE_07));
+    await partager();
+    await fixture.whenStable();
+
+    retirer.mockRejectedValueOnce(new ErreurPartage('Pas de réseau.'));
+    await clic('.partie__retirer');
+    await fixture.whenStable();
+    expect(element.querySelector('.partie')).not.toBeNull();
+    expect(element.querySelector('.souci')?.textContent).toContain('Pas de réseau.');
+
+    await clic('.partie__retirer');
+    await fixture.whenStable();
+    expect(retirer).toHaveBeenLastCalledWith({ partie: 'p1', jeton: 'j1' });
+    expect(element.querySelector('.partie')).toBeNull();
   });
 });

@@ -1,9 +1,12 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Coup, FEN_DEPART, Orientation } from '../models/echecs.model';
 import { ChessService } from './chess.service';
+import { LieuService } from './lieu.service';
 
 /** Partie d'un joueur en cours de lecture. */
 export interface PartieOuverte {
+  id: string;
+  resultat: string;
   adversaire: string;
   orientation: Orientation;
 }
@@ -14,6 +17,9 @@ export interface PartieOuverte {
  *
  * L'index vaut -1 sur la position de départ, 0 après le premier coup, etc.
  * Jouer un coup au milieu de la ligne remplace la suite : on explore une autre branche.
+ *
+ * Dans une partie ouverte, jouer autre chose que la partie ouvre un détour. La partie reste intacte :
+ * revenir jusqu'au coup de départ la retrouve, et l'essai est oublié.
  */
 @Injectable({ providedIn: 'root' })
 export class GameNavigationService {
@@ -24,8 +30,16 @@ export class GameNavigationService {
   private readonly _index = signal(-1);
 
   private readonly _partie = signal<PartieOuverte | null>(null);
+  private readonly coupsPartie = signal<Coup[]>([]);
+  private readonly lieu = inject(LieuService);
 
-  /** Partie du joueur affichée, ou null quand on explore librement. */
+  /** Coup de la partie d'où part l'essai en cours, ou null. */
+  readonly detour = this.lieu.detour.asReadonly();
+  /** Coup suivant de la partie, quand on la suit. */
+  readonly suitePartie = computed(() =>
+    this._partie() && this.detour() === null ? (this._coups()[this._index() + 1] ?? null) : null,
+  );
+  /** Partie du joueur ouverte, ou null quand on explore librement. */
   readonly partie = this._partie.asReadonly();
   readonly coups = this._coups.asReadonly();
   readonly index = this._index.asReadonly();
@@ -48,12 +62,14 @@ export class GameNavigationService {
     this.fenDepart.set(fen);
     this._coups.set([]);
     this._index.set(-1);
-    this._partie.set(null);
+    this.fermerPartie();
   }
 
   ouvrirPartie(coups: Coup[], index: number, partie: PartieOuverte): void {
     this.fenDepart.set(FEN_DEPART);
     this._coups.set(coups);
+    this.coupsPartie.set(coups);
+    this.lieu.detour.set(null);
     this._partie.set(partie);
     this.allerAuCoup(index);
   }
@@ -61,10 +77,15 @@ export class GameNavigationService {
   jouer(coup: Coup): void {
     const i = this._index();
     const suivant = this._coups()[i + 1];
-    if (suivant && suivant.from === coup.from && suivant.to === coup.to) {
+    if (
+      suivant?.from === coup.from &&
+      suivant.to === coup.to &&
+      suivant.promotion === coup.promotion
+    ) {
       this._index.set(i + 1);
       return;
     }
+    if (this._partie() && this.detour() === null) this.lieu.detour.set(i);
     this._coups.update((coups) => [...coups.slice(0, i + 1), coup]);
     this._index.set(i + 1);
   }
@@ -73,18 +94,24 @@ export class GameNavigationService {
     const partie = await this.chessService.chargerPgn(pgn);
     if (!partie) return false;
     this.fenDepart.set(partie.fenDepart);
-    this._partie.set(null);
+    this.fermerPartie();
     this._coups.set(partie.coups);
     this._index.set(partie.coups.length - 1);
     return true;
   }
 
+  /** Retour à la partie, là où on l'avait quittée. */
+  revenirPartie(): void {
+    const depart = this.detour();
+    if (depart !== null) this.poser(depart);
+  }
+
   allerAuDebut(): void {
-    this._index.set(-1);
+    this.poser(-1);
   }
 
   precedent(): void {
-    if (this.peutReculer()) this._index.update((i) => i - 1);
+    if (this.peutReculer()) this.poser(this._index() - 1);
   }
 
   suivant(): void {
@@ -97,6 +124,22 @@ export class GameNavigationService {
 
   allerAuCoup(index: number): void {
     const max = this._coups().length - 1;
-    this._index.set(Math.max(-1, Math.min(index, max)));
+    this.poser(Math.max(-1, Math.min(index, max)));
+  }
+
+  /** Revenu au coup de départ du détour, ou avant : on est de nouveau dans la partie. */
+  private poser(index: number): void {
+    const depart = this.detour();
+    if (depart !== null && index <= depart) {
+      this._coups.set(this.coupsPartie());
+      this.lieu.detour.set(null);
+    }
+    this._index.set(index);
+  }
+
+  private fermerPartie(): void {
+    this._partie.set(null);
+    this.coupsPartie.set([]);
+    this.lieu.detour.set(null);
   }
 }

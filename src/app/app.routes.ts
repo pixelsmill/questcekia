@@ -23,6 +23,12 @@ export const routes: Routes = [
       import('./features/mes-parties/mes-parties').then((m) => m.MesPartiesComponent),
   },
   {
+    // Même écran que l'Explorer, habillé pour une partie.
+    path: 'mes-parties/:id',
+    title: "Ma partie · Qu'est-ce KIA ?",
+    loadComponent: () => import('./features/explorer/explorer').then((m) => m.ExplorerComponent),
+  },
+  {
     path: '**',
     redirectTo: '',
   },

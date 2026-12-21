@@ -1,13 +1,10 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners, isDevMode } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withRouterConfig } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 import {
   provideTablerIcons,
-  IconArrowDown,
   IconArrowLeft,
   IconArrowRight,
-  IconChevronLeft,
-  IconChevronRight,
   IconHandClick,
   IconLockFilled,
   IconPlayerPlayFilled,
@@ -20,13 +17,11 @@ import { routes } from './app.routes';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
+    // « reload » : toucher un onglet où l'on est déjà compte comme une nouvelle arrivée.
+    provideRouter(routes, withRouterConfig({ onSameUrlNavigation: 'reload' })),
     provideTablerIcons({
-      IconArrowDown,
       IconArrowLeft,
       IconArrowRight,
-      IconChevronLeft,
-      IconChevronRight,
       IconHandClick,
       IconLockFilled,
       IconPlayerPlayFilled,

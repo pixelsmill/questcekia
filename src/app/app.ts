@@ -1,18 +1,18 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { DOCUMENT } from '@angular/common';
 import { filter } from 'rxjs';
+import { LieuService } from './services/lieu.service';
 
 interface Onglet {
   lien: string;
   libelle: string;
-  exact: boolean;
 }
 
 @Component({
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink],
   template: `
     <a class="skip-link" href="#main-skip-target">Aller au contenu</a>
     <div class="appli">
@@ -25,9 +25,8 @@ interface Onglet {
           <a
             class="barre__onglet"
             [routerLink]="o.lien"
-            routerLinkActive="barre__onglet--actif"
-            [routerLinkActiveOptions]="{ exact: o.exact }"
-            ariaCurrentWhenActive="page"
+            [class.barre__onglet--actif]="o.lien === actif()"
+            [attr.aria-current]="o.lien === actif() ? 'page' : null"
             >{{ o.libelle }}</a
           >
         }
@@ -40,16 +39,25 @@ export class App {
   private readonly document = inject(DOCUMENT);
 
   readonly onglets: Onglet[] = [
-    { lien: '/', libelle: 'Accueil', exact: true },
-    { lien: '/fiches', libelle: 'Fiches', exact: false },
-    { lien: '/explorer', libelle: 'Explorer', exact: false },
-    { lien: '/mes-parties', libelle: 'Mes parties', exact: false },
+    { lien: '/', libelle: 'Accueil' },
+    { lien: '/fiches', libelle: 'Fiches' },
+    { lien: '/explorer', libelle: 'Explorer' },
+    { lien: '/mes-parties', libelle: 'Mes parties' },
   ];
+
+  private readonly detour = inject(LieuService).detour;
+  private readonly chemin = signal('/');
+  /** Un essai qui part d'une partie, c'est déjà explorer. */
+  readonly actif = computed(() => {
+    const [page, detail] = this.chemin().split(/[?#]/)[0].split('/').slice(1);
+    return page === 'mes-parties' && detail && this.detour() !== null ? '/explorer' : `/${page}`;
+  });
 
   constructor() {
     inject(Router)
       .events.pipe(filter((e) => e instanceof NavigationEnd))
-      .subscribe(() => {
+      .subscribe((e) => {
+        this.chemin.set(e.urlAfterRedirects);
         this.document.defaultView?.scrollTo(0, 0);
         const target = this.document.getElementById('main-skip-target');
         target?.focus({ preventScroll: true });

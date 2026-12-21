@@ -6,9 +6,16 @@ import { clePosition } from './position';
 
 export { clePosition } from './position';
 
+/** Une fiche croisée par une partie, et le coup qui y mène. */
+export interface FicheCroisee {
+  fiche: Fiche;
+  index: number;
+}
+
 /** Ce qu'une partie a à voir avec nos fiches, et le coup où s'arrêter. */
 export interface Rencontre {
-  fiche: Fiche | null;
+  /** Fiches à lire, dans l'ordre de la partie. */
+  fiches: FicheCroisee[];
   kia: boolean;
   /** Index du coup à montrer (-1 : position de départ). */
   index: number;
@@ -35,17 +42,25 @@ export class FichesService {
     return this.parPosition.get(clePosition(fen)) ?? null;
   }
 
-  /** Cherche la fiche croisée par une partie : une fiche rédigée d'abord, sinon la plus avancée. */
+  /** Fiches croisées par une suite de coups, chacune une fois, dans l'ordre. */
+  croisees(coups: Coup[]): FicheCroisee[] {
+    const vues = new Set<Fiche>();
+    return coups.flatMap((c, index) => {
+      const fiche = this.pourPosition(c.fen);
+      if (!fiche?.contenu || vues.has(fiche)) return [];
+      vues.add(fiche);
+      return [{ fiche, index }];
+    });
+  }
+
+  /** On s'arrête sur la première fiche à lire, sinon là où la KIA est posée. */
   rencontre(coups: Coup[]): Rencontre {
-    const croisees = coups
-      .map((c, index) => ({ fiche: this.pourPosition(c.fen), index }))
-      .filter((r) => r.fiche !== null);
-    const choisie = croisees.filter((r) => r.fiche?.contenu).at(-1) ?? croisees.at(-1);
+    const fiches = this.croisees(coups);
     const indexKia = coups.slice(0, DEMI_COUPS_OUVERTURE).findIndex((c) => estKia(c.fen));
     return {
-      fiche: choisie?.fiche ?? null,
+      fiches,
       kia: indexKia >= 0,
-      index: choisie?.index ?? (indexKia >= 0 ? indexKia : Math.min(9, coups.length - 1)),
+      index: fiches[0]?.index ?? (indexKia >= 0 ? indexKia : Math.min(9, coups.length - 1)),
     };
   }
 }

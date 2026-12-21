@@ -7,6 +7,8 @@ export interface Fiche {
   /** Position de la fiche : pièces, trait, roques, prise en passant (FEN sans les compteurs). */
   position: string;
   fleches: Fleche[];
+  /** Écrite pour avancer, pas racontée par Paul : l'écran le dit. */
+  essai?: boolean;
   /** Absent tant que Paul n'a pas raconté la position. */
   contenu?: ContenuFiche;
 }

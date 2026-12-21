@@ -24,33 +24,69 @@
     font-size: 26px;
   }
 
-  &__partie {
-    margin: 4px 0 0;
+  /* Même hauteur que le logo : l'échiquier ne bouge pas. */
+  &--partie,
+  &--detour {
     display: flex;
     align-items: center;
     gap: 12px;
-    font-size: 16px;
+    background: linear-gradient(var(--bande), var(--bande)) 0 0 / 100% 56px no-repeat;
+    color: var(--creme);
   }
 
-  &__adversaire {
+  &--partie {
+    --bande: var(--encre);
+  }
+
+  &--detour {
+    --bande: var(--rouge);
+  }
+
+  &__retour {
     flex: 1;
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-weight: 700;
-  }
-
-  &__quitter {
-    flex: none;
-    min-height: 32px;
+    height: 44px;
     padding: 0;
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 8px;
     border: none;
     background: none;
+    color: inherit;
+    font: 700 20px var(--police-titre);
+    text-transform: uppercase;
+    text-decoration: none;
     cursor: pointer;
+  }
+
+  &__titre {
+    flex: 1;
+    min-width: 0;
+    font: 700 20px/44px var(--police-titre);
+    text-transform: uppercase;
+  }
+
+  &__fermer {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+  }
+
+  &__titre,
+  &__nom {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__cote {
+    flex: none;
+    font: 700 24px var(--police-titre);
   }
 }
 
@@ -59,31 +95,10 @@
 }
 
 .coups {
+  height: 44px;
   margin: 4px var(--marge) 0;
   display: flex;
   align-items: center;
-
-  &__chevron {
-    flex: none;
-    width: 36px;
-    height: 44px;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    border: none;
-    background: none;
-    cursor: pointer;
-
-    &--droite {
-      justify-content: flex-end;
-    }
-
-    &:disabled {
-      opacity: 0.3;
-      cursor: default;
-    }
-  }
 
   &__liste {
     flex: 1;
@@ -111,25 +126,16 @@
       color: var(--rouge-texte);
     }
   }
-}
 
-.bandeau {
-  margin: 12px 0 16px;
-  padding: 4px var(--marge);
-  background: var(--encre);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  &--blancs {
-    background: var(--rouge);
+  &__fiche {
+    padding: 1px 4px;
+    background: var(--encre);
+    color: var(--creme);
+    font: 700 13px var(--police-titre);
   }
 
-  &__titre {
-    font-size: 34px;
-    line-height: 52px;
-    color: var(--creme);
-    white-space: nowrap;
+  &__coup--actif &__fiche {
+    background: var(--rouge);
   }
 }
 
@@ -140,62 +146,17 @@
   line-height: 21px;
 }
 
-/* Deux onglets quand une fiche existe sur la position. */
-.onglets {
+/* Précédent et suivant aux deux bords, toujours à la même place. Au milieu : la fiche ou la question. */
+.navigation {
+  min-height: 96px;
   margin: 12px 0 16px;
   display: flex;
   align-items: stretch;
+  justify-content: space-between;
   gap: 8px;
-  font: 700 31px/36px var(--police-titre);
-  text-transform: uppercase;
   color: var(--creme);
 
-  &__question {
-    flex: 1;
-    min-width: 0;
-    padding: 12px 12px 12px 16px;
-    border-radius: 0 10px 10px 0;
-    background: var(--rouge);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    &--noirs {
-      background: var(--encre);
-    }
-  }
-
-  &__titre {
-    font-size: inherit;
-    line-height: inherit;
-    white-space: nowrap;
-  }
-
-  &__fiche {
-    flex: none;
-    padding: 12px 16px 12px 18px;
-    border: none;
-    border-radius: 10px 0 0 10px;
-    background: var(--encre);
-    color: var(--creme);
-    font: inherit;
-    text-align: left;
-    text-transform: inherit;
-    cursor: pointer;
-
-    &--ouverte {
-      flex: 1;
-      cursor: auto;
-    }
-  }
-
-  &__numero {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  &__retour {
+  &__fleche {
     flex: none;
     width: 64px;
     padding: 0;
@@ -204,9 +165,42 @@
     justify-content: center;
     border: none;
     border-radius: 0 10px 10px 0;
-    background: var(--rouge);
-    color: var(--creme);
+    background: var(--encre);
+    color: inherit;
     cursor: pointer;
+
+    &--droite {
+      border-radius: 10px 0 0 10px;
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+  }
+
+  &__centre {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: none;
+    border-radius: 10px;
+    background: var(--rouge);
+    color: inherit;
+    font: 700 31px/36px var(--police-titre);
+    text-align: left;
+    text-transform: uppercase;
+
+    &--noirs {
+      background: var(--encre);
+    }
+
+    &--fiche {
+      cursor: pointer;
+    }
   }
 }
 
@@ -222,7 +216,7 @@
     line-height: 40px;
   }
 
-  &__vues {
+  &__essai {
     margin: 8px 0 0;
     font: 400 14px/18px var(--police-mono);
   }
@@ -301,13 +295,6 @@
 .joues {
   margin: 0 var(--marge) 24px;
 
-  &__titre {
-    margin: 0 0 8px;
-    font: 700 18px/1.2 var(--police-titre);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-
   &__liste {
     margin: 0;
     padding: 0;
@@ -317,21 +304,78 @@
     gap: 8px;
   }
 
+  /* Mêmes couleurs que le bandeau : rouge pour les Blancs, noir pour les Noirs. */
   &__coup {
-    min-height: 44px;
-    padding: 6px 12px;
-    border: 3px solid var(--encre);
-    background: var(--clair);
-    font: 400 15px var(--police-texte);
+    min-height: 48px;
+    padding: 6px 10px 6px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    border-radius: 10px;
+    background: var(--rouge);
+    color: var(--creme);
+    font: 700 22px var(--police-titre);
     cursor: pointer;
+
+    &--noirs {
+      background: var(--encre);
+    }
   }
 
-  &__san {
-    margin-right: 4px;
-    font: 700 18px var(--police-titre);
+  &__puce {
+    min-width: 24px;
+    padding: 0 7px;
+    border-radius: 12px;
+    background: var(--creme);
+    color: var(--encre);
+    font: 700 14px/24px var(--police-texte);
+    text-align: center;
+  }
+
+  &__aide {
+    margin: 12px 0 0;
+    color: color-mix(in srgb, var(--encre) 68%, var(--fond));
+    font-size: 13px;
+    line-height: 17px;
   }
 
   &__vide {
     margin: 0;
+  }
+}
+
+/* Fin de fiche : le passage entre une partie et l'exploration. */
+.passage {
+  padding: 24px var(--marge);
+  display: grid;
+  gap: 10px;
+
+  &__titre {
+    margin: 0;
+    font: 700 22px/1.1 var(--police-titre);
+    text-transform: uppercase;
+  }
+
+  &__bouton {
+    min-height: 52px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border: none;
+    background: var(--encre);
+    color: var(--creme);
+    font: 700 17px/1.25 var(--police-texte);
+    text-align: left;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  &__suite {
+    display: block;
+    font-weight: 400;
   }
 }
