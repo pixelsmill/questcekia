@@ -40,7 +40,10 @@ export class LichessService {
         { headers: { Accept: 'application/x-chess-pgn' } },
       );
     } catch {
-      throw new ErreurPartage('Lichess ne répond pas. Vérifie ta connexion et réessaie.');
+      // Pour une partie inconnue, Lichess répond sans autoriser la lecture : même erreur que hors ligne.
+      throw new ErreurPartage(
+        'Lichess ne trouve pas cette partie. Vérifie le lien, puis ta connexion.',
+      );
     }
     if (reponse.status === 404) {
       throw new ErreurPartage('Lichess ne trouve pas cette partie. Vérifie le lien.');
