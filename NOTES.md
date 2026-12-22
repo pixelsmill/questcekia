@@ -64,6 +64,21 @@ passer, un raccourci Apple à créer une fois sur un iPhone (`docs/raccourci-iph
 quoi ? » ; son lien va dans `src/app/config.ts`. Tout est expliqué au joueur dans le mode d'emploi (`/installer`,
 picto téléphone en haut à droite de l'accueil).
 
+## Travailler du téléphone et du PC, livrer (22/12/2026)
+
+- GitHub relie les deux : `git pull` avant de commencer, `git push` avant de changer d'appareil.
+- Tout ce qui arrive sur `main` est publié sur le site, si les tests passent (`.github/workflows/livrer.yml`).
+  Un travail en cours va sur une autre branche. `[skip ci]` dans le message de commit évite la livraison.
+- Les fonctions et les règles Firestore se livrent toujours depuis le PC, avec `firebase deploy`.
+- Les décisions s'écrivent ici : les conversations avec Claude ne passent pas d'un appareil à l'autre.
+
+## L'onglet Fiches (22/12/2026)
+
+- Les fiches sont dans le code (`src/app/data/fiches.ts`), pas en base. Les 8 actuelles sont des essais.
+- La liste suit la maquette `SovFiches`, la dernière en premier. Une fiche s'ouvre dans l'Explorer (`/fiches/07`),
+  ses coups déjà joués et son texte ouvert. L'accueil affiche le vrai nombre de fiches.
+- Pas repris de la maquette pour l'instant : les favoris et le tri « Coup par coup ».
+
 ## Les deux grandes flèches (Hubert, 21/12/2026)
 
 Partout, coup précédent à gauche et coup suivant à droite, toujours à la même place. En exploration, « suivant »
