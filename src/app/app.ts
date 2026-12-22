@@ -4,6 +4,7 @@ import { DOCUMENT } from '@angular/common';
 import { filter } from 'rxjs';
 import { InstallationService } from './services/installation.service';
 import { LieuService } from './services/lieu.service';
+import { MiseAJourService } from './services/mise-a-jour.service';
 
 interface Onglet {
   lien: string;
@@ -57,6 +58,7 @@ export class App {
   constructor() {
     // Dès le démarrage, pour ne pas rater la proposition d'installation de Chrome.
     inject(InstallationService);
+    inject(MiseAJourService);
     inject(Router)
       .events.pipe(filter((e) => e instanceof NavigationEnd))
       .subscribe((e) => {
