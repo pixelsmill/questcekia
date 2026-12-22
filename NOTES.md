@@ -86,7 +86,7 @@ picto téléphone en haut à droite de l'accueil).
 
 **En cours : à essayer sur de vrais téléphones** (rien n'a pu l'être depuis le PC)
 
-- Android : installer l'appli, partager une partie depuis Lichess (lien et PGN brut), choisir « KIA ? ».
+- Android : partager une partie, Hubert l'a fait, ça marche (22/12).
 - iPhone : le bouton « Coller ma partie », puis créer le raccourci. La recette n'a jamais été essayée.
 - Donner le bon code du club à l'écran : il n'a été essayé que par un script.
 
@@ -98,6 +98,7 @@ picto téléphone en haut à droite de l'accueil).
 
 **Consignes pour Claude**
 
+- Hubert aime discuter et vérifier que c'est bien avant de mettre en place : montrer, attendre son accord, puis livrer.
 - Quand Hubert dit qu'un écran « ne va pas », ou qu'un élément doit y trouver sa place : proposer 2 ou 3 pistes courtes et
   attendre son choix. Une retouche précise qu'il dicte (couleur, mot, transparence) se fait tout de suite.
 - `maquettes/` est la référence du design : on la lit, on ne la modifie pas.
@@ -119,8 +120,9 @@ picto téléphone en haut à droite de l'accueil).
 - Arrondis réservés à ce qui se touche. Les titres restent à angles droits.
 - Sur l'accueil, l'exploration est l'accès principal, devant la vidéo, les fiches et le partage.
 - « Tu vas faire quoi ? » quand c'est aux Blancs, « Réponse des Noirs » quand c'est aux Noirs.
-- L'échiquier, le titre et la ligne des coups restent en place ; seul ce qui est dessous défile (10/12). Pas encore fait
-  dans l'appli.
+- L'en-tête et l'échiquier restent visibles quand on défile ; la ligne des coups, les flèches et la fiche glissent dessous
+  (22/12, remplace la règle du 10/12 : garder aussi les coups et les flèches laissait trop peu de place au texte).
+- Plus tard, pas maintenant (idée de Hubert, 22/12) : faire bouger les pièces selon la position du défilement.
 - Au-delà de 99 fiches, « fiches KIA » passe sur deux lignes, plus à droite, le bas de « KIA » aligné sur le nombre.
 - Trois publics : le joueur qui débute, le joueur confirmé qui partage ses parties, et Paul. Hubert est l'admin.
 - L'accueil ne parle pas du « club » (08/12) : l'appli n'est pas forcément réservée à un club.
@@ -132,7 +134,9 @@ picto téléphone en haut à droite de l'accueil).
 
 **Écarté, et pourquoi**
 
-- Les signes « ! » et « ? » : on y lirait la machine, pas Paul. Les émoticônes : trop floues. Le tampon « Mouais » : le titre de la fiche suffit. Seul « Hors sujet » garde un tampon.
+- Les signes « ! » et « ? » : à rediscuter, Hubert en aura peut-être besoin (22/12). La réserve : on y lirait la machine,
+  pas Paul.
+- Les émoticônes : trop floues. Le tampon « Mouais » : le titre de la fiche suffit. Seul « Hors sujet » garde un tampon.
 - L'avis du moteur dans les fiches : retiré des maquettes.
 - Le quiz à valider en deux temps : trop compliqué. Jouer le coup, c'est répondre.
 - Le fond noir pour les écrans de Paul : « vraiment moche ».

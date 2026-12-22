@@ -91,7 +91,27 @@
 }
 
 .plateau {
-  margin: 0 var(--marge);
+  padding: 0 var(--marge);
+}
+
+/* L'en-tête et l'échiquier restent visibles : les coups, les flèches et la fiche glissent dessous.
+   Pas sur un téléphone couché, où l'échiquier prendrait tout l'écran. */
+@media (orientation: portrait), (min-height: 800px) {
+  .entete,
+  .plateau {
+    position: sticky;
+    background-color: var(--fond);
+  }
+
+  .entete {
+    top: 0;
+    z-index: 11;
+  }
+
+  .plateau {
+    top: 64px; /* hauteur de l'en-tête */
+    z-index: 10;
+  }
 }
 
 .coups {
