@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TablerIconComponent } from '@tabler/icons-angular';
+import { FICHES } from '../../data/fiches';
 import { EchiquierComponent } from '../../shared/echiquier/echiquier';
 
 /** Pièce noire posée de travers, hors des cases (en % du plateau). */
@@ -44,6 +45,8 @@ const NOIRS_EN_DESORDRE: [string, number, number, number][] = [
   styleUrl: './accueil.scss',
 })
 export class AccueilComponent {
+  readonly nombreFiches = FICHES.length;
+
   /** La KIA installée : d3, e4, Cf3, Cd2, g3, Fg2, petit roque. */
   readonly fenKia = '8/8/8/8/4P3/3P1NP1/PPPN1PBP/R1BQ1RK1 w - - 0 1';
 

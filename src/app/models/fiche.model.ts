@@ -4,6 +4,8 @@ import { Fleche } from './echecs.model';
 export interface Fiche {
   numero: string;
   titre: string;
+  /** Un ordre de coups qui mène à la position, en notation anglaise (« Nf3 Nf6 g3 »). */
+  coups: string;
   /** Position de la fiche : pièces, trait, roques, prise en passant (FEN sans les compteurs). */
   position: string;
   fleches: Fleche[];

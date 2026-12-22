@@ -36,10 +36,16 @@ export function estKia(fen: string): boolean {
 
 @Injectable({ providedIn: 'root' })
 export class FichesService {
+  /** Toutes les fiches, la dernière en premier. */
+  readonly toutes: readonly Fiche[] = [...FICHES].sort((a, b) => b.numero.localeCompare(a.numero));
   private readonly parPosition = new Map(FICHES.map((f) => [f.position, f]));
 
   pourPosition(fen: string): Fiche | null {
     return this.parPosition.get(clePosition(fen)) ?? null;
+  }
+
+  parNumero(numero: string): Fiche | null {
+    return FICHES.find((f) => f.numero === numero) ?? null;
   }
 
   /** Fiches croisées par une suite de coups, chacune une fois, dans l'ordre. */

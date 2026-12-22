@@ -11,8 +11,8 @@ const fleches = (...coups: string[]): Fleche[] =>
  */
 export const FICHES: Fiche[] = [
   {
-    // 1.Cf3 Cf6 2.g3 g6 3.Fg2 Fg7
     numero: '03',
+    coups: 'Nf3 Nf6 g3 g6 Bg2 Bg7',
     titre: 'Il te copie, laisse-le faire',
     position: 'rnbqk2r/ppppppbp/5np1/8/8/5NP1/PPPPPPBP/RNBQK2R w KQkq -',
     essai: true,
@@ -30,8 +30,8 @@ export const FICHES: Fiche[] = [
     },
   },
   {
-    // 1.e4 e6 2.d3 d5
     numero: '04',
+    coups: 'e4 e6 d3 d5',
     titre: 'Garde ta dame',
     position: 'rnbqkbnr/ppp2ppp/4p3/3p4/4P3/3P4/PPP2PPP/RNBQKBNR w KQkq -',
     essai: true,
@@ -51,8 +51,8 @@ export const FICHES: Fiche[] = [
     },
   },
   {
-    // 1.e4 c5 2.Cf3 d6 3.d3 Cc6 4.g3
     numero: '05',
+    coups: 'e4 c5 Nf3 d6 d3 Nc6 g3',
     titre: 'La sicilienne sans réviser',
     position: 'r1bqkbnr/pp2pppp/2np4/2p5/4P3/3P1NP1/PPP2P1P/RNBQKB1R b KQkq -',
     essai: true,
@@ -71,8 +71,8 @@ export const FICHES: Fiche[] = [
     },
   },
   {
-    // 1.e4 e6 2.d3 d5 3.Cd2 Cf6 4.Cgf3 c5 5.g3 Cc6 6.Fg2 Fe7 7.O-O O-O
     numero: '06',
+    coups: 'e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3 Nc6 Bg2 Be7 O-O O-O',
     titre: 'Pose la tour, puis serre',
     position: 'r1bq1rk1/pp2bppp/2n1pn2/2pp4/4P3/3P1NP1/PPPN1PBP/R1BQ1RK1 w - -',
     essai: true,
@@ -91,8 +91,8 @@ export const FICHES: Fiche[] = [
     },
   },
   {
-    // 1.Cf3 d5 2.g3 Cf6 3.Fg2 c5 4.O-O Cc6
     numero: '07',
+    coups: 'Nf3 d5 g3 Nf6 Bg2 c5 O-O Nc6',
     titre: 'Ne donne pas ton adresse',
     position: 'r1bqkb1r/pp2pppp/2n2n2/2pp4/8/5NP1/PPPPPPBP/RNBQ1RK1 w kq -',
     essai: true,
@@ -111,8 +111,8 @@ export const FICHES: Fiche[] = [
     },
   },
   {
-    // 1.Cf3 Cf6 2.g3 g6 3.Fg2 Fg7 4.O-O d6 5.d3 O-O
     numero: '08',
+    coups: 'Nf3 Nf6 g3 g6 Bg2 Bg7 O-O d6 d3 O-O',
     titre: 'Casse le miroir',
     position: 'rnbq1rk1/ppp1ppbp/3p1np1/8/8/3P1NP1/PPP1PPBP/RNBQ1RK1 w - -',
     essai: true,
@@ -130,8 +130,8 @@ export const FICHES: Fiche[] = [
     },
   },
   {
-    // 1.Cf3 c5 2.g3 d5 3.Fg2 Cc6 4.O-O e5 5.d3 Cf6
     numero: '09',
+    coups: 'Nf3 c5 g3 d5 Bg2 Nc6 O-O e5 d3 Nf6',
     titre: 'Son grand centre, ta cible',
     position: 'r1bqkb1r/pp3ppp/2n2n2/2ppp3/8/3P1NP1/PPP1PPBP/RNBQ1RK1 w kq -',
     essai: true,
@@ -150,8 +150,8 @@ export const FICHES: Fiche[] = [
     },
   },
   {
-    // 1.Cf3 c5 2.g3 Cc6 3.Fg2 d5 4.O-O e5 5.d3 f5
     numero: '10',
+    coups: 'Nf3 c5 g3 Nc6 Bg2 d5 O-O e5 d3 f5',
     titre: 'Il a oublié son roi',
     position: 'r1bqkbnr/pp4pp/2n5/2pppp2/8/3P1NP1/PPP1PPBP/RNBQ1RK1 w kq -',
     essai: true,

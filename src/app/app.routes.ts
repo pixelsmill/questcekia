@@ -12,6 +12,12 @@ export const routes: Routes = [
     loadComponent: () => import('./features/fiches/fiches').then((m) => m.FichesComponent),
   },
   {
+    // L'Explorer, posé sur la position de la fiche.
+    path: 'fiches/:numero',
+    title: "Fiche · Qu'est-ce KIA ?",
+    loadComponent: () => import('./features/explorer/explorer').then((m) => m.ExplorerComponent),
+  },
+  {
     path: 'explorer',
     title: "Explorer · Qu'est-ce KIA ?",
     loadComponent: () => import('./features/explorer/explorer').then((m) => m.ExplorerComponent),

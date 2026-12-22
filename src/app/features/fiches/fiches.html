@@ -1,4 +1,33 @@
-<section class="page">
-  <h1 class="page__titre">Fiches</h1>
-  <p class="page__texte">Bientôt ici : les fiches de Paul, une position après l'autre.</p>
-</section>
+<header class="entete">
+  <svg class="entete__coin" aria-hidden="true" viewBox="0 0 390 64" preserveAspectRatio="none">
+    <path d="M0 -1H390L0 63Z" fill="#ECE3CE" />
+  </svg>
+  <h1 class="entete__titre">
+    <span class="entete__nombre">{{ fiches.length }}</span> fiches KIA
+  </h1>
+</header>
+
+<ul class="fiches">
+  @for (f of fiches; track f.numero) {
+    <li>
+      <a class="fiche" [routerLink]="['/fiches', f.numero]">
+        <app-echiquier
+          class="fiche__plateau"
+          aria-hidden="true"
+          inert
+          [fen]="f.fen"
+          [interactif]="false"
+          [coordonnees]="false"
+        />
+        <span class="fiche__texte">
+          <span class="fiche__numero">{{ f.numero }}</span>
+          <span class="fiche__titre">{{ f.titre }}</span>
+          <span class="fiche__coups">{{ f.ligne }}</span>
+          @if (f.essai) {
+            <span class="fiche__essai">Fiche d'essai</span>
+          }
+        </span>
+      </a>
+    </li>
+  }
+</ul>

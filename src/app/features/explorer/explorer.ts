@@ -18,6 +18,7 @@ import { Partie } from '../../models/partie.model';
 import { ArbreService } from '../../services/arbre.service';
 import { FichesService } from '../../services/fiches.service';
 import { GameNavigationService } from '../../services/game-navigation.service';
+import { enFrancais } from '../../services/notation';
 import { PartiesService } from '../../services/parties.service';
 import { EchiquierComponent } from '../../shared/echiquier/echiquier';
 
@@ -55,7 +56,7 @@ export class ExplorerComponent {
   readonly coupsAffiches = computed(() =>
     (this.coupsJoues.hasValue() ? this.coupsJoues.value() : []).map((c) => ({
       ...c,
-      texte: this.enFrancais(c.san),
+      texte: enFrancais(c.san),
     })),
   );
 
@@ -118,7 +119,7 @@ export class ExplorerComponent {
       const blanc = demiCoup % 2 === 0;
       return {
         index,
-        texte: `${numero}${blanc ? '.' : '…'}${this.enFrancais(coup.san)}`,
+        texte: `${numero}${blanc ? '.' : '…'}${enFrancais(coup.san)}`,
         actif: index === this.nav.index(),
         bifurcation: this.nav.detour() !== null && index === this.nav.detour()! + 1,
         fiche: this.fiches.pourPosition(coup.fen)?.numero ?? null,
@@ -163,7 +164,11 @@ export class ExplorerComponent {
   constructor() {
     inject(ActivatedRoute)
       .paramMap.pipe(takeUntilDestroyed())
-      .subscribe((params) => this.arriver(params.get('id')));
+      .subscribe((params) => {
+        const numero = params.get('numero');
+        if (numero) this.montrerFiche(numero);
+        else this.arriver(params.get('id'));
+      });
     // Onglet « Explorer » touché alors qu'on y est déjà : l'adresse ne change pas, on repart quand même.
     this.router.events.pipe(takeUntilDestroyed()).subscribe((e) => {
       if (e instanceof NavigationEnd && e.urlAfterRedirects === '/explorer') this.arriver(null);
@@ -220,15 +225,21 @@ export class ExplorerComponent {
     else void this.router.navigateByUrl('/mes-parties');
   }
 
+  /** Depuis la liste des fiches : ses coups sont joués, et elle est ouverte. */
+  private montrerFiche(numero: string): void {
+    const fiche = this.fiches.parNumero(numero);
+    if (!fiche) {
+      void this.router.navigateByUrl('/fiches');
+      return;
+    }
+    this.nav.reinitialiser();
+    for (const san of fiche.coups.split(' ')) this.jouerCoup({ san });
+    this.ficheOuverte.set(true);
+  }
+
   private raconter(coup: Coup | undefined, camp: Couleur): string {
     if (!coup) return '';
     const joueur = coup.fen.split(' ')[1] === 'b' ? 'w' : 'b';
-    return `${joueur === camp ? 'Tu as joué' : 'En face :'} ${this.enFrancais(coup.san)}`;
-  }
-
-  /** Notation française : C (cavalier), F (fou), T (tour), D (dame), R (roi). */
-  private enFrancais(san: string): string {
-    const lettres: Record<string, string> = { N: 'C', B: 'F', R: 'T', Q: 'D', K: 'R' };
-    return san.replace(/[NBRQK]/g, (l) => lettres[l]);
+    return `${joueur === camp ? 'Tu as joué' : 'En face :'} ${enFrancais(coup.san)}`;
   }
 }

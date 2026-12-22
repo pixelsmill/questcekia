@@ -6,6 +6,7 @@ import {
   IconDeviceMobile,
   IconPlayerPlayFilled,
 } from '@tabler/icons-angular';
+import { FICHES } from '../../data/fiches';
 import { AccueilComponent } from './accueil';
 
 describe('AccueilComponent', () => {
@@ -42,8 +43,8 @@ describe('AccueilComponent', () => {
     expect(liens).toEqual(['/installer', '/explorer', '/fiches', '/mes-parties']);
   });
 
-  it('annonce les 40 fiches', () => {
-    expect(element.querySelector('.tuile-fiches')?.textContent).toContain('40');
+  it('annonce le vrai nombre de fiches', () => {
+    expect(element.querySelector('.tuile-fiches')?.textContent).toContain(String(FICHES.length));
     expect(element.querySelector('.tuile-fiches')?.textContent).toContain('fiches KIA');
   });
 });

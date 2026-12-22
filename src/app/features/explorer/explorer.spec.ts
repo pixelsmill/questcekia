@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router, withRouterConfig } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import {
   provideTablerIcons,
   IconArrowLeft,
@@ -23,7 +24,11 @@ describe('ExplorerComponent', () => {
       imports: [ExplorerComponent],
       providers: [
         provideRouter(
-          [{ path: 'explorer', children: [] }],
+          [
+            { path: 'explorer', children: [] },
+            { path: 'fiches', children: [] },
+            { path: 'fiches/:numero', component: ExplorerComponent },
+          ],
           withRouterConfig({ onSameUrlNavigation: 'reload' }),
         ),
         {
@@ -48,6 +53,20 @@ describe('ExplorerComponent', () => {
     element.querySelector<HTMLButtonElement>(selecteur)!.click();
     await fixture.whenStable();
   };
+
+  it('ouvre une fiche venue de la liste, sur sa position', async () => {
+    const harnais = await RouterTestingHarness.create('/fiches/07');
+    await harnais.fixture.whenStable();
+    const page = harnais.routeNativeElement!;
+    expect(page.querySelector('.fiche__titre')?.textContent).toContain('Ne donne pas ton adresse');
+    expect(page.querySelector('.coups__coup--actif')?.textContent).toContain('4…Cc6');
+  });
+
+  it('renvoie à la liste quand la fiche n’existe pas', async () => {
+    await RouterTestingHarness.create('/fiches/99');
+    await fixture.whenStable();
+    expect(TestBed.inject(Router).url).toBe('/fiches');
+  });
 
   it('attend le premier coup des Blancs', () => {
     expect(element.querySelector('.coups__prochain')?.textContent?.trim()).toBe('1. ?');

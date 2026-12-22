@@ -2,15 +2,84 @@
   display: block;
 }
 
-.page {
-  padding: 24px var(--marge);
+.entete {
+  position: relative;
+  height: 188px;
+  padding: 0 var(--marge) 22px;
+  display: flex;
+  align-items: flex-end;
+  background: var(--rouge);
+  color: var(--creme);
+  overflow: hidden;
+
+  &__coin {
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    height: 64px;
+  }
 
   &__titre {
-    font-size: 34px;
-    line-height: 1.15;
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    font-size: 30px;
+    line-height: 32px;
+    white-space: nowrap;
+  }
+
+  &__nombre {
+    font-size: 128px;
+    line-height: 104px;
+    letter-spacing: -4px;
+    color: var(--encre);
+  }
+}
+
+.fiches {
+  margin: 0;
+  padding: 20px var(--marge) 12px;
+  list-style: none;
+}
+
+.fiche {
+  padding: 14px 0 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  border-top: 5px solid var(--encre);
+
+  &__plateau {
+    flex: none;
+    width: 126px;
   }
 
   &__texte {
-    margin: 12px 0 0;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  &__numero {
+    font: 700 34px/36px var(--police-titre);
+    color: var(--rouge);
+  }
+
+  &__titre {
+    font: 700 20px/1.2 var(--police-titre);
+    text-transform: uppercase;
+  }
+
+  &__coups {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  &__essai {
+    font-size: 14px;
+    line-height: 1.3;
+    font-weight: 700;
   }
 }
