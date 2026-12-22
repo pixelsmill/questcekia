@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { FICHES } from '../data/fiches';
 import { Coup } from '../models/echecs.model';
 import { Fiche } from '../models/fiche.model';
@@ -21,6 +21,8 @@ export interface Rencontre {
   index: number;
 }
 
+export type OrdreFiches = 'dernieres' | 'coup';
+
 /** Au-delà, la structure KIA ne dit plus rien de l'ouverture. */
 const DEMI_COUPS_OUVERTURE = 24;
 
@@ -38,6 +40,8 @@ export function estKia(fen: string): boolean {
 export class FichesService {
   /** Toutes les fiches, la dernière en premier. */
   readonly toutes: readonly Fiche[] = [...FICHES].sort((a, b) => b.numero.localeCompare(a.numero));
+  /** Ordre choisi dans la liste, gardé quand on revient d'une fiche. */
+  readonly ordre = signal<OrdreFiches>('dernieres');
   private readonly parPosition = new Map(FICHES.map((f) => [f.position, f]));
 
   pourPosition(fen: string): Fiche | null {

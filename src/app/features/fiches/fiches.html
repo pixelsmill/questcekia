@@ -7,27 +7,48 @@
   </h1>
 </header>
 
-<ul class="fiches">
-  @for (f of fiches; track f.numero) {
-    <li>
-      <a class="fiche" [routerLink]="['/fiches', f.numero]">
-        <app-echiquier
-          class="fiche__plateau"
-          aria-hidden="true"
-          inert
-          [fen]="f.fen"
-          [interactif]="false"
-          [coordonnees]="false"
-        />
-        <span class="fiche__texte">
-          <span class="fiche__numero">{{ f.numero }}</span>
-          <span class="fiche__titre">{{ f.titre }}</span>
-          <span class="fiche__coups">{{ f.ligne }}</span>
-          @if (f.essai) {
-            <span class="fiche__essai">Fiche d'essai</span>
-          }
-        </span>
-      </a>
-    </li>
+<div class="ordre" role="group" aria-label="Ordre des fiches">
+  @for (o of ordres; track o.id) {
+    <button
+      type="button"
+      class="ordre__choix"
+      [class.ordre__choix--actif]="o.id === ordre()"
+      [attr.aria-pressed]="o.id === ordre()"
+      (click)="ordre.set(o.id)"
+    >
+      {{ o.libelle }}
+    </button>
   }
-</ul>
+</div>
+
+<div class="groupes">
+  @for (g of groupes(); track g.coup) {
+    @if (g.titre) {
+      <h2 class="groupes__titre">{{ g.titre }}</h2>
+    }
+    <ul class="fiches">
+      @for (f of g.fiches; track f.numero) {
+        <li>
+          <a class="fiche" [routerLink]="['/fiches', f.numero]">
+            <app-echiquier
+              class="fiche__plateau"
+              aria-hidden="true"
+              inert
+              [fen]="f.fen"
+              [interactif]="false"
+              [coordonnees]="false"
+            />
+            <span class="fiche__texte">
+              <span class="fiche__numero">{{ f.numero }}</span>
+              <span class="fiche__titre">{{ f.titre }}</span>
+              <span class="fiche__coups">{{ f.ligne }}</span>
+              @if (f.essai) {
+                <span class="fiche__essai">Fiche d'essai</span>
+              }
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</div>

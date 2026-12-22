@@ -23,6 +23,22 @@ describe('FichesComponent', () => {
     );
   });
 
+  it('range les fiches coup par coup, la plus récente en haut de chaque coup', async () => {
+    await TestBed.configureTestingModule({
+      imports: [FichesComponent],
+      providers: [provideRouter([])],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(FichesComponent);
+    await fixture.whenStable();
+    const element = fixture.nativeElement as HTMLElement;
+    element.querySelectorAll<HTMLButtonElement>('.ordre__choix')[1].click();
+    await fixture.whenStable();
+    const textes = (s: string) =>
+      [...element.querySelectorAll(s)].map((e) => e.textContent?.trim());
+    expect(textes('h2')).toEqual(['2e coup', '3e coup', '4e coup', '5e coup', '7e coup']);
+    expect(textes('.fiche__numero')).toEqual(['04', '03', '07', '05', '10', '09', '08', '06']);
+  });
+
   it.each(FICHES)('fiche $numero : ses coups mènent à sa position', (fiche) => {
     const chess = new Chess();
     for (const san of fiche.coups.split(' ')) chess.move(san);

@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { FichesService } from '../../services/fiches.service';
+import { FichesService, OrdreFiches } from '../../services/fiches.service';
 import { ligneEnFrancais } from '../../services/notation';
 import { EchiquierComponent } from '../../shared/echiquier/echiquier';
 
@@ -12,9 +12,29 @@ import { EchiquierComponent } from '../../shared/echiquier/echiquier';
   styleUrl: './fiches.scss',
 })
 export class FichesComponent {
-  readonly fiches = inject(FichesService).toutes.map((f) => ({
+  private readonly service = inject(FichesService);
+  readonly ordre = this.service.ordre;
+  readonly ordres: { id: OrdreFiches; libelle: string }[] = [
+    { id: 'dernieres', libelle: 'Les dernières' },
+    { id: 'coup', libelle: 'Coup par coup' },
+  ];
+
+  readonly fiches = this.service.toutes.map((f) => ({
     ...f,
     fen: `${f.position} 0 1`,
     ligne: ligneEnFrancais(f.coups),
+    /** Numéro du dernier coup joué : 4 après « 4.O-O » comme après « 4…Cc6 ». */
+    coup: Math.ceil(f.coups.split(' ').length / 2),
   }));
+
+  /** Un seul groupe sans titre, ou un groupe par coup ; la plus récente en haut de chacun. */
+  readonly groupes = computed(() => {
+    if (this.ordre() === 'dernieres') return [{ coup: 0, titre: '', fiches: this.fiches }];
+    const coups = [...new Set(this.fiches.map((f) => f.coup))].sort((a, b) => a - b);
+    return coups.map((coup) => ({
+      coup,
+      titre: coup === 1 ? '1er coup' : `${coup}e coup`,
+      fiches: this.fiches.filter((f) => f.coup === coup),
+    }));
+  });
 }

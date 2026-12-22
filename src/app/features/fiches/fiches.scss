@@ -36,9 +36,41 @@
   }
 }
 
+.ordre {
+  height: 50px;
+  margin: 12px var(--marge) 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 3px solid var(--encre);
+
+  &__choix {
+    padding: 0;
+    border: none;
+    background: none;
+    font: 700 18px var(--police-titre);
+    cursor: pointer;
+
+    &--actif {
+      background: var(--encre);
+      color: var(--creme);
+    }
+  }
+}
+
+.groupes {
+  padding: 20px var(--marge) 12px;
+
+  &__titre {
+    margin: 8px 0 10px;
+    font-size: 34px;
+    line-height: 1.1;
+    color: var(--rouge);
+  }
+}
+
 .fiches {
   margin: 0;
-  padding: 20px var(--marge) 12px;
+  padding: 0;
   list-style: none;
 }
 

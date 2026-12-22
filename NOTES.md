@@ -109,7 +109,9 @@ picto téléphone en haut à droite de l'accueil).
 - Les fiches sont dans le code (`src/app/data/fiches.ts`), pas en base. Les 8 actuelles sont des essais.
 - La liste suit la maquette `SovFiches`, la dernière en premier. Une fiche s'ouvre dans l'Explorer (`/fiches/07`),
   ses coups déjà joués et son texte ouvert. L'accueil affiche le vrai nombre de fiches.
-- Pas repris de la maquette pour l'instant : les favoris et le tri « Coup par coup ».
+- Deux ordres : « Les dernières » (la plus récente en haut) et « Coup par coup » (regroupées par numéro du dernier coup
+  joué, la plus récente en haut de chaque coup).
+- Pas repris de la maquette pour l'instant : les favoris.
 
 ## Décisions de design et idées écartées (conversations du 04 au 22/12/2026)
 
