@@ -23,7 +23,7 @@ cd functions && npm install && npm run build   # Cloud Functions
 
 ## Ce qu'il y a
 
-- `src/app/features/` : Accueil, Explorer (échiquier jouable, coups précédent/suivant), Fiches et Mes parties (vides).
+- `src/app/features/` : Accueil, Explorer (échiquier jouable, coups précédent/suivant), Fiches (la liste), Mes parties.
 - `src/app/shared/echiquier/` : l'échiquier (chess.js), porté de chess-outpost, avec des flèches (`fleches`).
 - `src/app/services/` : outils d'échecs et PGN, navigation coup par coup, appel à Claude.
 - `functions/` : `resumerFiche`, qui transforme ce que Paul a raconté en brouillon de fiche avec Claude (Haiku,
@@ -40,6 +40,13 @@ cd functions && npm install && npm run build   # Cloud Functions
 5. Déployer quand c'est prêt : `npm run build` puis `firebase deploy`.
 
 Modèle Claude réglable par le paramètre `MODELE_CLAUDE` des fonctions (par défaut `claude-haiku-5-5`).
+
+## Livraison automatique du site
+
+Chaque mise à jour de `main` lance `.github/workflows/livrer.yml` : tests, build, puis Firebase Hosting.
+Il faut le secret GitHub `FIREBASE_SERVICE_ACCOUNT_QUESTCEKIA` : la clé JSON d'un compte de service avec les rôles
+Firebase Hosting Admin, API Keys Viewer et Service Usage Consumer. Jamais dans le dépôt.
+Les fonctions et les règles Firestore se livrent toujours depuis un PC, avec `firebase deploy`.
 
 ## Lots suivants (notés, pas faits)
 
