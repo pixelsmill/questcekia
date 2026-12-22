@@ -91,7 +91,9 @@
 }
 
 .plateau {
-  padding: 0 var(--marge);
+  /* Un peu de fond sous les lettres, sans décaler la suite. */
+  margin-bottom: -8px;
+  padding: 0 var(--marge) 8px;
 }
 
 /* L'en-tête et l'échiquier restent visibles : les coups, les flèches et la fiche glissent dessous.
