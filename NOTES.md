@@ -72,12 +72,107 @@ picto téléphone en haut à droite de l'accueil).
 - Les fonctions et les règles Firestore se livrent toujours depuis le PC, avec `firebase deploy`.
 - Les décisions s'écrivent ici : les conversations avec Claude ne passent pas d'un appareil à l'autre.
 
+## Où on en est (repris des conversations sur le PC, 22/12/2026)
+
+**En service chez Firebase** (projet `questcekia`, vérifié le 22/12)
+
+- Fonctions, en Europe (`europe-west1`), livrées le 21/12, code inchangé depuis : `enregistrerPartie`, `retirerPartie`,
+  `resumerFiche`.
+- Règles Firestore, livrées le 21/12, inchangées depuis : `passages/` se lit sans compte ; `parties/`, `cles/` et `usage/`
+  sont fermés. Personne n'écrit depuis l'appli, tout passe par les fonctions.
+- La clé Anthropic est rangée en secret Firebase. `resumerFiche` est en service, mais aucun écran ne l'appelle encore et
+  elle n'a pas été essayée en vrai : il lui faut une clé d'accès `paul` ou `admin`.
+- Livrer les fonctions depuis le PC : mettre `FUNCTIONS_DISCOVERY_TIMEOUT=60`, sinon la commande abandonne au chargement.
+
+**En cours : à essayer sur de vrais téléphones** (rien n'a pu l'être depuis le PC)
+
+- Android : installer l'appli, partager une partie depuis Lichess (lien et PGN brut), choisir « KIA ? ».
+- iPhone : le bouton « Coller ma partie », puis créer le raccourci. La recette n'a jamais été essayée.
+- Donner le bon code du club à l'écran : il n'a été essayé que par un script.
+
+**Ensuite** (l'ordre n'est pas décidé)
+
+- La voix et les vrais textes de Paul, à la place des 8 fiches d'essai.
+- Retirer les 27 parties d'essai (`origine: "dev"`) avant d'ouvrir au club.
+- L'export en étude Lichess, les écrans de Paul, les idées de la boucle.
+
+**Consignes pour Claude**
+
+- Quand Hubert dit qu'un écran « ne va pas », ou qu'un élément doit y trouver sa place : proposer 2 ou 3 pistes courtes et
+  attendre son choix. Une retouche précise qu'il dicte (couleur, mot, transparence) se fait tout de suite.
+- `maquettes/` est la référence du design : on la lit, on ne la modifie pas.
+- `.claude/` reste sur le PC (hors git). Il ne contient que le lancement local : `npx ng serve --port 4300`.
+
 ## L'onglet Fiches (22/12/2026)
 
 - Les fiches sont dans le code (`src/app/data/fiches.ts`), pas en base. Les 8 actuelles sont des essais.
 - La liste suit la maquette `SovFiches`, la dernière en premier. Une fiche s'ouvre dans l'Explorer (`/fiches/07`),
   ses coups déjà joués et son texte ouvert. L'accueil affiche le vrai nombre de fiches.
 - Pas repris de la maquette pour l'instant : les favoris et le tri « Coup par coup ».
+
+## Décisions de design et idées écartées (conversations du 04 au 22/12/2026)
+
+**Décidé**
+
+- Style « école soviétique », très lisible. Essayés puis laissés de côté : 1967, Levant, combat, satirique, stéphanois,
+  Gaston, Queen's Gambit. Leurs maquettes sont gardées.
+- Arrondis réservés à ce qui se touche. Les titres restent à angles droits.
+- Sur l'accueil, l'exploration est l'accès principal, devant la vidéo, les fiches et le partage.
+- « Tu vas faire quoi ? » quand c'est aux Blancs, « Réponse des Noirs » quand c'est aux Noirs.
+- L'échiquier, le titre et la ligne des coups restent en place ; seul ce qui est dessous défile (10/12). Pas encore fait
+  dans l'appli.
+- Au-delà de 99 fiches, « fiches KIA » passe sur deux lignes, plus à droite, le bas de « KIA » aligné sur le nombre.
+- Trois publics : le joueur qui débute, le joueur confirmé qui partage ses parties, et Paul. Hubert est l'admin.
+- L'accueil ne parle pas du « club » (08/12) : l'appli n'est pas forcément réservée à un club.
+- Accès simple, par secret partagé, comme dans « On chante quoi ? ». Aujourd'hui : le code du club, pour partager.
+- En exploration, la puce sur un coup donne le nombre de fois où il a été joué. Flèches rouges pour les Blancs, un peu
+  transparentes. Arriver sur Explorer par le menu repart du premier coup et efface l'historique.
+- Une partie s'ouvre sur son premier coup, sans sauter à la première fiche. La croix la ferme ; la flèche gauche veut
+  toujours dire « revenir ».
+
+**Écarté, et pourquoi**
+
+- Les signes « ! » et « ? » : on y lirait la machine, pas Paul. Les émoticônes : trop floues. Le tampon « Mouais » : le titre de la fiche suffit. Seul « Hors sujet » garde un tampon.
+- L'avis du moteur dans les fiches : retiré des maquettes.
+- Le quiz à valider en deux temps : trop compliqué. Jouer le coup, c'est répondre.
+- Le fond noir pour les écrans de Paul : « vraiment moche ».
+- Les dernières fiches et les parties du club sur l'accueil : un bouton suffit.
+- Le lecteur d'études dans l'Explorer : on part des parties en base.
+- Chess.com, la coupe au 12e ou au 25e coup, la colonne « parent », l'import d'étude : voir plus haut.
+
+## Stockfish et Claude : ce qui existe, ce qui manque (22/12/2026)
+
+Hubert prévoit d'utiliser les deux bientôt. Autres dépôts publics à lire au besoin, sans les modifier :
+[chess-outpost](https://github.com/pixelsmill/chess-outpost) et [ilovecards](https://github.com/pixelsmill/ilovecards).
+
+**Stockfish : pas intégré.** Rien ici, et rien non plus dans chess-outpost : son `position-evaluator.service.ts` est un
+calcul maison (matériel, espace, activité, roi, pions) qui ne cherche pas de coups. Il ne remplace pas un moteur.
+
+- **Pourquoi** (proposé, pas décidé ; le 21/12 : « on laisse comme ça pour l'instant ») :
+  - soit un bouton « Ça tient ? » après un essai, avec une réponse en mots plutôt qu'une note ;
+  - soit la largeur des flèches : la puce dirait ce que les gens jouent, la flèche ce que ça vaut. Aujourd'hui, la largeur
+    dit seulement que le coup est fréquent.
+- **Piste 1, à essayer d'abord (proposée)** : les évaluations toutes faites de Lichess,
+  `https://lichess.org/api/cloud-eval?fen=…&multiPv=3`. Rien à installer, lisible depuis le navigateur. Essai sur 7 de
+  nos parties : 7 positions connues sur 7 après 5 coups, 6 après 7 coups, 2 après 9 coups, aucune après 12. Une position
+  inconnue répond 404.
+- **Piste 2, en complément (proposée)** : le paquet npm `stockfish` (19.0.2), version `lite-single` : 1,8 Mo, tourne dans le
+  téléphone sans réglage du serveur. À charger dans un Web Worker, au premier appui seulement. Licence GPL 3 : à décider
+  avant de l'ajouter, car ce dépôt est public mais n'a pas encore de licence.
+- Pour ne pas refaire Lichess (proposé) : ni barre d'évaluation, ni note en chiffres.
+
+**Claude : déjà branché, pas encore utilisé.**
+
+- Modèle : Haiku (`claude-haiku-5-5`), réglé par `MODELE_CLAUDE` dans `functions/.env`. ilovecards utilise un Haiku plus
+  ancien : ne pas recopier son nom de modèle.
+- Serveur : `functions/src/index.ts` (`resumerFiche`), repris d'ilovecards : accès refusé sans clé, 30 appels par jour au
+  plus, réponse en flux. Appli : `src/app/services/claude.service.ts`, qu'aucun écran n'appelle.
+- Encore utile dans ilovecards : `src/app/api/generate/route.ts` reçoit une carte JSON par ligne, affichée dès qu'elle
+  arrive. Pratique si un récit de Paul donne plusieurs fiches.
+- Il manque, sauf erreur : une clé d'accès `paul` ou `admin`, l'écran de Paul, et la transcription de sa voix. Claude ne lit pas
+  l'audio, il lui faut du texte.
+- Partage des rôles (proposé) : Claude range ce que Paul raconte et ne juge jamais un coup. Chaque coup cité est vérifié
+  par le programme.
 
 ## Les deux grandes flèches (Hubert, 21/12/2026)
 
