@@ -1,7 +1,7 @@
 <app-bandeau class="bandeau">
   @if (nav.partie(); as partie) {
     @if (nav.detour() === null) {
-      <!-- Toujours visible : sur une fiche, les infos entre les flèches laissent la place. -->
+      <!-- Le seul endroit qui dit quelle partie on lit. -->
       <p class="rappel">
         <strong>{{ partie.adversaire }}</strong>
         <span>{{ partie.date }} · {{ partie.resultat }}</span>
@@ -63,19 +63,6 @@
   </ol>
 </div>
 
-<!-- Écrit sur le fond, entre les flèches : ce n'est pas un bouton. -->
-<ng-template #infos>
-  <p class="navigation__infos">
-    @if (suitPartie()) {
-      <strong>Contre {{ nav.partie()?.adversaire }}</strong>
-      <span>{{ nav.partie()?.infos }}</span>
-    } @else {
-      <strong>Tu essaies</strong>
-      <span>depuis le coup {{ coupDepart() }}</span>
-    }
-  </p>
-</ng-template>
-
 <!-- Toujours là, fiche ou pas : les flèches ne changent jamais de place. -->
 <div class="navigation">
   <button
@@ -88,7 +75,7 @@
     <tabler-icon icon="arrow-left" [size]="32" [stroke]="3.2" />
   </button>
   @if (auDepart() && !ficheOuverte()) {
-    <ng-container [ngTemplateOutlet]="infos" />
+    <!-- Place libre : le rappel de la partie est dans le bandeau. -->
   } @else if (fiche(); as f) {
     @if (nav.partie() && !auDepart()) {
       <h2 class="navigation__centre">
@@ -106,9 +93,13 @@
         <tabler-icon [icon]="ficheOuverte() ? 'x' : 'hand-click'" [size]="32" [stroke]="2.4" />
       </button>
     }
-  } @else if (nav.partie()) {
-    <ng-container [ngTemplateOutlet]="infos" />
-  } @else {
+  } @else if (nav.detour() !== null) {
+    <!-- Écrit sur le fond : ce n'est pas un bouton. -->
+    <p class="navigation__infos">
+      <strong>Tu essaies</strong>
+      <span>depuis le coup {{ coupDepart() }}</span>
+    </p>
+  } @else if (!nav.partie()) {
     <h2 class="navigation__centre" [class.navigation__centre--noirs]="!traitAuxBlancs()">
       {{ question() }}
     </h2>

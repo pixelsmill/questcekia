@@ -10,8 +10,6 @@ export interface PartieOuverte {
   adversaire: string;
   /** « 20 déc. ». */
   date: string;
-  /** « 20 déc. · gagnée 1-0 ». */
-  infos: string;
   orientation: Orientation;
 }
 

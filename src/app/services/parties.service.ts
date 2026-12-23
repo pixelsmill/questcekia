@@ -2,7 +2,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { Couleur } from '../models/echecs.model';
 import { EnBase, Partie, PartieRecue } from '../models/partie.model';
 import { GameNavigationService } from './game-navigation.service';
-import { dateCourte, issue } from './partie-texte';
+import { dateCourte } from './partie-texte';
 import { clePosition } from './position';
 
 const CLE_PARTIES = 'kia.parties';
@@ -64,7 +64,6 @@ export class PartiesService {
       resultat: partie.resultat,
       adversaire: partie.camp === 'w' ? partie.noirs : partie.blancs,
       date: dateCourte(partie.date),
-      infos: `${dateCourte(partie.date)} · ${issue(partie)}`,
       orientation: partie.camp === 'w' ? 'white' : 'black',
     });
   }

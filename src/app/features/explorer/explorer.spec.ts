@@ -194,9 +194,7 @@ describe('ExplorerComponent', () => {
       await clic(suivant);
       expect(element.querySelector('.coups__coup--actif')?.textContent).toContain('5.d3');
       expect(element.querySelector('.fiche, .navigation__centre, .joues')).toBeNull();
-      expect(infos()).toContain('Contre Lou');
-      expect(infos()).toContain('15 déc.');
-      expect(infos()).toContain('gagnée 1-0');
+      expect(infos()).toBeUndefined();
 
       await clic(precedent);
       expect(element.querySelector('.fiche__titre')).not.toBeNull();
@@ -211,13 +209,12 @@ describe('ExplorerComponent', () => {
       expect(boutons.map((b) => b.textContent?.trim().slice(0, 3))).toEqual(['#01', '#07', '#09']);
       const titres = [...element.querySelectorAll('.passage--depart h2')];
       expect(titres.map((t) => t.textContent)).toEqual(['Départ', '4e coup', '5e coup']);
-      expect(infos()).toContain('Contre Lou');
 
-      // La fiche du départ s'ouvre sur place, et se referme sur les infos de la partie.
+      // La fiche du départ s'ouvre sur place, et se referme sur la liste.
       await clic('.passage--depart button');
       expect(element.querySelector('.fiche__titre')?.textContent).toBe('Par quoi commencer ?');
       await clic('.navigation__centre--fiche');
-      expect(infos()).toContain('Contre Lou');
+      expect(element.querySelectorAll('.passage--depart button').length).toBe(3);
 
       element.querySelectorAll<HTMLElement>('.passage--depart button')[1].click();
       await fixture.whenStable();
@@ -232,7 +229,6 @@ describe('ExplorerComponent', () => {
         resultat: '1-0',
         adversaire: 'Lou',
         date: '',
-        infos: '',
         orientation: 'white',
       });
       await fixture.whenStable();

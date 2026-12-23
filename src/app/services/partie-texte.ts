@@ -11,9 +11,3 @@ export function dateCourte(date: string): string {
 export function estPerdue({ resultat, camp }: Pick<Partie, 'resultat' | 'camp'>): boolean {
   return resultat === (camp === 'w' ? '0-1' : '1-0');
 }
-
-/** « gagnée 1-0 », « perdue 0-1 » ou « nulle », du point de vue du joueur. */
-export function issue(partie: Pick<Partie, 'resultat' | 'camp'>): string {
-  if (partie.resultat === '½') return 'nulle';
-  return `${estPerdue(partie) ? 'perdue' : 'gagnée'} ${partie.resultat}`;
-}

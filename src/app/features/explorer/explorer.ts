@@ -10,7 +10,6 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { NgTemplateOutlet } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router, RouterLink } from '@angular/router';
 import { TablerIconComponent } from '@tabler/icons-angular';
@@ -37,13 +36,7 @@ export interface CoupAffiche {
 @Component({
   selector: 'app-explorer',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    NgTemplateOutlet,
-    BandeauComponent,
-    RouterLink,
-    TablerIconComponent,
-    EchiquierComponent,
-  ],
+  imports: [BandeauComponent, RouterLink, TablerIconComponent, EchiquierComponent],
   templateUrl: './explorer.html',
   styleUrl: './explorer.scss',
   host: { '(document:keydown)': 'onTouche($event)' },
@@ -98,7 +91,7 @@ export class ExplorerComponent {
   readonly fiche = computed(() => this.fiches.pourPosition(this.nav.position()));
   /** Une fiche s'ouvre sur demande, et se referme quand on change de position. */
   readonly ficheOuverte = linkedSignal({ source: this.nav.position, computation: () => false });
-  /** Dans une partie, la fiche s'ouvre d'elle-même, sauf au départ : elle cacherait les infos de la partie. */
+  /** Dans une partie, la fiche s'ouvre d'elle-même, sauf au départ : elle cacherait la liste des fiches. */
   readonly ficheVisible = computed(
     () => !!this.fiche() && ((!!this.nav.partie() && !this.auDepart()) || this.ficheOuverte()),
   );

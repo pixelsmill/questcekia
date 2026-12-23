@@ -60,8 +60,8 @@ apparaît ou disparaît (partie ouverte, fiches à lire, messages) va en dessous
 Le logo « Qu'est-ce KIA ? » est en haut de chaque page, sauf l'accueil, qui l'a déjà en grand. Il remplace le haut noir
 (partie) et le haut rouge (détour), et le cadenas « Toi et Paul ». À droite, un seul bouton : la croix ferme la partie,
 « Ma partie » termine l'essai, « Les fiches » ramène à la liste. L'adversaire, la date et le résultat sont
-rappelés en petit à gauche de la croix, car une fiche prend souvent la place entre les flèches. Sans fiche, ils s'y
-écrivent en grand, sur le fond : ce n'est pas un bouton.
+écrits en petit à gauche de la croix, et seulement là. L'espace entre les flèches reste libre quand il n'y a pas de fiche :
+Hubert lui trouvera un usage.
 
 Au départ d'une partie, avant le premier coup, les fiches qu'elle croise sont proposées sous les flèches, coup par
 coup, ou un mot dit qu'il n'y en a pas. La fiche 01, sur la position de départ, est toujours en haut. Elle ne s'ouvre pas

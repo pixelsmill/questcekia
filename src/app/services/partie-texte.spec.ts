@@ -1,10 +1,10 @@
-import { dateCourte, issue } from './partie-texte';
+import { dateCourte, estPerdue } from './partie-texte';
 
 describe('partie en clair', () => {
-  it("dit l'issue du point de vue du joueur", () => {
-    expect(issue({ resultat: '1-0', camp: 'w' })).toBe('gagnée 1-0');
-    expect(issue({ resultat: '1-0', camp: 'b' })).toBe('perdue 1-0');
-    expect(issue({ resultat: '½', camp: 'w' })).toBe('nulle');
+  it('dit si la partie est perdue, du point de vue du joueur', () => {
+    expect(estPerdue({ resultat: '1-0', camp: 'w' })).toBe(false);
+    expect(estPerdue({ resultat: '1-0', camp: 'b' })).toBe(true);
+    expect(estPerdue({ resultat: '½', camp: 'w' })).toBe(false);
   });
 
   it("ajoute l'année si ce n'est pas celle en cours", () => {
