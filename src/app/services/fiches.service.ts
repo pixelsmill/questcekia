@@ -41,7 +41,7 @@ export class FichesService {
   /** Toutes les fiches, la dernière en premier. */
   readonly toutes: readonly Fiche[] = [...FICHES].sort((a, b) => b.numero.localeCompare(a.numero));
   /** Ordre choisi dans la liste, gardé quand on revient d'une fiche. */
-  readonly ordre = signal<OrdreFiches>('dernieres');
+  readonly ordre = signal<OrdreFiches>('coup');
   private readonly parPosition = new Map(FICHES.map((f) => [f.position, f]));
 
   pourPosition(fen: string): Fiche | null {

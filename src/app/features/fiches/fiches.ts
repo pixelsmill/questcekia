@@ -16,8 +16,8 @@ export class FichesComponent {
   private readonly service = inject(FichesService);
   readonly ordre = this.service.ordre;
   readonly ordres: { id: OrdreFiches; libelle: string }[] = [
-    { id: 'dernieres', libelle: 'Les dernières' },
     { id: 'coup', libelle: 'Coup par coup' },
+    { id: 'dernieres', libelle: 'Les dernières' },
   ];
 
   readonly fiches = this.service.toutes.map((f) => ({

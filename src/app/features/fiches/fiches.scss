@@ -2,9 +2,16 @@
   display: block;
 }
 
+/* Le rouge remonte derrière le bandeau : sa pente passe juste sous le logo. */
+.bandeau {
+  position: relative;
+  z-index: 1;
+}
+
 .entete {
   position: relative;
   height: 188px;
+  margin-top: -40px;
   padding: 0 var(--marge) 22px;
   display: flex;
   align-items: flex-end;
