@@ -206,7 +206,8 @@ les fiches à lire. » Partie partagée → fiches à lire → arbre du club →
 **Fait le 21/12**
 
 - « Partager une partie » alimente la base (`enregistrerPartie`) : seul l'identifiant Lichess part, le serveur relit la
-  partie. Elle ne compte qu'une fois. Croix = retirée aussi de la base (`retirerPartie`, jeton donné à celui qui partage).
+  partie. Elle ne compte qu'une fois. Poubelle = retirée aussi de la base (`retirerPartie`, jeton donné à celui qui
+  partage). La croix, elle, ne fait que fermer une partie ouverte (22/12).
 - Il faut le code du club, demandé une fois (`cles/{code}`, rôle `club`). Copie dans `code-du-club.local`, hors git.
 - Seules les parties de KIA, ou qui croisent une fiche, rejoignent l'arbre.
 - Toutes les fiches croisées sont proposées, dans l'ordre de la partie.

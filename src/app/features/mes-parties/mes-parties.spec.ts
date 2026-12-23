@@ -1,6 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
-import { provideTablerIcons, IconLockFilled, IconUpload, IconX } from '@tabler/icons-angular';
+import {
+  provideTablerIcons,
+  IconLockFilled,
+  IconTrash,
+  IconUpload,
+  IconX,
+} from '@tabler/icons-angular';
 import { vi } from 'vitest';
 import { PartieRecue } from '../../models/partie.model';
 import { ChessService } from '../../services/chess.service';
@@ -50,7 +56,7 @@ describe('MesPartiesComponent', () => {
     await TestBed.configureTestingModule({
       imports: [MesPartiesComponent],
       providers: [
-        provideTablerIcons({ IconLockFilled, IconUpload, IconX }),
+        provideTablerIcons({ IconLockFilled, IconTrash, IconUpload, IconX }),
         { provide: LichessService, useValue: { lirePartie } },
         { provide: PartageService, useValue: { enregistrer, retirer, aUnCode: () => aUnCode } },
         { provide: Router, useValue: { navigateByUrl } },

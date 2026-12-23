@@ -11,6 +11,7 @@ import {
   IconHandClick,
   IconLockFilled,
   IconPlayerPlayFilled,
+  IconTrash,
   IconUpload,
   IconX,
 } from '@tabler/icons-angular';
@@ -31,6 +32,7 @@ export const appConfig: ApplicationConfig = {
       IconHandClick,
       IconLockFilled,
       IconPlayerPlayFilled,
+      IconTrash,
       IconUpload,
       IconX,
     }),
