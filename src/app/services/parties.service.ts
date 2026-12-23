@@ -63,6 +63,7 @@ export class PartiesService {
       id: partie.id,
       resultat: partie.resultat,
       adversaire: partie.camp === 'w' ? partie.noirs : partie.blancs,
+      date: dateCourte(partie.date),
       infos: `${dateCourte(partie.date)} · ${issue(partie)}`,
       orientation: partie.camp === 'w' ? 'white' : 'black',
     });

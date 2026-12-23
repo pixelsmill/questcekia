@@ -184,6 +184,9 @@ describe('ExplorerComponent', () => {
         'Fermer la partie',
       );
       expect(infos()).toBeUndefined();
+      const rappel = element.querySelector('app-bandeau .rappel')?.textContent;
+      expect(rappel).toContain('Lou');
+      expect(rappel).toContain('15 déc. · 1-0');
       expect(element.querySelector('.fiche__titre')).not.toBeNull();
       expect(element.querySelector('.navigation__centre--fiche, .joues, .consigne')).toBeNull();
       expect(element.querySelector('.passage__bouton')?.textContent).toContain('5.d3');
@@ -228,6 +231,7 @@ describe('ExplorerComponent', () => {
         id: 'b',
         resultat: '1-0',
         adversaire: 'Lou',
+        date: '',
         infos: '',
         orientation: 'white',
       });

@@ -1,6 +1,11 @@
 <app-bandeau class="bandeau">
-  @if (nav.partie()) {
+  @if (nav.partie(); as partie) {
     @if (nav.detour() === null) {
+      <!-- Toujours visible : sur une fiche, les infos entre les flèches laissent la place. -->
+      <p class="rappel">
+        <strong>{{ partie.adversaire }}</strong>
+        <span>{{ partie.date }} · {{ partie.resultat }}</span>
+      </p>
       <a
         class="bouton-retour bouton-retour--icone"
         routerLink="/mes-parties"
