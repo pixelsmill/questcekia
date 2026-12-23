@@ -1,7 +1,11 @@
 <app-bandeau class="bandeau">
   @if (nav.partie()) {
     @if (nav.detour() === null) {
-      <a class="fermer" routerLink="/mes-parties" aria-label="Fermer la partie">
+      <a
+        class="bouton-retour bouton-retour--icone"
+        routerLink="/mes-parties"
+        aria-label="Fermer la partie"
+      >
         <tabler-icon icon="x" [size]="26" [stroke]="3.2" />
       </a>
     } @else {
@@ -189,6 +193,28 @@
       }}
     </p>
   }
+}
+
+@if (auDepart()) {
+  <section class="passage passage--depart">
+    @if (fichesPartie().length) {
+      <h2 class="passage__titre">
+        {{ fichesPartie().length > 1 ? 'Les fiches de ta partie' : 'La fiche de ta partie' }}
+      </h2>
+      @for (c of fichesPartie(); track c.fiche.numero) {
+        <button type="button" class="passage__bouton" (click)="nav.allerAuCoup(c.index)">
+          <span
+            ><span class="passage__numero">#{{ c.fiche.numero }}</span> {{ c.fiche.titre }}</span
+          >
+          <tabler-icon icon="arrow-right" [size]="22" [stroke]="3" />
+        </button>
+      }
+    } @else {
+      <p class="passage__vide">
+        Aucune fiche ne correspond aux positions de cette partie pour l'instant.
+      </p>
+    }
+  </section>
 }
 
 @if (!ficheVisible() && !suitPartie() && (!nav.partie() || coupsAffiches().length)) {

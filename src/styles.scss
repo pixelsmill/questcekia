@@ -108,6 +108,12 @@ h3 {
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
+
+  &--icone {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
 }
 
 .visuellement-cache {

@@ -200,6 +200,32 @@ describe('ExplorerComponent', () => {
       expect(element.querySelector('.fiche__titre')).not.toBeNull();
     });
 
+    it('propose au départ les fiches de la partie, et y mène', async () => {
+      const nav = TestBed.inject(GameNavigationService);
+      expect(element.querySelector('.passage--depart')).toBeNull();
+      nav.allerAuDebut();
+      await fixture.whenStable();
+      const boutons = [...element.querySelectorAll('.passage--depart button')];
+      expect(boutons.map((b) => b.textContent?.trim().slice(0, 3))).toEqual(['#07', '#09']);
+
+      await clic('.passage--depart button');
+      expect(nav.index()).toBe(7);
+      expect(element.querySelector('.fiche__titre')?.textContent).toBe('Ne donne pas ton adresse');
+    });
+
+    it("dit au départ qu'aucune fiche ne correspond", async () => {
+      const nav = TestBed.inject(GameNavigationService);
+      nav.ouvrirPartie(nav.coups().slice(0, 3), -1, {
+        id: 'b',
+        resultat: '1-0',
+        adversaire: 'Lou',
+        infos: '',
+        orientation: 'white',
+      });
+      await fixture.whenStable();
+      expect(element.querySelector('.passage--depart')?.textContent).toContain('Aucune fiche');
+    });
+
     it('part explorer quand on joue autre chose, et revient d’un geste', async () => {
       await clic('button[data-case="d2"]');
       await clic('button[data-case="d4"]');

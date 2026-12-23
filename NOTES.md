@@ -62,6 +62,9 @@ Le logo « Qu'est-ce KIA ? » est en haut de chaque page, sauf l'accueil, qui l'
 « Ma partie » termine l'essai, « Les fiches » ramène à la liste. Sans fiche, les infos de la partie (adversaire, date,
 issue) s'écrivent entre les deux flèches, sur le fond : ce n'est pas un bouton.
 
+Au départ d'une partie, avant le premier coup, les fiches qu'elle croise sont proposées sous les flèches, ou un mot dit
+qu'il n'y en a pas.
+
 ## Partager depuis l'appli Lichess (22/12/2026)
 
 L'appli installée apparaît dans le menu de partage d'Android (`share_target` du manifeste). Lichess y envoie le lien

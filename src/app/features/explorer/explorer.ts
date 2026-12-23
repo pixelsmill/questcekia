@@ -108,6 +108,11 @@ export class ExplorerComponent {
 
   /** On suit sa partie : ni exploration libre, ni détour. */
   readonly suitPartie = computed(() => !!this.nav.partie() && this.nav.detour() === null);
+  /** Au début de sa partie, avant le premier coup : on propose les fiches qu'elle croise. */
+  readonly auDepart = computed(() => this.suitPartie() && this.nav.index() === -1);
+  readonly fichesPartie = computed(() =>
+    this.auDepart() ? this.fiches.croisees(this.nav.coups()) : [],
+  );
   /** Arrivé par la liste des fiches : un bouton y ramène. */
   readonly depuisListe = signal(false);
   /** Titre de la page pour les lecteurs d'écran : le bandeau ne montre que le logo. */

@@ -2,16 +2,6 @@
   display: block;
 }
 
-.fermer {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  margin-right: -10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .plateau {
   /* Un peu de fond sous les lettres, sans décaler la suite. */
   margin-bottom: -8px;
@@ -344,5 +334,21 @@
   &__suite {
     display: block;
     font-weight: 400;
+  }
+
+  &__numero {
+    margin-right: 4px;
+    font: 700 18px var(--police-titre);
+  }
+
+  &__vide {
+    margin: 0;
+    font-size: 16px;
+    line-height: 21px;
+  }
+
+  /* Juste sous les flèches. */
+  &--depart {
+    padding-top: 8px;
   }
 }
