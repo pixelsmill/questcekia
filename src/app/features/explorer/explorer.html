@@ -58,6 +58,19 @@
   </ol>
 </div>
 
+<!-- Écrit sur le fond, entre les flèches : ce n'est pas un bouton. -->
+<ng-template #infos>
+  <p class="navigation__infos">
+    @if (suitPartie()) {
+      <strong>Contre {{ nav.partie()?.adversaire }}</strong>
+      <span>{{ nav.partie()?.infos }}</span>
+    } @else {
+      <strong>Tu essaies</strong>
+      <span>depuis le coup {{ coupDepart() }}</span>
+    }
+  </p>
+</ng-template>
+
 <!-- Toujours là, fiche ou pas : les flèches ne changent jamais de place. -->
 <div class="navigation">
   <button
@@ -69,8 +82,10 @@
   >
     <tabler-icon icon="arrow-left" [size]="32" [stroke]="3.2" />
   </button>
-  @if (fiche(); as f) {
-    @if (nav.partie()) {
+  @if (auDepart() && !ficheOuverte()) {
+    <ng-container [ngTemplateOutlet]="infos" />
+  } @else if (fiche(); as f) {
+    @if (nav.partie() && !auDepart()) {
       <h2 class="navigation__centre">
         <span>Fiche<br />#{{ f.numero }}</span>
       </h2>
@@ -86,17 +101,8 @@
         <tabler-icon [icon]="ficheOuverte() ? 'x' : 'hand-click'" [size]="32" [stroke]="2.4" />
       </button>
     }
-  } @else if (nav.partie(); as partie) {
-    <!-- Écrit sur le fond : ce n'est pas un bouton. -->
-    <p class="navigation__infos">
-      @if (suitPartie()) {
-        <strong>Contre {{ partie.adversaire }}</strong>
-        <span>{{ partie.infos }}</span>
-      } @else {
-        <strong>Tu essaies</strong>
-        <span>depuis le coup {{ coupDepart() }}</span>
-      }
-    </p>
+  } @else if (nav.partie()) {
+    <ng-container [ngTemplateOutlet]="infos" />
   } @else {
     <h2 class="navigation__centre" [class.navigation__centre--noirs]="!traitAuxBlancs()">
       {{ question() }}
@@ -175,7 +181,7 @@
               <tabler-icon icon="arrow-right" [size]="22" [stroke]="3" />
             </button>
           }
-        } @else {
+        } @else if (nav.index() >= 0) {
           <h4 class="passage__titre">Pas encore dans tes parties</h4>
           <a class="passage__bouton" routerLink="/mes-parties">
             Partager une partie
@@ -184,7 +190,7 @@
         }
       </section>
     </article>
-  } @else {
+  } @else if (!auDepart()) {
     <p class="consigne">
       {{
         f.contenu
@@ -195,23 +201,23 @@
   }
 }
 
-@if (auDepart()) {
-  <section class="passage passage--depart">
-    @if (fichesPartie().length) {
-      <h2 class="passage__titre">
-        {{ fichesPartie().length > 1 ? 'Les fiches de ta partie' : 'La fiche de ta partie' }}
-      </h2>
-      @for (c of fichesPartie(); track c.fiche.numero) {
-        <button type="button" class="passage__bouton" (click)="nav.allerAuCoup(c.index)">
+@if (auDepart() && !ficheVisible()) {
+  <section class="passage passage--depart" aria-label="Les fiches de ta partie">
+    @for (g of fichesPartie(); track g.titre) {
+      <h2 class="passage__titre">{{ g.titre }}</h2>
+      @for (c of g.fiches; track c.fiche.numero) {
+        <button type="button" class="passage__bouton" (click)="lireFiche(c.index)">
           <span
             ><span class="passage__numero">#{{ c.fiche.numero }}</span> {{ c.fiche.titre }}</span
           >
           <tabler-icon icon="arrow-right" [size]="22" [stroke]="3" />
         </button>
       }
-    } @else {
+    }
+    @if (!croiseUneFiche()) {
       <p class="passage__vide">
-        Aucune fiche ne correspond aux positions de cette partie pour l'instant.
+        Aucune {{ fichesPartie().length ? 'autre ' : '' }}fiche ne correspond aux positions de cette
+        partie pour l'instant.
       </p>
     }
   </section>

@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { Chess } from 'chess.js';
 import { FICHES } from '../../data/fiches';
+import { listeCoups } from '../../services/notation';
 import { clePosition } from '../../services/position';
 import { FichesComponent } from './fiches';
 
@@ -35,13 +36,23 @@ describe('FichesComponent', () => {
     await fixture.whenStable();
     const textes = (s: string) =>
       [...element.querySelectorAll(s)].map((e) => e.textContent?.trim());
-    expect(textes('h2')).toEqual(['2e coup', '3e coup', '4e coup', '5e coup', '7e coup']);
-    expect(textes('.fiche__numero')).toEqual(['04', '03', '07', '05', '10', '09', '08', '06']);
+    expect(textes('h2')).toEqual(['Départ', '2e coup', '3e coup', '4e coup', '5e coup', '7e coup']);
+    expect(textes('.fiche__numero')).toEqual([
+      '01',
+      '04',
+      '03',
+      '07',
+      '05',
+      '10',
+      '09',
+      '08',
+      '06',
+    ]);
   });
 
   it.each(FICHES)('fiche $numero : ses coups mènent à sa position', (fiche) => {
     const chess = new Chess();
-    for (const san of fiche.coups.split(' ')) chess.move(san);
+    for (const san of listeCoups(fiche.coups)) chess.move(san);
     expect(clePosition(chess.fen())).toBe(fiche.position);
   });
 });

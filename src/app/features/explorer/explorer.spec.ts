@@ -75,9 +75,8 @@ describe('ExplorerComponent', () => {
 
   it('attend le premier coup des Blancs', () => {
     expect(element.querySelector('.coups__prochain')?.textContent?.trim()).toBe('1. ?');
-    expect(element.querySelector('.navigation__centre')?.textContent?.trim()).toBe(
-      'Tu vas faire quoi ?',
-    );
+    expect(element.querySelector('.navigation__centre')?.textContent).toContain('#01');
+    expect(element.querySelector('.consigne')?.textContent).toContain('Tu vas faire quoi ?');
   });
 
   it('écrit le coup joué en notation française puis attend les Noirs', async () => {
@@ -206,14 +205,24 @@ describe('ExplorerComponent', () => {
       nav.allerAuDebut();
       await fixture.whenStable();
       const boutons = [...element.querySelectorAll('.passage--depart button')];
-      expect(boutons.map((b) => b.textContent?.trim().slice(0, 3))).toEqual(['#07', '#09']);
+      expect(boutons.map((b) => b.textContent?.trim().slice(0, 3))).toEqual(['#01', '#07', '#09']);
+      const titres = [...element.querySelectorAll('.passage--depart h2')];
+      expect(titres.map((t) => t.textContent)).toEqual(['Départ', '4e coup', '5e coup']);
+      expect(infos()).toContain('Contre Lou');
 
+      // La fiche du départ s'ouvre sur place, et se referme sur les infos de la partie.
       await clic('.passage--depart button');
+      expect(element.querySelector('.fiche__titre')?.textContent).toBe('Par quoi commencer ?');
+      await clic('.navigation__centre--fiche');
+      expect(infos()).toContain('Contre Lou');
+
+      element.querySelectorAll<HTMLElement>('.passage--depart button')[1].click();
+      await fixture.whenStable();
       expect(nav.index()).toBe(7);
       expect(element.querySelector('.fiche__titre')?.textContent).toBe('Ne donne pas ton adresse');
     });
 
-    it("dit au départ qu'aucune fiche ne correspond", async () => {
+    it("dit au départ qu'aucune autre fiche ne correspond", async () => {
       const nav = TestBed.inject(GameNavigationService);
       nav.ouvrirPartie(nav.coups().slice(0, 3), -1, {
         id: 'b',
@@ -223,7 +232,9 @@ describe('ExplorerComponent', () => {
         orientation: 'white',
       });
       await fixture.whenStable();
-      expect(element.querySelector('.passage--depart')?.textContent).toContain('Aucune fiche');
+      expect(element.querySelector('.passage--depart')?.textContent).toContain(
+        'Aucune autre fiche',
+      );
     });
 
     it('part explorer quand on joue autre chose, et revient d’un geste', async () => {

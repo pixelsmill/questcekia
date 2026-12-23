@@ -62,8 +62,9 @@ Le logo « Qu'est-ce KIA ? » est en haut de chaque page, sauf l'accueil, qui l'
 « Ma partie » termine l'essai, « Les fiches » ramène à la liste. Sans fiche, les infos de la partie (adversaire, date,
 issue) s'écrivent entre les deux flèches, sur le fond : ce n'est pas un bouton.
 
-Au départ d'une partie, avant le premier coup, les fiches qu'elle croise sont proposées sous les flèches, ou un mot dit
-qu'il n'y en a pas.
+Au départ d'une partie, avant le premier coup, les fiches qu'elle croise sont proposées sous les flèches, coup par
+coup, ou un mot dit qu'il n'y en a pas. La fiche 01, sur la position de départ, est toujours en haut. Elle ne s'ouvre pas
+d'office et ne compte pas parmi les fiches croisées : toutes les parties l'ont.
 
 ## Partager depuis l'appli Lichess (22/12/2026)
 
@@ -116,7 +117,7 @@ picto téléphone en haut à droite de l'accueil).
 
 ## L'onglet Fiches (22/12/2026)
 
-- Les fiches sont dans le code (`src/app/data/fiches.ts`), pas en base. Les 8 actuelles sont des essais.
+- Les fiches sont dans le code (`src/app/data/fiches.ts`), pas en base. Les 9 actuelles sont des essais.
 - La liste suit la maquette `SovFiches`, la dernière en premier. Une fiche s'ouvre dans l'Explorer (`/fiches/07`),
   ses coups déjà joués et son texte ouvert. L'accueil affiche le vrai nombre de fiches.
 - Deux ordres : « Les dernières » (la plus récente en haut) et « Coup par coup » (regroupées par numéro du dernier coup

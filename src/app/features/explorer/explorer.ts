@@ -10,16 +10,17 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router, RouterLink } from '@angular/router';
 import { TablerIconComponent } from '@tabler/icons-angular';
 import { Chess } from 'chess.js';
-import { Couleur, Coup, Fleche } from '../../models/echecs.model';
+import { Couleur, Coup, FEN_DEPART, Fleche } from '../../models/echecs.model';
 import { Partie } from '../../models/partie.model';
 import { ArbreService } from '../../services/arbre.service';
 import { FichesService } from '../../services/fiches.service';
 import { GameNavigationService } from '../../services/game-navigation.service';
-import { enFrancais } from '../../services/notation';
+import { enFrancais, listeCoups, titreCoup } from '../../services/notation';
 import { PartiesService } from '../../services/parties.service';
 import { BandeauComponent } from '../../shared/bandeau/bandeau';
 import { EchiquierComponent } from '../../shared/echiquier/echiquier';
@@ -36,7 +37,13 @@ export interface CoupAffiche {
 @Component({
   selector: 'app-explorer',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [BandeauComponent, RouterLink, TablerIconComponent, EchiquierComponent],
+  imports: [
+    NgTemplateOutlet,
+    BandeauComponent,
+    RouterLink,
+    TablerIconComponent,
+    EchiquierComponent,
+  ],
   templateUrl: './explorer.html',
   styleUrl: './explorer.scss',
   host: { '(document:keydown)': 'onTouche($event)' },
@@ -71,7 +78,7 @@ export class ExplorerComponent {
   /** Flèches de Paul s'il a une fiche ici, sinon celles des parties, plus épaisses quand plus jouées. */
   readonly fleches = computed<Fleche[]>(() => {
     const fiche = this.fiche();
-    if (fiche?.fleches.length) return fiche.fleches;
+    if (fiche?.fleches.length && (!this.auDepart() || this.ficheVisible())) return fiche.fleches;
     if (this.suitPartie()) {
       const suite = this.nav.suitePartie();
       return suite ? [{ from: suite.from, to: suite.to, color: this.couleur(), opacite: 0.6 }] : [];
@@ -91,9 +98,9 @@ export class ExplorerComponent {
   readonly fiche = computed(() => this.fiches.pourPosition(this.nav.position()));
   /** Une fiche s'ouvre sur demande, et se referme quand on change de position. */
   readonly ficheOuverte = linkedSignal({ source: this.nav.position, computation: () => false });
-  /** Dans une partie, la fiche s'ouvre d'elle-même. */
+  /** Dans une partie, la fiche s'ouvre d'elle-même, sauf au départ : elle cacherait les infos de la partie. */
   readonly ficheVisible = computed(
-    () => !!this.fiche() && (!!this.nav.partie() || this.ficheOuverte()),
+    () => !!this.fiche() && ((!!this.nav.partie() && !this.auDepart()) || this.ficheOuverte()),
   );
 
   /** Parties du joueur passées par ici, avec le coup qu'il y a vu jouer. */
@@ -110,8 +117,23 @@ export class ExplorerComponent {
   readonly suitPartie = computed(() => !!this.nav.partie() && this.nav.detour() === null);
   /** Au début de sa partie, avant le premier coup : on propose les fiches qu'elle croise. */
   readonly auDepart = computed(() => this.suitPartie() && this.nav.index() === -1);
-  readonly fichesPartie = computed(() =>
-    this.auDepart() ? this.fiches.croisees(this.nav.coups()) : [],
+  /** Coup par coup, comme dans la liste des fiches. La position de départ est donc en haut. */
+  readonly fichesPartie = computed(() => {
+    if (!this.auDepart()) return [];
+    const depart = this.fiches.pourPosition(FEN_DEPART);
+    const croisees = [
+      ...(depart ? [{ fiche: depart, index: -1 }] : []),
+      ...this.fiches.croisees(this.nav.coups()),
+    ];
+    const coups = croisees.map((c) => Math.floor(c.index / 2) + 1);
+    return [...new Set(coups)].map((coup) => ({
+      titre: titreCoup(coup),
+      fiches: croisees.filter((_, i) => coups[i] === coup),
+    }));
+  });
+  /** Une fiche en plus de celle du départ, que toutes les parties ont. */
+  readonly croiseUneFiche = computed(() =>
+    this.fichesPartie().some((g) => g.fiches.some((c) => c.index >= 0)),
   );
   /** Arrivé par la liste des fiches : un bouton y ramène. */
   readonly depuisListe = signal(false);
@@ -203,6 +225,12 @@ export class ExplorerComponent {
     });
   }
 
+  /** Depuis le début de la partie, va à une fiche et l'ouvre. */
+  lireFiche(index: number): void {
+    this.nav.allerAuCoup(index);
+    this.ficheOuverte.set(true);
+  }
+
   /** Depuis la fiche, passe à une partie du joueur, sur la même position. */
   ouvrirPartie({ partie, index }: { partie: Partie; index: number }): void {
     this.parties.ouvrir(partie, index);
@@ -235,6 +263,7 @@ export class ExplorerComponent {
   private arriver(id: string | null): void {
     if (!id) {
       this.nav.reinitialiser();
+      this.ficheOuverte.set(false);
       return;
     }
     if (this.nav.partie()?.id === id) return;
@@ -251,7 +280,7 @@ export class ExplorerComponent {
       return;
     }
     this.nav.reinitialiser();
-    for (const san of fiche.coups.split(' ')) this.jouerCoup({ san });
+    for (const san of listeCoups(fiche.coups)) this.jouerCoup({ san });
     this.ficheOuverte.set(true);
   }
 

@@ -11,6 +11,26 @@ const fleches = (...coups: string[]): Fleche[] =>
  */
 export const FICHES: Fiche[] = [
   {
+    numero: '01',
+    coups: '',
+    titre: 'Par quoi commencer ?',
+    position: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -',
+    essai: true,
+    fleches: fleches('g1f3', 'g2g3', 'e2e4'),
+    contenu: {
+      reflexe: 'Joue Cf3. Tu développes une pièce, et tu ne dévoiles pas encore ton plan.',
+      comprendre: [
+        'La KIA, c’est une installation plus qu’une suite de coups : Cf3, g3, Fg2, le roque, d3, puis souvent e4.',
+        'Tu peux aussi commencer par g3, ou par e4 suivi de d3, surtout contre la française ou la sicilienne.',
+      ],
+      fin: {
+        titre: 'C’est comme…',
+        texte:
+          'Pour aller au même endroit, tu peux prendre l’autoroute ou les petites routes. L’important, c’est de savoir où tu vas.',
+      },
+    },
+  },
+  {
     numero: '03',
     coups: 'Nf3 Nf6 g3 g6 Bg2 Bg7',
     titre: 'Il te copie, laisse-le faire',
