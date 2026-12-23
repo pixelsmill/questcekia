@@ -55,6 +55,13 @@
 Sur l'Explorer, l'échiquier est toujours à la même hauteur. Rien ne s'ajoute entre le titre et lui : tout ce qui
 apparaît ou disparaît (partie ouverte, fiches à lire, messages) va en dessous du bandeau.
 
+## Le même bandeau partout (Hubert, 23/12/2026)
+
+Le logo « Qu'est-ce KIA ? » est en haut de chaque page, sauf l'accueil, qui l'a déjà en grand. Il remplace le haut noir
+(partie) et le haut rouge (détour), et le cadenas « Toi et Paul ». À droite, un seul bouton : la croix ferme la partie,
+« Ma partie » termine l'essai, « Les fiches » ramène à la liste. Sans fiche, les infos de la partie (adversaire, date,
+issue) s'écrivent entre les deux flèches, sur le fond : ce n'est pas un bouton.
+
 ## Partager depuis l'appli Lichess (22/12/2026)
 
 L'appli installée apparaît dans le menu de partage d'Android (`share_target` du manifeste). Lichess y envoie le lien
@@ -187,8 +194,8 @@ marche après un « précédent », ou quand les parties n'ont joué qu'un seul 
 
 ## Partie et exploration : deux mondes, un passage (Hubert, 21/12/2026)
 
-- Tant qu'on suit ses coups, on est dans sa partie (haut noir, onglet « Mes parties »).
-- Jouer autre chose ouvre un détour (haut rouge, onglet « Explorer »). La partie reste intacte.
+- Tant qu'on suit ses coups, on est dans sa partie (onglet « Mes parties »).
+- Jouer autre chose ouvre un détour (onglet « Explorer »). La partie reste intacte.
 - Dans l'essai, « suivant » avance dans l'essai. Revenu au coup de départ, on est dans la partie : « suivant » reprend
   la partie et l'essai est oublié.
 - Dans une partie, l'écran reste nu : l'échiquier, les coups, deux flèches (coup précédent, coup suivant)

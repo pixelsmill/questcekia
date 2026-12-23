@@ -14,16 +14,9 @@
     width: 100%;
   }
 
-  &__marque {
+  &__bandeau {
     position: absolute;
-    left: var(--marge);
-    top: 8px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font: 700 20px var(--police-titre);
-    text-transform: uppercase;
+    inset: 0 0 auto;
   }
 
   &__titre {

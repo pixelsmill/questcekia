@@ -7,6 +7,7 @@ import {
   inject,
   linkedSignal,
   resource,
+  signal,
   viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -20,6 +21,7 @@ import { FichesService } from '../../services/fiches.service';
 import { GameNavigationService } from '../../services/game-navigation.service';
 import { enFrancais } from '../../services/notation';
 import { PartiesService } from '../../services/parties.service';
+import { BandeauComponent } from '../../shared/bandeau/bandeau';
 import { EchiquierComponent } from '../../shared/echiquier/echiquier';
 
 export interface CoupAffiche {
@@ -34,7 +36,7 @@ export interface CoupAffiche {
 @Component({
   selector: 'app-explorer',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, TablerIconComponent, EchiquierComponent],
+  imports: [BandeauComponent, RouterLink, TablerIconComponent, EchiquierComponent],
   templateUrl: './explorer.html',
   styleUrl: './explorer.scss',
   host: { '(document:keydown)': 'onTouche($event)' },
@@ -106,6 +108,16 @@ export class ExplorerComponent {
 
   /** On suit sa partie : ni exploration libre, ni détour. */
   readonly suitPartie = computed(() => !!this.nav.partie() && this.nav.detour() === null);
+  /** Arrivé par la liste des fiches : un bouton y ramène. */
+  readonly depuisListe = signal(false);
+  /** Titre de la page pour les lecteurs d'écran : le bandeau ne montre que le logo. */
+  readonly titre = computed(() => {
+    const partie = this.nav.partie();
+    if (!partie) return 'Explorer';
+    return this.suitPartie()
+      ? `Ta partie contre ${partie.adversaire}`
+      : 'Explorer à partir de ta partie';
+  });
   /** Numéro du coup où on a quitté la partie. */
   readonly coupDepart = computed(() => Math.floor(((this.nav.detour() ?? -1) + 1) / 2) + 1);
 
@@ -166,6 +178,7 @@ export class ExplorerComponent {
       .paramMap.pipe(takeUntilDestroyed())
       .subscribe((params) => {
         const numero = params.get('numero');
+        this.depuisListe.set(!!numero);
         if (numero) this.montrerFiche(numero);
         else this.arriver(params.get('id'));
       });

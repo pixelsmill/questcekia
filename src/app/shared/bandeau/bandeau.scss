@@ -1,0 +1,29 @@
+/* 64 px de haut partout : l'échiquier de l'Explorer se cale dessous. */
+:host {
+  height: 64px;
+  padding: 8px var(--marge) 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.marque {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 20px var(--police-titre);
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  &__qu {
+    padding: 0 6px;
+    background: var(--rouge);
+    color: var(--creme);
+  }
+
+  &__kia {
+    font-size: 26px;
+  }
+}

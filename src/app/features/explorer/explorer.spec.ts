@@ -3,6 +3,7 @@ import { provideRouter, Router, withRouterConfig } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import {
   provideTablerIcons,
+  IconArrowBackUp,
   IconArrowLeft,
   IconArrowRight,
   IconHandClick,
@@ -36,6 +37,7 @@ describe('ExplorerComponent', () => {
           useValue: { coupsDepuis: async (fen: string) => arbre[fen] ?? [] },
         },
         provideTablerIcons({
+          IconArrowBackUp,
           IconArrowLeft,
           IconArrowRight,
           IconHandClick,
@@ -60,6 +62,9 @@ describe('ExplorerComponent', () => {
     const page = harnais.routeNativeElement!;
     expect(page.querySelector('.fiche__titre')?.textContent).toContain('Ne donne pas ton adresse');
     expect(page.querySelector('.coups__coup--actif')?.textContent).toContain('4…Cc6');
+    const retour = page.querySelector('app-bandeau a');
+    expect(retour?.textContent).toContain('Les fiches');
+    expect(retour?.getAttribute('href')).toBe('/fiches');
   });
 
   it('renvoie à la liste quand la fiche n’existe pas', async () => {
@@ -147,7 +152,9 @@ describe('ExplorerComponent', () => {
   });
 
   describe('dans une partie', () => {
-    const haut = () => element.querySelector('.entete')?.textContent;
+    const haut = () => element.querySelector('app-bandeau')?.textContent;
+    const titre = () => element.querySelector('h1')?.textContent;
+    const infos = () => element.querySelector('.navigation__infos')?.textContent;
     beforeEach(async () => {
       localStorage.clear();
       const nav = TestBed.inject(GameNavigationService);
@@ -173,7 +180,11 @@ describe('ExplorerComponent', () => {
     it('ouvre la fiche d’office, entre les flèches précédent et suivant', async () => {
       const suivant = '.navigation button[aria-label="Coup suivant"]';
       const precedent = '.navigation button[aria-label="Coup précédent"]';
-      expect(haut()).toContain('Contre Lou');
+      expect(titre()).toBe('Ta partie contre Lou');
+      expect(element.querySelector('app-bandeau a')?.getAttribute('aria-label')).toBe(
+        'Fermer la partie',
+      );
+      expect(infos()).toBeUndefined();
       expect(element.querySelector('.fiche__titre')).not.toBeNull();
       expect(element.querySelector('.navigation__centre--fiche, .joues, .consigne')).toBeNull();
       expect(element.querySelector('.passage__bouton')?.textContent).toContain('5.d3');
@@ -181,6 +192,9 @@ describe('ExplorerComponent', () => {
       await clic(suivant);
       expect(element.querySelector('.coups__coup--actif')?.textContent).toContain('5.d3');
       expect(element.querySelector('.fiche, .navigation__centre, .joues')).toBeNull();
+      expect(infos()).toContain('Contre Lou');
+      expect(infos()).toContain('15 déc.');
+      expect(infos()).toContain('gagnée 1-0');
 
       await clic(precedent);
       expect(element.querySelector('.fiche__titre')).not.toBeNull();
@@ -189,11 +203,12 @@ describe('ExplorerComponent', () => {
     it('part explorer quand on joue autre chose, et revient d’un geste', async () => {
       await clic('button[data-case="d2"]');
       await clic('button[data-case="d4"]');
-      expect(haut()).toContain('Retour à ta partie, coup 5');
+      expect(haut()).toContain('Ma partie');
+      expect(infos()).toContain('depuis le coup 5');
       expect(element.querySelector('.coups__coup--actif')?.textContent).toContain('↳');
 
-      await clic('.entete__retour');
-      expect(haut()).toContain('Contre Lou');
+      await clic('app-bandeau button');
+      expect(titre()).toBe('Ta partie contre Lou');
     });
 
     it('depuis l’exploration, la fiche ramène à la partie', async () => {

@@ -79,7 +79,7 @@ describe('GameNavigationService', () => {
       nav.ouvrirPartie(
         partie.map((san) => coup(chess, san)),
         1,
-        { id: 'x', resultat: '1-0', adversaire: 'Lou', orientation: 'white' },
+        { id: 'x', resultat: '1-0', adversaire: 'Lou', infos: '', orientation: 'white' },
       );
     });
 

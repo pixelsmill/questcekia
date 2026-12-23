@@ -8,6 +8,8 @@ export interface PartieOuverte {
   id: string;
   resultat: string;
   adversaire: string;
+  /** « 20 déc. · gagnée 1-0 ». */
+  infos: string;
   orientation: Orientation;
 }
 

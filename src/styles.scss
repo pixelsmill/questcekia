@@ -92,6 +92,24 @@ h3 {
   font: 400 14px/20px var(--police-mono);
 }
 
+/* Retour, à droite du bandeau */
+.bouton-retour {
+  flex: none;
+  height: 44px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: 10px;
+  background: var(--encre);
+  color: var(--creme);
+  font: 700 17px var(--police-titre);
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
 .visuellement-cache {
   position: absolute;
   width: 1px;

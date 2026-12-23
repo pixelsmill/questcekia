@@ -3,12 +3,13 @@ import { RouterLink } from '@angular/router';
 import { TablerIconComponent } from '@tabler/icons-angular';
 import { ADRESSE, RACCOURCI_IPHONE } from '../../config';
 import { Appareil, InstallationService } from '../../services/installation.service';
+import { BandeauComponent } from '../../shared/bandeau/bandeau';
 
 /** Mode d'emploi : installer l'appli, puis partager une partie depuis Lichess. */
 @Component({
   selector: 'app-installer',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, TablerIconComponent],
+  imports: [BandeauComponent, RouterLink, TablerIconComponent],
   templateUrl: './installer.html',
   styleUrl: './installer.scss',
 })

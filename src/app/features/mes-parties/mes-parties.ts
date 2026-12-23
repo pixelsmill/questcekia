@@ -16,13 +16,15 @@ import { Partie, PartieRecue } from '../../models/partie.model';
 import { FicheCroisee, FichesService, Rencontre } from '../../services/fiches.service';
 import { ErreurPartage, LichessService } from '../../services/lichess.service';
 import { CodeRefuse, PartageService } from '../../services/partage.service';
+import { dateCourte, estPerdue } from '../../services/partie-texte';
 import { PartiesService } from '../../services/parties.service';
+import { BandeauComponent } from '../../shared/bandeau/bandeau';
 import { EchiquierComponent } from '../../shared/echiquier/echiquier';
 
 @Component({
   selector: 'app-mes-parties',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TablerIconComponent, EchiquierComponent],
+  imports: [BandeauComponent, TablerIconComponent, EchiquierComponent],
   templateUrl: './mes-parties.html',
   styleUrl: './mes-parties.scss',
 })
@@ -54,8 +56,8 @@ export class MesPartiesComponent {
         partie,
         fen: partie.coups[rencontre.index]?.fen ?? FEN_DEPART,
         adversaire: partie.camp === 'w' ? partie.noirs : partie.blancs,
-        perdu: partie.resultat === (partie.camp === 'w' ? '0-1' : '1-0'),
-        meta: `Lichess · ${this.dateCourte(partie.date)} · ${Math.ceil(partie.coups.length / 2)} coups`,
+        perdu: estPerdue(partie),
+        meta: `Lichess · ${dateCourte(partie.date)} · ${Math.ceil(partie.coups.length / 2)} coups`,
         note: this.note(rencontre),
         fiches: rencontre.fiches,
         rejoint: this.concerne(rencontre),
@@ -223,12 +225,5 @@ export class MesPartiesComponent {
     if (fiches.length) return 'Une fiche à lire dans ta partie';
     if (kia) return "C'est bien une KIA, mais il n'y a pas encore de fiche par ici";
     return "Pas de KIA dans cette partie : elle ne rejoint pas l'arbre du club";
-  }
-
-  private dateCourte(date: string): string {
-    const jour = new Date(`${date}T12:00:00`);
-    if (Number.isNaN(jour.getTime())) return 'date inconnue';
-    const annee = jour.getFullYear() === new Date().getFullYear() ? undefined : 'numeric';
-    return jour.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: annee });
   }
 }

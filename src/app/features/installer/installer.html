@@ -2,9 +2,11 @@
   <svg class="entete__fond" aria-hidden="true" viewBox="0 0 390 156">
     <path d="M0 88L390 6V68L0 150Z" fill="#CF2318" />
   </svg>
-  <a class="entete__retour" routerLink="/">
-    <tabler-icon icon="arrow-left" [size]="24" [stroke]="3.2" /> Accueil
-  </a>
+  <app-bandeau class="entete__bandeau">
+    <a class="bouton-retour" routerLink="/">
+      <tabler-icon icon="arrow-back-up" [size]="22" [stroke]="3" /> Accueil
+    </a>
+  </app-bandeau>
   <h1 class="entete__titre">Mode d'emploi</h1>
 </header>
 

@@ -2,12 +2,13 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { FichesService, OrdreFiches } from '../../services/fiches.service';
 import { ligneEnFrancais } from '../../services/notation';
+import { BandeauComponent } from '../../shared/bandeau/bandeau';
 import { EchiquierComponent } from '../../shared/echiquier/echiquier';
 
 @Component({
   selector: 'app-fiches',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, EchiquierComponent],
+  imports: [BandeauComponent, RouterLink, EchiquierComponent],
   templateUrl: './fiches.html',
   styleUrl: './fiches.scss',
 })

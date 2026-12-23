@@ -1,30 +1,21 @@
-<header
-  class="entete"
-  [class.entete--partie]="suitPartie()"
-  [class.entete--detour]="nav.detour() !== null"
->
-  @if (nav.partie(); as partie) {
+<app-bandeau class="bandeau">
+  @if (nav.partie()) {
     @if (nav.detour() === null) {
-      <span class="entete__titre" aria-hidden="true">Contre {{ partie.adversaire }}</span>
-      <span class="entete__cote">{{ partie.resultat }}</span>
-      <a class="entete__fermer" routerLink="/mes-parties" aria-label="Fermer la partie">
+      <a class="fermer" routerLink="/mes-parties" aria-label="Fermer la partie">
         <tabler-icon icon="x" [size]="26" [stroke]="3.2" />
       </a>
-      <h1 class="visuellement-cache">Ta partie contre {{ partie.adversaire }}</h1>
     } @else {
-      <button type="button" class="entete__retour" (click)="nav.revenirPartie()">
-        <tabler-icon icon="arrow-left" [size]="24" [stroke]="3.2" />
-        <span class="entete__nom">Retour à ta partie, coup {{ coupDepart() }}</span>
+      <button type="button" class="bouton-retour" (click)="nav.revenirPartie()">
+        <tabler-icon icon="arrow-back-up" [size]="22" [stroke]="3" /> Ma partie
       </button>
-      <h1 class="visuellement-cache">Explorer à partir de ta partie</h1>
     }
-  } @else {
-    <span class="entete__marque">
-      <span class="entete__qu">Qu'est-ce</span><span class="entete__kia">KIA&nbsp;?</span>
-    </span>
-    <h1 class="visuellement-cache">Explorer</h1>
+  } @else if (depuisListe()) {
+    <a class="bouton-retour" routerLink="/fiches">
+      <tabler-icon icon="arrow-back-up" [size]="22" [stroke]="3" /> Les fiches
+    </a>
   }
-</header>
+</app-bandeau>
+<h1 class="visuellement-cache">{{ titre() }}</h1>
 
 <app-echiquier
   class="plateau"
@@ -91,7 +82,18 @@
         <tabler-icon [icon]="ficheOuverte() ? 'x' : 'hand-click'" [size]="32" [stroke]="2.4" />
       </button>
     }
-  } @else if (!nav.partie()) {
+  } @else if (nav.partie(); as partie) {
+    <!-- Écrit sur le fond : ce n'est pas un bouton. -->
+    <p class="navigation__infos">
+      @if (suitPartie()) {
+        <strong>Contre {{ partie.adversaire }}</strong>
+        <span>{{ partie.infos }}</span>
+      } @else {
+        <strong>Tu essaies</strong>
+        <span>depuis le coup {{ coupDepart() }}</span>
+      }
+    </p>
+  } @else {
     <h2 class="navigation__centre" [class.navigation__centre--noirs]="!traitAuxBlancs()">
       {{ question() }}
     </h2>

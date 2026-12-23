@@ -2,92 +2,14 @@
   display: block;
 }
 
-.entete {
-  padding: 8px var(--marge) 12px;
-
-  &__marque {
-    height: 44px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font: 700 20px var(--police-titre);
-    text-transform: uppercase;
-  }
-
-  &__qu {
-    padding: 0 6px;
-    background: var(--rouge);
-    color: var(--creme);
-  }
-
-  &__kia {
-    font-size: 26px;
-  }
-
-  /* Même hauteur que le logo : l'échiquier ne bouge pas. */
-  &--partie,
-  &--detour {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: linear-gradient(var(--bande), var(--bande)) 0 0 / 100% 56px no-repeat;
-    color: var(--creme);
-  }
-
-  &--partie {
-    --bande: var(--encre);
-  }
-
-  &--detour {
-    --bande: var(--rouge);
-  }
-
-  &__retour {
-    flex: 1;
-    min-width: 0;
-    height: 44px;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    border: none;
-    background: none;
-    color: inherit;
-    font: 700 20px var(--police-titre);
-    text-transform: uppercase;
-    text-decoration: none;
-    cursor: pointer;
-  }
-
-  &__titre {
-    flex: 1;
-    min-width: 0;
-    font: 700 20px/44px var(--police-titre);
-    text-transform: uppercase;
-  }
-
-  &__fermer {
-    flex: none;
-    width: 44px;
-    height: 44px;
-    margin-right: -10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: inherit;
-  }
-
-  &__titre,
-  &__nom {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  &__cote {
-    flex: none;
-    font: 700 24px var(--police-titre);
-  }
+.fermer {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .plateau {
@@ -99,13 +21,13 @@
 /* L'en-tête et l'échiquier restent visibles : les coups, les flèches et la fiche glissent dessous.
    Pas sur un téléphone couché, où l'échiquier prendrait tout l'écran. */
 @media (orientation: portrait), (min-height: 800px) {
-  .entete,
+  .bandeau,
   .plateau {
     position: sticky;
     background-color: var(--fond);
   }
 
-  .entete {
+  .bandeau {
     top: 0;
     z-index: 11;
   }
@@ -198,6 +120,29 @@
     &:disabled {
       opacity: 0.3;
       cursor: default;
+    }
+  }
+
+  &__infos {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: var(--encre);
+    font-size: 16px;
+    line-height: 21px;
+
+    strong {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+      font: 700 22px/28px var(--police-titre);
+      text-transform: uppercase;
     }
   }
 

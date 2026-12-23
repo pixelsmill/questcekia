@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { provideTablerIcons, IconArrowLeft, IconCheck, IconCopy } from '@tabler/icons-angular';
+import { provideTablerIcons, IconArrowBackUp, IconCheck, IconCopy } from '@tabler/icons-angular';
 import { vi } from 'vitest';
 import { InstallationService, reconnaitreAppareil } from '../../services/installation.service';
 import { InstallerComponent } from './installer';
@@ -22,7 +22,7 @@ describe('InstallerComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [InstallerComponent],
-      providers: [provideRouter([]), provideTablerIcons({ IconArrowLeft, IconCheck, IconCopy })],
+      providers: [provideRouter([]), provideTablerIcons({ IconArrowBackUp, IconCheck, IconCopy })],
     }).compileComponents();
     fixture = TestBed.createComponent(InstallerComponent);
     await fixture.whenStable();

@@ -4,6 +4,7 @@
 
 /* Même titre penché que « Mes parties » (390 × 156 px dans la maquette). */
 .entete {
+  margin-top: 44px; /* place du bouton, à droite du bandeau */
   position: relative;
   aspect-ratio: 390 / 152;
   container-type: inline-size;
@@ -14,16 +15,10 @@
     width: 100%;
   }
 
-  &__retour {
+  &__bandeau {
     position: absolute;
-    left: var(--marge);
-    top: 8px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font: 700 20px var(--police-titre);
-    text-transform: uppercase;
+    inset: -44px 0 auto;
+    z-index: 1;
   }
 
   &__titre {
