@@ -89,7 +89,7 @@
             </li>
           </ol>
           <details class="organisateur">
-            <summary>Sans copier : créer le raccourci du club</summary>
+            <summary>Sans copier : créer le raccourci KIA</summary>
             <p>
               À faire une seule fois, par une seule personne. Les autres l'installeront d'un lien.
             </p>
@@ -123,6 +123,7 @@
                 <tabler-icon icon="copy" [size]="24" />
               </button>
             </div>
+            <p class="message" role="status">{{ message() }}</p>
           </details>
         }
       }
@@ -141,19 +142,3 @@
     }
   </details>
 }
-
-<section class="suite">
-  <h2 class="suite__titre">Invite un copain</h2>
-  <div class="a-copier">
-    <code>{{ adresse }}</code>
-    <button
-      type="button"
-      class="a-copier__bouton"
-      aria-label="Copier l'adresse de l'appli"
-      (click)="copier(adresse)"
-    >
-      <tabler-icon icon="copy" [size]="24" />
-    </button>
-  </div>
-  <p class="message" role="status">{{ message() }}</p>
-</section>

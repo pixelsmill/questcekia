@@ -17,6 +17,6 @@ L'iPhone ne met pas les applis web dans le menu de partage. Un raccourci Apple, 
 Le raccourci ne contient ni code ni clé : son lien peut circuler librement.
 
 **Limite** : la partie s'ouvre dans Safari, qui garde ses données à part de l'appli de l'écran d'accueil. La partie
-est donc dans Safari, et le code du club y est demandé une fois aussi.
+est donc dans Safari. Pour qu'elle rejoigne l'arbre, il faut avoir ouvert le lien d'invitation dans Safari.
 
 Recette pas encore essayée sur un vrai iPhone (22/12/2026).

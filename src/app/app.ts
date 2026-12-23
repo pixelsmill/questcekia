@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { DOCUMENT } from '@angular/common';
 import { filter } from 'rxjs';
+import { AccesService } from './services/acces.service';
 import { InstallationService } from './services/installation.service';
 import { LieuService } from './services/lieu.service';
 import { MiseAJourService } from './services/mise-a-jour.service';
@@ -59,6 +60,7 @@ export class App {
     // Dès le démarrage, pour ne pas rater la proposition d'installation de Chrome.
     inject(InstallationService);
     inject(MiseAJourService);
+    inject(AccesService);
     inject(Router)
       .events.pipe(filter((e) => e instanceof NavigationEnd))
       .subscribe((e) => {

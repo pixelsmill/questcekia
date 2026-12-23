@@ -1,4 +1,4 @@
-/** Adresse de l'appli, celle qu'on donne aux copains du club. */
+/** Adresse publique de l'appli. Le lien d'invitation, lui, n'est jamais écrit ici : le dépôt est public. */
 export const ADRESSE = 'https://questcekia.web.app';
 
 /**

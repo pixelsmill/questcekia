@@ -15,7 +15,7 @@ import { Couleur, FEN_DEPART } from '../../models/echecs.model';
 import { Partie, PartieRecue } from '../../models/partie.model';
 import { FicheCroisee, FichesService, Rencontre } from '../../services/fiches.service';
 import { ErreurPartage, LichessService } from '../../services/lichess.service';
-import { CodeRefuse, PartageService } from '../../services/partage.service';
+import { PartageService } from '../../services/partage.service';
 import { dateCourte, estPerdue } from '../../services/partie-texte';
 import { PartiesService } from '../../services/parties.service';
 import { BandeauComponent } from '../../shared/bandeau/bandeau';
@@ -39,13 +39,12 @@ export class MesPartiesComponent {
   private readonly question = viewChild<ElementRef<HTMLElement>>('question');
 
   readonly peutColler = !!globalThis.navigator?.clipboard?.readText;
+  readonly peutAjouter = this.partage.peutAjouter;
   readonly ouvert = signal(false);
   readonly enCours = signal(false);
   readonly erreur = signal('');
   /** Partie reçue, en attente de « Tu jouais qui ? ». */
   readonly aConfirmer = signal<PartieRecue | null>(null);
-  /** Partie gardée, en attente du code du club pour rejoindre l'arbre. */
-  readonly aCoder = signal<Partie | null>(null);
   /** Souci sur une partie de la liste, hors du panneau de partage. */
   readonly souci = signal('');
 
@@ -78,7 +77,6 @@ export class MesPartiesComponent {
     this.ouvert.update((o) => !o);
     this.erreur.set('');
     this.aConfirmer.set(null);
-    this.aCoder.set(null);
     this.souci.set('');
   }
 
@@ -137,27 +135,9 @@ export class MesPartiesComponent {
     if (partie) this.garder(partie, camp);
   }
 
-  /** Le joueur donne le code du club, une seule fois. */
-  async envoyerCode(event: Event, code: string): Promise<void> {
-    event.preventDefault();
-    const partie = this.aCoder();
-    if (!partie || this.enCours()) return;
-    this.erreur.set('');
-    this.enCours.set(true);
-    try {
-      this.parties.noterEnBase(partie.id, await this.partage.enregistrer(partie, code));
-      if (this.aCoder() === partie) this.terminer(partie);
-    } catch (e) {
-      this.erreur.set(this.message(e));
-    } finally {
-      this.enCours.set(false);
-    }
-  }
-
   /** Ferme le panneau ; une partie qui croise une fiche s'ouvre tout de suite dessus. */
   terminer(partie: Partie): void {
     this.ouvert.set(false);
-    this.aCoder.set(null);
     this.erreur.set('');
     if (this.fiches.rencontre(partie.coups).fiches.length) this.ouvrir(partie);
   }
@@ -165,8 +145,7 @@ export class MesPartiesComponent {
   /** Depuis la liste : ajoute à l'arbre une partie qui n'y est pas encore. */
   rejoindre(partie: Partie): void {
     this.souci.set('');
-    if (this.partage.aUnCode()) void this.enregistrer(partie);
-    else this.demanderCode(partie);
+    void this.enregistrer(partie);
   }
 
   ouvrir(partie: Partie, croisee?: FicheCroisee): void {
@@ -187,11 +166,8 @@ export class MesPartiesComponent {
   private garder(recue: PartieRecue, camp: Couleur): void {
     const partie = this.parties.ajouter(recue, camp);
     this.aConfirmer.set(null);
-    const attend = !partie.enBase && this.concerne(this.fiches.rencontre(partie.coups));
-    if (attend && !this.partage.aUnCode()) {
-      this.demanderCode(partie);
-      return;
-    }
+    const attend =
+      this.peutAjouter() && !partie.enBase && this.concerne(this.fiches.rencontre(partie.coups));
     // En arrière-plan : le joueur lit sa fiche sans attendre.
     if (attend) void this.enregistrer(partie);
     this.terminer(partie);
@@ -201,17 +177,11 @@ export class MesPartiesComponent {
     try {
       this.parties.noterEnBase(partie.id, await this.partage.enregistrer(partie));
     } catch (e) {
-      if (e instanceof CodeRefuse) this.demanderCode(partie);
       this.souci.set(this.message(e));
     }
   }
 
-  private demanderCode(partie: Partie): void {
-    this.ouvert.set(true);
-    this.aCoder.set(partie);
-  }
-
-  /** Seules les parties qui parlent de la KIA rejoignent l'arbre du club. */
+  /** Seules les parties qui parlent de la KIA rejoignent l'arbre. */
   private concerne({ fiches, kia }: Rencontre): boolean {
     return kia || fiches.length > 0;
   }
@@ -224,6 +194,6 @@ export class MesPartiesComponent {
     if (fiches.length > 1) return `${fiches.length} fiches à lire dans ta partie`;
     if (fiches.length) return 'Une fiche à lire dans ta partie';
     if (kia) return "C'est bien une KIA, mais il n'y a pas encore de fiche par ici";
-    return "Pas de KIA dans cette partie : elle ne rejoint pas l'arbre du club";
+    return "Pas de KIA dans cette partie : elle ne rejoint pas l'arbre des possibilités";
   }
 }

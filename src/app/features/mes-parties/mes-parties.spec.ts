@@ -6,7 +6,7 @@ import { PartieRecue } from '../../models/partie.model';
 import { ChessService } from '../../services/chess.service';
 import { GameNavigationService } from '../../services/game-navigation.service';
 import { ErreurPartage, LichessService } from '../../services/lichess.service';
-import { CodeRefuse, PartageService } from '../../services/partage.service';
+import { PartageService } from '../../services/partage.service';
 import { MesPartiesComponent } from './mes-parties';
 
 describe('MesPartiesComponent', () => {
@@ -15,7 +15,7 @@ describe('MesPartiesComponent', () => {
   const lirePartie = vi.fn<(texte: string) => Promise<PartieRecue>>();
   const enregistrer = vi.fn();
   const retirer = vi.fn();
-  let aUnCode = true;
+  let invite = true;
   let recu: Record<string, string> = {};
   const navigateByUrl = vi.fn().mockResolvedValue(true);
 
@@ -45,14 +45,14 @@ describe('MesPartiesComponent', () => {
     navigateByUrl.mockClear();
     enregistrer.mockReset().mockResolvedValue({ partie: 'p1', jeton: 'j1' });
     retirer.mockReset().mockResolvedValue(undefined);
-    aUnCode = true;
+    invite = true;
     recu = {};
     await TestBed.configureTestingModule({
       imports: [MesPartiesComponent],
       providers: [
         provideTablerIcons({ IconTrash, IconUpload, IconX }),
         { provide: LichessService, useValue: { lirePartie } },
-        { provide: PartageService, useValue: { enregistrer, retirer, aUnCode: () => aUnCode } },
+        { provide: PartageService, useValue: { enregistrer, retirer, peutAjouter: () => invite } },
         { provide: Router, useValue: { navigateByUrl } },
         {
           provide: ActivatedRoute,
@@ -112,7 +112,7 @@ describe('MesPartiesComponent', () => {
     await fixture.whenStable();
     const fiches = [...element.querySelectorAll('.partie__fiche')].map((f) => f.textContent);
     expect(fiches.join()).toContain('Ne donne pas ton adresse');
-    expect(element.textContent).toContain("Dans l'arbre du club");
+    expect(element.textContent).toContain("Dans l'arbre des possibilités");
   });
 
   it('se souvient du pseudo et reste sur la liste sans fiche', async () => {
@@ -135,22 +135,16 @@ describe('MesPartiesComponent', () => {
     expect(element.querySelector('#lien-partie')).not.toBeNull();
   });
 
-  it('demande le code du club, le garde ouvert si ce n’est pas le bon', async () => {
-    aUnCode = false;
+  it("sans lien d'invitation, garde la partie sur l'appareil sans rien demander", async () => {
+    invite = false;
     localStorage.setItem('kia.pseudo', 'karim');
     lirePartie.mockResolvedValue(await recue('aaaaaaaa', FICHE_07));
     await partager();
-    expect(element.querySelector('#code-club')).not.toBeNull();
     expect(enregistrer).not.toHaveBeenCalled();
-
-    enregistrer.mockRejectedValueOnce(new CodeRefuse("Ce n'est pas le code du club."));
-    await clic('.partage__envoyer');
-    await fixture.whenStable();
-    expect(element.querySelector('.partage__erreur')?.textContent).toContain('pas le code');
-
-    await clic('.partage__plus-tard');
     expect(navigateByUrl).toHaveBeenCalledWith('/mes-parties/aaaaaaaa');
-    expect(element.querySelector('.partie__rejoindre')).not.toBeNull();
+    expect(element.querySelector('.partie')).not.toBeNull();
+    expect(element.querySelector('.partie__rejoindre')).toBeNull();
+    expect(element.textContent).not.toMatch(/\b(code|club)\b/i);
   });
 
   it('retire aussi la partie de la base, et la garde si ça rate', async () => {

@@ -15,7 +15,6 @@ import { BandeauComponent } from '../../shared/bandeau/bandeau';
 })
 export class InstallerComponent {
   readonly installation = inject(InstallationService);
-  readonly adresse = ADRESSE;
   readonly raccourci = RACCOURCI_IPHONE;
   readonly adresseRaccourci = `${ADRESSE}/mes-parties?text=`;
   readonly message = signal('');

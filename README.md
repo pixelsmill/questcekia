@@ -1,6 +1,6 @@
 # Qu'est-ce KIA ?
 
-Appli du club pour apprendre l'attaque est-indienne (KIA) : les fiches de Paul, l'exploration coup par coup,
+Appli pour apprendre l'attaque est-indienne (KIA) : les fiches de Paul, l'exploration coup par coup,
 le partage de parties. Angular 21 (sans zone.js, signals), PWA installable, Firebase (hébergement, Firestore,
 Cloud Functions). Design : maquette « soviétique » dans `maquettes/project/`.
 

@@ -6,8 +6,12 @@
   <h1 class="entete__titre">Mes parties</h1>
 </header>
 <p class="intro">
-  Partage une partie : on te montre les fiches à lire, et tes coups rejoignent l'arbre du club, sans
-  ton nom.
+  @if (peutAjouter()) {
+    Partage une partie : on te montre les fiches à lire, et tes coups rejoignent l'arbre des
+    possibilités, sans ton nom.
+  } @else {
+    Partage une partie : on te montre les fiches à lire.
+  }
 </p>
 
 <section class="partage">
@@ -36,29 +40,6 @@
             <span class="camp__nom">{{ partie.noirs }}</span>
           </button>
         </div>
-      } @else if (aCoder(); as partie) {
-        <form (submit)="envoyerCode($event, lien.value)">
-          <label class="partage__label" for="code-club">Le code du club, une seule fois</label>
-          <div class="partage__ligne">
-            <input
-              #lien
-              id="code-club"
-              class="partage__champ"
-              type="text"
-              autocomplete="off"
-              autocapitalize="off"
-              spellcheck="false"
-              aria-describedby="partage-message"
-              [attr.aria-invalid]="!!erreur()"
-            />
-            <button type="submit" class="partage__envoyer" [disabled]="enCours()">
-              {{ enCours() ? 'Attends…' : 'Envoyer' }}
-            </button>
-          </div>
-        </form>
-        <button type="button" class="partage__plus-tard" (click)="terminer(partie)">
-          Plus tard, garde-la sur mon téléphone
-        </button>
       } @else {
         <form (submit)="envoyer($event, lien.value)">
           <label class="partage__label" for="lien-partie"
@@ -136,10 +117,10 @@
             </ul>
           }
           @if (l.partie.enBase) {
-            <span class="partie__meta">Dans l'arbre du club</span>
-          } @else if (l.rejoint) {
+            <span class="partie__meta">Dans l'arbre des possibilités</span>
+          } @else if (l.rejoint && peutAjouter()) {
             <button type="button" class="partie__rejoindre" (click)="rejoindre(l.partie)">
-              Ajouter à l'arbre du club
+              Ajouter à l'arbre des possibilités
             </button>
           }
         </div>

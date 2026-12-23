@@ -100,7 +100,7 @@ picto téléphone en haut à droite de l'accueil).
 
 - Android : partager une partie, Hubert l'a fait, ça marche (22/12).
 - iPhone : le bouton « Coller ma partie », puis créer le raccourci. La recette n'a jamais été essayée.
-- Donner le bon code du club à l'écran : il n'a été essayé que par un script.
+- Ouvrir le lien d'invitation, puis partager une partie : elle doit dire « Dans l'arbre des possibilités ».
 
 **Ensuite** (l'ordre n'est pas décidé)
 
@@ -139,8 +139,10 @@ picto téléphone en haut à droite de l'accueil).
 - Plus tard, pas maintenant (idée de Hubert, 22/12) : faire bouger les pièces selon la position du défilement.
 - Au-delà de 99 fiches, « fiches KIA » passe sur deux lignes, plus à droite, le bas de « KIA » aligné sur le nombre.
 - Trois publics : le joueur qui débute, le joueur confirmé qui partage ses parties, et Paul. Hubert est l'admin.
-- L'accueil ne parle pas du « club » (08/12) : l'appli n'est pas forcément réservée à un club.
-- Accès simple, par secret partagé, comme dans « On chante quoi ? ». Aujourd'hui : le code du club, pour partager.
+- Le mot « club » n'apparaît nulle part dans l'appli (08/12 pour l'accueil, 23/12 partout) : elle n'est pas forcément
+  réservée à un club. On dit « l'arbre des possibilités ».
+- Accès simple, par secret partagé, comme dans « On chante quoi ? ». L'appli ne parle
+  jamais de code (23/12) : c'est le lien d'invitation qui le contient.
 - En exploration, la puce sur un coup donne le nombre de fois où il a été joué. Flèches rouges pour les Blancs, un peu
   transparentes. Arriver sur Explorer par le menu repart du premier coup et efface l'historique.
 - Une partie s'ouvre sur son premier coup, sans sauter à la première fiche. La croix la ferme ; la flèche gauche veut
@@ -212,7 +214,7 @@ marche après un « précédent », ou quand les parties n'ont joué qu'un seul 
 ## La boucle : ce qui nous distingue d'une étude Lichess (Hubert, 21/12/2026)
 
 « Construire la connaissance partagée à partir des parties soumises, et soumettre sa partie permet d'identifier la ou
-les fiches à lire. » Partie partagée → fiches à lire → arbre du club → positions fréquentes sans fiche → Paul raconte
+les fiches à lire. » Partie partagée → fiches à lire → arbre des possibilités → positions fréquentes sans fiche → Paul raconte
 → nouvelle fiche utile à tous ceux qui sont déjà passés par là.
 
 **Fait le 21/12**
@@ -220,7 +222,10 @@ les fiches à lire. » Partie partagée → fiches à lire → arbre du club →
 - « Partager une partie » alimente la base (`enregistrerPartie`) : seul l'identifiant Lichess part, le serveur relit la
   partie. Elle ne compte qu'une fois. Poubelle = retirée aussi de la base (`retirerPartie`, jeton donné à celui qui
   partage). La croix, elle, ne fait que fermer une partie ouverte (22/12).
-- Il faut le code du club, demandé une fois (`cles/{code}`, rôle `club`). Copie dans `code-du-club.local`, hors git.
+- Le droit d'ajouter vient du lien d'invitation, `https://questcekia.web.app/#acces=LE_CODE` (`cles/{code}`, rôle `club`,
+  code dans `code-du-club.local`, hors git). L'appli le retient sans rien dire et l'efface de l'adresse. Sans ce lien, tout
+  marche, mais les parties restent sur l'appareil. Sur iPhone, l'appli de l'écran d'accueil ne partage pas ses données
+  avec Safari : elle ne reçoit pas l'accès du lien (pas résolu).
 - Seules les parties de KIA, ou qui croisent une fiche, rejoignent l'arbre.
 - Toutes les fiches croisées sont proposées, dans l'ordre de la partie.
 - 8 fiches d'essai (03 à 10), marquées à l'écran, à remplacer par celles de Paul. Aucun texte repris des études.

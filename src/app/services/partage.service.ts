@@ -1,36 +1,31 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { fonctionsFirebase } from '../firebase';
 import { EnBase, Partie } from '../models/partie.model';
+import { AccesService } from './acces.service';
 import { ErreurPartage } from './lichess.service';
 
-const CLE_CODE = 'kia.code';
-
-/** Le code du club manque ou n'est pas le bon. */
-export class CodeRefuse extends ErreurPartage {}
+/** Le lien d'invitation manque ou ne marche plus. */
+export class AccesRefuse extends ErreurPartage {}
 
 /**
- * Ajoute une partie à l'arbre du club, ou l'en retire.
+ * Ajoute une partie à l'arbre des possibilités, ou l'en retire.
  * Seul l'identifiant Lichess part : la Cloud Function relit elle-même la partie.
  */
 @Injectable({ providedIn: 'root' })
 export class PartageService {
-  private readonly _code = signal(this.lireCode());
-  readonly aUnCode = () => !!this._code();
+  private readonly acces = inject(AccesService);
+  /** Sans le lien d'invitation, les parties restent sur l'appareil. */
+  readonly peutAjouter = () => !!this.acces.code();
 
-  /** Avec un nouveau code, il n'est retenu que si le serveur l'accepte. */
-  async enregistrer(partie: Partie, nouveauCode?: string): Promise<EnBase> {
-    const cle = nouveauCode?.trim().toLowerCase() || this._code();
-    if (!cle) throw new CodeRefuse('Il manque le code du club.');
+  async enregistrer(partie: Partie): Promise<EnBase> {
     try {
-      const enBase = await this.appeler<EnBase>('enregistrerPartie', {
-        cle,
+      return await this.appeler<EnBase>('enregistrerPartie', {
+        cle: this.acces.code(),
         lichess: partie.id,
         camp: partie.camp,
       });
-      this.retenir(cle);
-      return enBase;
     } catch (e) {
-      if (e instanceof CodeRefuse) this.retenir('');
+      if (e instanceof AccesRefuse) this.acces.oublier();
       throw e;
     }
   }
@@ -50,32 +45,15 @@ export class PartageService {
     } catch (e) {
       const { code, message } = e as { code?: string; message?: string };
       if (code === 'functions/permission-denied') {
-        throw new CodeRefuse("Ce n'est pas le code du club.");
+        throw new AccesRefuse("Ton lien d'invitation ne marche plus. Demandes-en un nouveau.");
       }
       // Ces erreurs portent un message écrit pour le joueur par la fonction.
       const lisible = ['not-found', 'failed-precondition', 'resource-exhausted', 'unavailable'];
       throw new ErreurPartage(
         message && lisible.includes(code?.replace('functions/', '') ?? '')
           ? message
-          : "L'arbre du club ne répond pas. Réessaie dans un instant.",
+          : "L'arbre des possibilités ne répond pas. Réessaie dans un instant.",
       );
-    }
-  }
-
-  private lireCode(): string {
-    try {
-      return localStorage.getItem(CLE_CODE) ?? '';
-    } catch {
-      return '';
-    }
-  }
-
-  private retenir(code: string): void {
-    this._code.set(code);
-    try {
-      localStorage.setItem(CLE_CODE, code);
-    } catch {
-      // Navigation privée : le code sera redemandé.
     }
   }
 }

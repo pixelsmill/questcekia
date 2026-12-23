@@ -10,7 +10,7 @@ const CLE_PSEUDO = 'kia.pseudo';
 
 /**
  * Parties partagées par le joueur.
- * La liste reste sur son appareil ; `PartageService` les ajoute à l'arbre du club.
+ * La liste reste sur son appareil ; `PartageService` les ajoute à l'arbre des possibilités.
  */
 @Injectable({ providedIn: 'root' })
 export class PartiesService {
@@ -37,7 +37,7 @@ export class PartiesService {
     return partie;
   }
 
-  /** Retient que la partie compte dans l'arbre du club. */
+  /** Retient que la partie compte dans l'arbre des possibilités. */
   noterEnBase(id: string, enBase: EnBase): void {
     this.garder(this._parties().map((p) => (p.id === id ? { ...p, enBase } : p)));
   }

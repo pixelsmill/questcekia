@@ -14,7 +14,7 @@ export interface PartieRecue {
 export interface Partie extends PartieRecue {
   /** Camp du joueur qui partage sa partie. */
   camp: Couleur;
-  /** Présent quand la partie compte dans l'arbre du club. */
+  /** Présent quand la partie compte dans l'arbre des possibilités. */
   enBase?: EnBase;
 }
 
