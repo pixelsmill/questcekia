@@ -74,7 +74,14 @@
   >
     <tabler-icon icon="arrow-left" [size]="32" [stroke]="3.2" />
   </button>
-  @if (auDepart() && !ficheOuverte()) {
+  @if (voix.etat() === 'actif') {
+    <div class="navigation__centre navigation__centre--voix">
+      <p class="navigation__temps" role="timer" aria-label="Enregistrement en cours">
+        {{ tempsVoix() }}
+      </p>
+      <button type="button" class="navigation__finir" (click)="finirVoix()">J'ai fini</button>
+    </div>
+  } @else if (auDepart() && !ficheOuverte()) {
     <!-- Place libre : le rappel de la partie est dans le bandeau. -->
   } @else if (fiche(); as f) {
     @if (nav.partie() && !auDepart()) {
@@ -99,10 +106,25 @@
       <strong>Tu essaies</strong>
       <span>depuis le coup {{ coupDepart() }}</span>
     </p>
-  } @else if (!nav.partie()) {
+  } @else if (!nav.partie() && !enregistreur()) {
     <h2 class="navigation__centre" [class.navigation__centre--noirs]="!traitAuxBlancs()">
       {{ question() }}
     </h2>
+  }
+  @if (enregistreur() && voix.etat() !== 'actif') {
+    <button
+      type="button"
+      class="navigation__micro"
+      [class.navigation__micro--seul]="microSeul()"
+      aria-label="Enregistrer"
+      [disabled]="voix.etat() === 'demande'"
+      (click)="voix.commencer()"
+    >
+      <tabler-icon icon="microphone" [size]="32" [stroke]="2.4" />
+      @if (microSeul()) {
+        <span>Enregistrer</span>
+      }
+    </button>
   }
   <button
     type="button"
@@ -114,6 +136,10 @@
     <tabler-icon icon="arrow-right" [size]="32" [stroke]="3.2" />
   </button>
 </div>
+
+@if (enregistreur()) {
+  <p class="consigne consigne--voix" role="alert">{{ voix.erreur() }}</p>
+}
 
 @if (fiche(); as f) {
   @if (ficheVisible()) {

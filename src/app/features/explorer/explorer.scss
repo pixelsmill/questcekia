@@ -100,6 +100,14 @@
   padding: 0 var(--marge) 24px;
   font-size: 16px;
   line-height: 21px;
+
+  &--voix {
+    font-weight: 700;
+
+    &:empty {
+      display: none;
+    }
+  }
 }
 
 /* Précédent et suivant aux deux bords, toujours à la même place. Au milieu : la fiche ou la question. */
@@ -180,6 +188,74 @@
     &--fiche {
       cursor: pointer;
     }
+
+    &--voix {
+      padding: 12px;
+      gap: 8px;
+    }
+  }
+
+  &__temps {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+
+    &::before {
+      content: '';
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--creme);
+      animation: voix 1.4s ease-in-out infinite;
+    }
+  }
+
+  &__finir {
+    min-height: 56px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 8px;
+    background: var(--creme);
+    color: var(--encre);
+    font: 700 20px var(--police-titre);
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  &__micro {
+    flex: none;
+    width: 64px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 3px solid var(--encre);
+    border-radius: 10px;
+    background: var(--clair);
+    color: var(--encre);
+    font: 700 24px var(--police-titre);
+    text-transform: uppercase;
+    cursor: pointer;
+
+    &--seul {
+      flex: 1;
+    }
+  }
+}
+
+@keyframes voix {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navigation__temps::before {
+    animation: none;
   }
 }
 

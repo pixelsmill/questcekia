@@ -300,6 +300,9 @@ c'était exceptionnel : on ne sait pas encore s'il est plus à l'aise avec une p
 - **L'IA prépare les fiches, Paul relit et publie.** Elle n'ajoute aucun coup, ne juge pas, ne publie rien.
 - **Corriger une fiche bloc par bloc** : « Redire » (voix gardée, l'IA met au propre) ou « Écrire » (clavier, sans IA).
   L'ancienne version est gardée. La position d'une fiche ne se change pas.
+- **Première brique, l'enregistreur** : `/#enregistreur` montre le bouton (`/#enregistreur=non` l'enlève). Tout reste sur le
+  téléphone (IndexedDB, écrit toutes les deux secondes) ; « Les voix » permet de réécouter, récupérer, effacer. Changer
+  d'écran termine l'enregistrement et le garde. À essayer sur un vrai téléphone avant de voir Paul.
 - **Avant** : les fiches doivent passer du code à la base. Le serveur se livre depuis le PC.
 - **À choisir** : le service qui convertit la voix en texte, la durée maximale, ce qu'on garde une fois la fiche validée.
 

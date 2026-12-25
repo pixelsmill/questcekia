@@ -16,7 +16,10 @@ import { TablerIconComponent } from '@tabler/icons-angular';
 import { Chess } from 'chess.js';
 import { Couleur, Coup, FEN_DEPART, Fleche } from '../../models/echecs.model';
 import { Partie } from '../../models/partie.model';
+import { AccesService } from '../../services/acces.service';
 import { ArbreService } from '../../services/arbre.service';
+import { dureeEnClair } from '../../services/enregistrement-fichiers';
+import { EnregistreurService } from '../../services/enregistreur.service';
 import { FichesService } from '../../services/fiches.service';
 import { GameNavigationService } from '../../services/game-navigation.service';
 import { enFrancais, listeCoups, titreCoup } from '../../services/notation';
@@ -47,6 +50,10 @@ export class ExplorerComponent {
   private readonly parties = inject(PartiesService);
   private readonly arbre = inject(ArbreService);
   private readonly router = inject(Router);
+  readonly voix = inject(EnregistreurService);
+  /** Montré seulement à qui a ouvert le lien de l'enregistreur. */
+  readonly enregistreur = inject(AccesService).enregistreur;
+  readonly tempsVoix = computed(() => dureeEnClair(this.voix.duree() * 1000));
 
   /** Coups joués depuis la position affichée, dans les parties en base. */
   readonly coupsJoues = resource({
@@ -124,6 +131,10 @@ export class ExplorerComponent {
       fiches: croisees.filter((_, i) => coups[i] === coup),
     }));
   });
+  /** Rien d'autre entre les flèches : le bouton prend toute la place. */
+  readonly microSeul = computed(() =>
+    this.auDepart() ? !this.ficheOuverte() : !this.fiche() && this.nav.detour() === null,
+  );
   /** Une fiche en plus de celle du départ, que toutes les parties ont. */
   readonly croiseUneFiche = computed(() =>
     this.fichesPartie().some((g) => g.fiches.some((c) => c.index >= 0)),
@@ -228,6 +239,17 @@ export class ExplorerComponent {
   ouvrirPartie({ partie, index }: { partie: Partie; index: number }): void {
     this.parties.ouvrir(partie, index);
     void this.router.navigateByUrl(`/mes-parties/${partie.id}`);
+  }
+
+  async finirVoix(): Promise<void> {
+    await this.voix.terminer();
+    void this.router.navigateByUrl('/enregistrements');
+  }
+
+  /** Changer d'écran termine l'enregistrement, et le garde. */
+  async quitter(): Promise<boolean> {
+    await this.voix.terminer();
+    return true;
   }
 
   avancer(): void {

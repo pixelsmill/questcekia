@@ -1,0 +1,38 @@
+<app-bandeau>
+  <a class="bouton-retour" routerLink="/mes-parties">
+    <tabler-icon icon="arrow-back-up" [size]="22" [stroke]="3" /> Mes parties
+  </a>
+</app-bandeau>
+<h1 class="titre">Les voix</h1>
+<p class="intro">
+  Elles sont seulement sur ce téléphone. Récupère-les vite : la voix, et ce que montrait
+  l'échiquier.
+</p>
+<p class="message" role="status">{{ message() }}</p>
+
+@if (lignes(); as l) {
+  <ul class="voix">
+    @for (v of l; track v.e.id) {
+      <li class="voix__ligne">
+        <div class="voix__entete">
+          <h2 class="voix__titre">{{ v.e.titre }}</h2>
+          <button
+            type="button"
+            class="voix__effacer"
+            [attr.aria-label]="'Effacer la voix du ' + v.quand"
+            (click)="effacer(v)"
+          >
+            <tabler-icon icon="trash" [size]="22" [stroke]="2.4" />
+          </button>
+        </div>
+        <p class="voix__meta">{{ v.quand }} · {{ v.meta }}</p>
+        <audio class="voix__lecteur" controls preload="metadata" [src]="v.url"></audio>
+        <button type="button" class="voix__recuperer" (click)="recuperer(v)">
+          Récupérer <tabler-icon icon="upload" [size]="24" [stroke]="3" />
+        </button>
+      </li>
+    } @empty {
+      <li>Rien pour l'instant. Ouvre une partie, puis touche « Enregistrer » entre les flèches.</li>
+    }
+  </ul>
+}

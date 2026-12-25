@@ -13,6 +13,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { TablerIconComponent } from '@tabler/icons-angular';
 import { Couleur, FEN_DEPART } from '../../models/echecs.model';
 import { Partie, PartieRecue } from '../../models/partie.model';
+import { AccesService } from '../../services/acces.service';
 import { FicheCroisee, FichesService, Rencontre } from '../../services/fiches.service';
 import { ErreurPartage, LichessService } from '../../services/lichess.service';
 import { PartageService } from '../../services/partage.service';
@@ -38,6 +39,7 @@ export class MesPartiesComponent {
   private readonly champ = viewChild<ElementRef<HTMLInputElement>>('lien');
   private readonly question = viewChild<ElementRef<HTMLElement>>('question');
 
+  readonly enregistreur = inject(AccesService).enregistreur;
   readonly peutColler = !!globalThis.navigator?.clipboard?.readText;
   readonly peutAjouter = this.partage.peutAjouter;
   readonly ouvert = signal(false);
@@ -133,6 +135,10 @@ export class MesPartiesComponent {
   choisir(camp: Couleur): void {
     const partie = this.aConfirmer();
     if (partie) this.garder(partie, camp);
+  }
+
+  voirVoix(): void {
+    void this.router.navigateByUrl('/enregistrements');
   }
 
   /** Ferme le panneau ; une partie qui croise une fiche s'ouvre tout de suite dessus. */

@@ -80,6 +80,10 @@
   }
 </section>
 
+@if (enregistreur()) {
+  <button type="button" class="voix" (click)="voirVoix()">Les voix enregistrées</button>
+}
+
 <p class="souci" role="alert">{{ souci() }}</p>
 
 @if (lignes().length) {

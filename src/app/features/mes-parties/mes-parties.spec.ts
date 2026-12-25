@@ -3,6 +3,7 @@ import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
 import { provideTablerIcons, IconTrash, IconUpload, IconX } from '@tabler/icons-angular';
 import { vi } from 'vitest';
 import { PartieRecue } from '../../models/partie.model';
+import { AccesService } from '../../services/acces.service';
 import { ChessService } from '../../services/chess.service';
 import { GameNavigationService } from '../../services/game-navigation.service';
 import { ErreurPartage, LichessService } from '../../services/lichess.service';
@@ -53,6 +54,7 @@ describe('MesPartiesComponent', () => {
         provideTablerIcons({ IconTrash, IconUpload, IconX }),
         { provide: LichessService, useValue: { lirePartie } },
         { provide: PartageService, useValue: { enregistrer, retirer, peutAjouter: () => invite } },
+        { provide: AccesService, useValue: { enregistreur: () => false } },
         { provide: Router, useValue: { navigateByUrl } },
         {
           provide: ActivatedRoute,

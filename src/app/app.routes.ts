@@ -1,4 +1,8 @@
 import { Routes } from '@angular/router';
+import type { ExplorerComponent } from './features/explorer/explorer';
+
+/** On ne quitte pas l'échiquier avant que la voix soit entièrement écrite. */
+const voixGardee = [(ecran: ExplorerComponent) => ecran.quitter()];
 
 export const routes: Routes = [
   {
@@ -16,11 +20,13 @@ export const routes: Routes = [
     path: 'fiches/:numero',
     title: "Fiche · Qu'est-ce KIA ?",
     loadComponent: () => import('./features/explorer/explorer').then((m) => m.ExplorerComponent),
+    canDeactivate: voixGardee,
   },
   {
     path: 'explorer',
     title: "Explorer · Qu'est-ce KIA ?",
     loadComponent: () => import('./features/explorer/explorer').then((m) => m.ExplorerComponent),
+    canDeactivate: voixGardee,
   },
   {
     path: 'mes-parties',
@@ -33,6 +39,13 @@ export const routes: Routes = [
     path: 'mes-parties/:id',
     title: "Ma partie · Qu'est-ce KIA ?",
     loadComponent: () => import('./features/explorer/explorer').then((m) => m.ExplorerComponent),
+    canDeactivate: voixGardee,
+  },
+  {
+    path: 'enregistrements',
+    title: "Les voix · Qu'est-ce KIA ?",
+    loadComponent: () =>
+      import('./features/enregistrements/enregistrements').then((m) => m.EnregistrementsComponent),
   },
   {
     path: 'installer',

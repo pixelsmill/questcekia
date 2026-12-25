@@ -2,7 +2,10 @@ import { DOCUMENT, Injectable, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 
 const CLE_CODE = 'kia.code';
+const CLE_ENREGISTREUR = 'kia.enregistreur';
 const DANS_LE_LIEN = /^#acces=(.+)$/;
+/** Rien de secret : la voix reste sur le téléphone. `#enregistreur=non` l'enlève. */
+const LIEN_ENREGISTREUR = /^#enregistreur(=non)?$/;
 
 /**
  * Le lien d'invitation (`/#acces=…`) donne le droit d'ajouter ses parties à l'arbre.
@@ -13,8 +16,11 @@ const DANS_LE_LIEN = /^#acces=(.+)$/;
 export class AccesService {
   private readonly fenetre = inject(DOCUMENT).defaultView;
   private readonly router = inject(Router);
-  private readonly _code = signal(this.lire());
+  private readonly _code = signal(this.lire(CLE_CODE));
   readonly code = this._code.asReadonly();
+  private readonly _enregistreur = signal(!!this.lire(CLE_ENREGISTREUR));
+  /** Montre le bouton « Enregistrer » de l'Explorer. */
+  readonly enregistreur = this._enregistreur.asReadonly();
 
   constructor() {
     this.recevoir();
@@ -35,8 +41,14 @@ export class AccesService {
   private recevoir(): boolean {
     const { location, history } = this.fenetre ?? {};
     const trouve = location?.hash.match(DANS_LE_LIEN);
-    if (!trouve || !location || !history) return false;
+    const enregistreur = location?.hash.match(LIEN_ENREGISTREUR);
+    if (!(trouve || enregistreur) || !location || !history) return false;
     history.replaceState(history.state, '', location.pathname + location.search);
+    if (enregistreur) {
+      this._enregistreur.set(!enregistreur[1]);
+      this.ecrire(CLE_ENREGISTREUR, enregistreur[1] ? '' : 'oui');
+    }
+    if (!trouve) return true;
     try {
       this.retenir(decodeURIComponent(trouve[1]).trim().toLowerCase());
     } catch {
@@ -45,9 +57,9 @@ export class AccesService {
     return true;
   }
 
-  private lire(): string {
+  private lire(cle: string): string {
     try {
-      return localStorage.getItem(CLE_CODE) ?? '';
+      return localStorage.getItem(cle) ?? '';
     } catch {
       return '';
     }
@@ -55,8 +67,12 @@ export class AccesService {
 
   private retenir(code: string): void {
     this._code.set(code);
+    this.ecrire(CLE_CODE, code);
+  }
+
+  private ecrire(cle: string, valeur: string): void {
     try {
-      localStorage.setItem(CLE_CODE, code);
+      localStorage.setItem(cle, valeur);
     } catch {
       // Navigation privée : l'accès vaut jusqu'à la fermeture.
     }

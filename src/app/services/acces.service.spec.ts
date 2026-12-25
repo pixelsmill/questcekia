@@ -12,6 +12,15 @@ describe('AccesService', () => {
     expect(localStorage.getItem('kia.code')).toBe('exemple un');
   });
 
+  it("montre l'enregistreur avec son lien, sans toucher à l'accès", () => {
+    localStorage.setItem('kia.code', 'exemple');
+    history.replaceState(null, '', '/#enregistreur');
+    const acces = TestBed.inject(AccesService);
+    expect(acces.enregistreur()).toBe(true);
+    expect(acces.code()).toBe('exemple');
+    expect(location.hash).toBe('');
+  });
+
   it("garde l'accès déjà donné quand on ouvre l'appli sans le lien", () => {
     localStorage.setItem('kia.code', 'exemple');
     expect(TestBed.inject(AccesService).code()).toBe('exemple');

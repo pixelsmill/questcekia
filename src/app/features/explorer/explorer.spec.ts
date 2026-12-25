@@ -1,3 +1,4 @@
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router, withRouterConfig } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -7,9 +8,11 @@ import {
   IconArrowLeft,
   IconArrowRight,
   IconHandClick,
+  IconMicrophone,
   IconX,
 } from '@tabler/icons-angular';
 import { PartiesService } from '../../services/parties.service';
+import { AccesService } from '../../services/acces.service';
 import { ArbreService, CoupJoue } from '../../services/arbre.service';
 import { GameNavigationService } from '../../services/game-navigation.service';
 import { ExplorerComponent } from './explorer';
@@ -18,9 +21,11 @@ describe('ExplorerComponent', () => {
   let fixture: ComponentFixture<ExplorerComponent>;
   let element: HTMLElement;
   let arbre: Record<string, CoupJoue[]>;
+  const enregistreur = signal(false);
 
   beforeEach(async () => {
     arbre = {};
+    enregistreur.set(false);
     await TestBed.configureTestingModule({
       imports: [ExplorerComponent],
       providers: [
@@ -32,6 +37,7 @@ describe('ExplorerComponent', () => {
           ],
           withRouterConfig({ onSameUrlNavigation: 'reload' }),
         ),
+        { provide: AccesService, useValue: { enregistreur } },
         {
           provide: ArbreService,
           useValue: { coupsDepuis: async (fen: string) => arbre[fen] ?? [] },
@@ -41,6 +47,7 @@ describe('ExplorerComponent', () => {
           IconArrowLeft,
           IconArrowRight,
           IconHandClick,
+          IconMicrophone,
           IconX,
         }),
       ],
@@ -71,6 +78,13 @@ describe('ExplorerComponent', () => {
     await RouterTestingHarness.create('/fiches/99');
     await fixture.whenStable();
     expect(TestBed.inject(Router).url).toBe('/fiches');
+  });
+
+  it("ne montre le micro qu'avec le lien de l'enregistreur", async () => {
+    expect(element.querySelector('.navigation__micro')).toBeNull();
+    enregistreur.set(true);
+    await fixture.whenStable();
+    expect(element.querySelector('.navigation__micro')).not.toBeNull();
   });
 
   it('attend le premier coup des Blancs', () => {
