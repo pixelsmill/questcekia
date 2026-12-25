@@ -37,7 +37,7 @@ describe('ExplorerComponent', () => {
           ],
           withRouterConfig({ onSameUrlNavigation: 'reload' }),
         ),
-        { provide: AccesService, useValue: { enregistreur } },
+        { provide: AccesService, useValue: { enregistreur, atelier: signal(false) } },
         {
           provide: ArbreService,
           useValue: { coupsDepuis: async (fen: string) => arbre[fen] ?? [] },

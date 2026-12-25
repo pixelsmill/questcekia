@@ -1,9 +1,11 @@
-import { DOCUMENT, Injectable, inject, signal } from '@angular/core';
+import { DOCUMENT, Injectable, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 
 const CLE_CODE = 'kia.code';
 const CLE_ENREGISTREUR = 'kia.enregistreur';
-const DANS_LE_LIEN = /^#acces=(.+)$/;
+const CLE_ATELIER = 'kia.atelier';
+/** `#acces=…` pour un joueur, `#paul=…` pour celui qui écrit les fiches. */
+const DANS_LE_LIEN = /^#(acces|paul)=(.+)$/;
 /** Rien de secret : la voix reste sur le téléphone. `#enregistreur=non` l'enlève. */
 const LIEN_ENREGISTREUR = /^#enregistreur(=non)?$/;
 
@@ -20,7 +22,10 @@ export class AccesService {
   readonly code = this._code.asReadonly();
   private readonly _enregistreur = signal(!!this.lire(CLE_ENREGISTREUR));
   /** Montre le bouton « Enregistrer » de l'Explorer. */
-  readonly enregistreur = this._enregistreur.asReadonly();
+  readonly enregistreur = computed(() => this._enregistreur() || this.atelier());
+  private readonly _atelier = signal(!!this.lire(CLE_ATELIER));
+  /** Montre l'atelier de Paul. Seul le serveur donne vraiment le droit d'écrire. */
+  readonly atelier = this._atelier.asReadonly();
 
   constructor() {
     this.recevoir();
@@ -35,6 +40,7 @@ export class AccesService {
 
   oublier(): void {
     this.retenir('');
+    this.garderAtelier(false);
   }
 
   /** Vrai si l'adresse contenait un accès. */
@@ -50,7 +56,8 @@ export class AccesService {
     }
     if (!trouve) return true;
     try {
-      this.retenir(decodeURIComponent(trouve[1]).trim().toLowerCase());
+      this.retenir(decodeURIComponent(trouve[2]).trim().toLowerCase());
+      this.garderAtelier(trouve[1] === 'paul');
     } catch {
       // Lien abîmé : on garde l'accès qu'on avait.
     }
@@ -68,6 +75,11 @@ export class AccesService {
   private retenir(code: string): void {
     this._code.set(code);
     this.ecrire(CLE_CODE, code);
+  }
+
+  private garderAtelier(oui: boolean): void {
+    this._atelier.set(oui);
+    this.ecrire(CLE_ATELIER, oui ? 'oui' : '');
   }
 
   private ecrire(cle: string, valeur: string): void {

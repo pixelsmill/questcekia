@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TablerIconComponent } from '@tabler/icons-angular';
+import { AccesService } from '../../services/acces.service';
 import { Enregistrement, EnregistrementsService } from '../../services/enregistrements.service';
 import { dureeEnClair, fichiers } from '../../services/enregistrement-fichiers';
 import { BandeauComponent } from '../../shared/bandeau/bandeau';
@@ -23,6 +24,8 @@ interface Ligne {
 })
 export class EnregistrementsComponent {
   private readonly stock = inject(EnregistrementsService);
+  private readonly router = inject(Router);
+  readonly atelier = inject(AccesService).atelier;
 
   readonly lignes = signal<Ligne[] | null>(null);
   readonly message = signal('');
@@ -49,6 +52,12 @@ export class EnregistrementsComponent {
       setTimeout(() => URL.revokeObjectURL(url), 60_000);
     }
     this.message.set('Deux fichiers sont dans tes téléchargements : la voix et le journal.');
+  }
+
+  /** Une voix faite avant d'avoir le lien de l'atelier : on peut encore l'y envoyer. */
+  async versAtelier({ e }: Ligne): Promise<void> {
+    await this.stock.garder({ ...e, atelier: true });
+    void this.router.navigateByUrl('/atelier');
   }
 
   async effacer(ligne: Ligne): Promise<void> {

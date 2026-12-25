@@ -1,0 +1,157 @@
+<app-bandeau>
+  <a class="bouton-retour" routerLink="/atelier">
+    <tabler-icon icon="arrow-back-up" [size]="22" [stroke]="3" /> L'atelier
+  </a>
+</app-bandeau>
+
+@if (fiche(); as f) {
+  <h1 class="titre">{{ brouillon ? 'À relire' : 'Fiche #' + f.numero }}</h1>
+
+  @if (doute()) {
+    <p class="doute"><strong>À vérifier :</strong> {{ doute() }}</p>
+  }
+
+  <app-echiquier
+    class="plateau"
+    [fen]="fen()"
+    [fleches]="f.fleches"
+    [interactif]="!!brouillon"
+    [label]="'Position de la fiche, après ' + ligne()"
+    (coup)="jouer($event)"
+  />
+  <p class="ligne">{{ ligne() }}</p>
+  @if (brouillon) {
+    <div class="position">
+      <p>Pas la bonne position ? Joue les coups, ou recule.</p>
+      <button type="button" class="petit" [disabled]="!f.coups" (click)="reculer()">
+        <tabler-icon icon="arrow-left" [size]="22" [stroke]="3" /> Reculer
+      </button>
+    </div>
+  }
+
+  @for (b of blocs(); track b.id) {
+    <section class="bloc">
+      <h2 class="bloc__nom">{{ b.nom }}</h2>
+
+      @if (ecrit() === b.id) {
+        <form (submit)="valider($event, b.id)">
+          @if (b.id === 'fin') {
+            <input
+              name="titre"
+              class="champ"
+              type="text"
+              aria-label="Titre de ce bloc"
+              placeholder="Titre de ce bloc"
+              [value]="f.contenu.fin.titre"
+            />
+          }
+          <textarea
+            name="texte"
+            class="champ"
+            [rows]="b.id === 'titre' ? 2 : 5"
+            [attr.aria-label]="b.nom"
+            [value]="texte(b.id)"
+          ></textarea>
+          <div class="boutons">
+            <button type="submit" class="petit petit--plein">C'est bon</button>
+            <button type="button" class="petit" (click)="ecrit.set(null)">Annuler</button>
+          </div>
+        </form>
+      } @else {
+        @for (p of b.phrases; track $index) {
+          <p class="bloc__texte">{{ p || 'Rien pour l’instant.' }}</p>
+        }
+
+        @if (propose(); as n) {
+          @if (n.bloc === b.id) {
+            <div class="nouveau" role="status">
+              <strong>Le nouveau{{ n.titre ? ' : ' + n.titre : '' }}</strong>
+              <p class="bloc__texte nouveau__texte">{{ n.texte }}</p>
+              @if (n.doute) {
+                <p class="bloc__texte"><strong>À vérifier :</strong> {{ n.doute }}</p>
+              }
+              <div class="boutons">
+                <button type="button" class="petit petit--plein" (click)="garderNouveau()">
+                  Garder le nouveau
+                </button>
+                <button type="button" class="petit" (click)="propose.set(null)">
+                  Garder l'ancien
+                </button>
+              </div>
+            </div>
+          }
+        }
+
+        @if (redit() === b.id) {
+          <div class="ecoute" role="status">
+            @if (attente()) {
+              <span>On met au propre…</span>
+            } @else {
+              <span>Je t'écoute {{ temps() }}</span>
+              <button type="button" class="petit" (click)="finirRedire()">J'ai fini</button>
+            }
+          </div>
+        } @else if (propose()?.bloc !== b.id) {
+          <div class="boutons">
+            <button
+              type="button"
+              class="petit"
+              [disabled]="!!redit()"
+              [attr.aria-label]="'Redire : ' + b.nom"
+              (click)="commencerRedire(b.id)"
+            >
+              <tabler-icon icon="microphone" [size]="22" [stroke]="2.4" /> Redire
+            </button>
+            <button
+              type="button"
+              class="petit"
+              [disabled]="!!redit()"
+              [attr.aria-label]="'Écrire : ' + b.nom"
+              (click)="ecrit.set(b.id)"
+            >
+              <tabler-icon icon="pencil" [size]="22" [stroke]="2.4" /> Écrire
+            </button>
+          </div>
+        }
+      }
+    </section>
+  }
+
+  @if (extrait()) {
+    <details class="extrait">
+      <summary>Ce que tu as dit</summary>
+      <p>{{ extrait() }}</p>
+    </details>
+  }
+
+  <p class="souci" role="alert">{{ erreur() || voix.erreur() }}</p>
+  @if (remplace(); as r) {
+    <p class="remplace">Elle remplacera la fiche #{{ r.numero }}, « {{ r.titre }} ».</p>
+  }
+  <button
+    type="button"
+    class="publier"
+    [disabled]="enCours() || !!redit() || !!ecrit() || !!propose() || (!brouillon && !modifiee())"
+    (click)="publier()"
+  >
+    {{ enCours() ? 'Attends…' : 'Publier' }}
+  </button>
+  <div class="boutons boutons--fin">
+    @if (brouillon) {
+      <button type="button" class="petit" [disabled]="enCours()" (click)="jeter()">
+        Jeter ce brouillon
+      </button>
+    } @else {
+      @if (peutRevenir()) {
+        <button type="button" class="petit" [disabled]="enCours()" (click)="revenir()">
+          Version d'avant
+        </button>
+      }
+      <button type="button" class="petit" [disabled]="enCours()" (click)="retirer()">
+        Retirer la fiche
+      </button>
+    }
+  </div>
+} @else {
+  <p class="souci" role="alert">{{ erreur() }}</p>
+}

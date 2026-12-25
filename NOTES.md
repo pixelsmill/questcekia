@@ -303,8 +303,14 @@ c'était exceptionnel : on ne sait pas encore s'il est plus à l'aise avec une p
 - **Première brique, l'enregistreur** : `/#enregistreur` montre le bouton (`/#enregistreur=non` l'enlève). Tout reste sur le
   téléphone (IndexedDB, écrit toutes les deux secondes) ; « Les voix » permet de réécouter, récupérer, effacer. Changer
   d'écran termine l'enregistrement et le garde. À essayer sur un vrai téléphone avant de voir Paul.
-- **Avant** : les fiches doivent passer du code à la base. Le serveur se livre depuis le PC.
-- **À choisir** : le service qui convertit la voix en texte, la durée maximale, ce qu'on garde une fois la fiche validée.
+- **L'atelier, codé le 25/12, pas encore essayé en vrai** : `/#paul=LE_CODE` ajoute l'onglet « Atelier » (à relire, parties à
+  commenter, positions sans fiche, voix) et « Modifier » sur les fiches. Mise en service depuis le PC :
+  `docs/espace-paul.md`. Essayé avec une copie locale de Firebase et un faux Claude ; ni la vraie conversion de la voix,
+  ni un vrai tri.
+- Les fiches de Paul sont en base (`fiches/`) et remplacent celles de l'appli, qui restent dans le code. Une seule fiche
+  par position.
+- Voix en texte : Google Speech-to-Text, au plus vingt minutes par enregistrement. Tout est gardé.
+- **Pas fait** : faire écouter Paul aux joueurs, bloc par bloc. À voir avec lui.
 
 ## Le cœur du projet : ranger ce que Paul raconte (réflexion du 08/12/2026, rien de décidé)
 

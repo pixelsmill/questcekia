@@ -30,6 +30,11 @@
         <button type="button" class="voix__recuperer" (click)="recuperer(v)">
           Récupérer <tabler-icon icon="upload" [size]="24" [stroke]="3" />
         </button>
+        @if (atelier()) {
+          <button type="button" class="voix__recuperer voix__atelier" (click)="versAtelier(v)">
+            En tirer des fiches <tabler-icon icon="arrow-right" [size]="24" [stroke]="3" />
+          </button>
+        }
       </li>
     } @empty {
       <li>Rien pour l'instant. Ouvre une partie, puis touche « Enregistrer » entre les flèches.</li>

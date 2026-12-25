@@ -12,6 +12,18 @@ describe('AccesService', () => {
     expect(localStorage.getItem('kia.code')).toBe('exemple un');
   });
 
+  it("ouvre l'atelier avec le lien de Paul, et le referme avec celui d'un joueur", () => {
+    history.replaceState(null, '', '/#paul=Exemple');
+    const acces = TestBed.inject(AccesService);
+    expect(acces.code()).toBe('exemple');
+    expect(acces.atelier()).toBe(true);
+    expect(acces.enregistreur()).toBe(true);
+    expect(location.hash).toBe('');
+    acces.oublier();
+    expect(acces.atelier()).toBe(false);
+    expect(localStorage.getItem('kia.atelier')).toBe('');
+  });
+
   it("montre l'enregistreur avec son lien, sans toucher à l'accès", () => {
     localStorage.setItem('kia.code', 'exemple');
     history.replaceState(null, '', '/#enregistreur');

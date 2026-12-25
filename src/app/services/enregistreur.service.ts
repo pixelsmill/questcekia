@@ -1,4 +1,5 @@
 import { DOCUMENT, Injectable, effect, inject, signal, untracked } from '@angular/core';
+import { AccesService } from './acces.service';
 import { EnregistrementsService, Enregistrement } from './enregistrements.service';
 import { GameNavigationService } from './game-navigation.service';
 
@@ -17,6 +18,7 @@ export class EnregistreurService {
   private readonly nav = inject(GameNavigationService);
   private readonly stock = inject(EnregistrementsService);
   private readonly document = inject(DOCUMENT);
+  private readonly acces = inject(AccesService);
 
   private readonly _etat = signal<'repos' | 'demande' | 'actif'>('repos');
   readonly etat = this._etat.asReadonly();
@@ -28,7 +30,7 @@ export class EnregistreurService {
   private micro: MediaRecorder | null = null;
   private depart = 0;
   private ecritures: Promise<void> = Promise.resolve();
-  private termine: Promise<void> = Promise.resolve();
+  private termine: Promise<Enregistrement | null> = Promise.resolve(null);
   private veille: WakeLockSentinel | null = null;
 
   constructor() {
@@ -45,7 +47,8 @@ export class EnregistreurService {
     });
   }
 
-  async commencer(): Promise<void> {
+  /** `max` : durée au bout de laquelle l'enregistrement s'arrête, et se garde. */
+  async commencer({ max = this.max(), bloc = false } = {}): Promise<void> {
     if (this._etat() !== 'repos') return;
     this.erreur.set('');
     this._etat.set('demande');
@@ -53,7 +56,12 @@ export class EnregistreurService {
     try {
       flux = await navigator.mediaDevices.getUserMedia({ audio: true });
       const type = FORMATS.find((f) => MediaRecorder.isTypeSupported(f));
-      this.demarrer(flux, new MediaRecorder(flux, { mimeType: type, audioBitsPerSecond: DEBIT }));
+      this.demarrer(
+        flux,
+        new MediaRecorder(flux, { mimeType: type, audioBitsPerSecond: DEBIT }),
+        max,
+        bloc,
+      );
     } catch (e) {
       flux?.getTracks().forEach((piste) => piste.stop());
       this.enCours = null;
@@ -67,12 +75,14 @@ export class EnregistreurService {
   }
 
   /** Rend la main une fois tout écrit sur le téléphone. */
-  async terminer(): Promise<void> {
+  async terminer(): Promise<Enregistrement | null> {
     if (this.micro?.state === 'recording') this.micro.stop();
-    await this.termine;
+    const e = await this.termine;
+    this.termine = Promise.resolve(null);
+    return e;
   }
 
-  private demarrer(flux: MediaStream, micro: MediaRecorder): void {
+  private demarrer(flux: MediaStream, micro: MediaRecorder, max: number, bloc: boolean): void {
     const partie = this.nav.partie();
     const debut = new Date().toISOString();
     const e: Enregistrement = {
@@ -83,6 +93,7 @@ export class EnregistreurService {
       partie: partie?.id ?? null,
       titre: partie ? `Partie contre ${partie.adversaire}` : 'Explorer',
       journal: [],
+      ...(bloc ? { bloc } : this.acces.atelier() ? { atelier: true } : {}),
     };
     let n = 0;
     micro.ondataavailable = ({ data }) => {
@@ -101,7 +112,7 @@ export class EnregistreurService {
         void this.veille?.release().catch(() => undefined);
         this.veille = null;
         this._etat.set('repos');
-        ok();
+        ok(e);
       };
     });
     for (const piste of flux.getAudioTracks()) {
@@ -111,13 +122,21 @@ export class EnregistreurService {
     micro.start(MORCEAU);
     this.depart = performance.now();
     this.duree.set(0);
-    const horloge = setInterval(() => this.duree.set(Math.floor(this.temps() / 1000)), 250);
+    const horloge = setInterval(() => {
+      this.duree.set(Math.floor(this.temps() / 1000));
+      if (this.temps() > max && micro.state === 'recording') micro.stop();
+    }, 250);
     this.micro = micro;
     this.enCours = e;
     this._etat.set('actif');
     void this.garderAllume();
     // Demande au navigateur de ne pas faire le ménage tout seul.
     void navigator.storage?.persist?.().catch(() => false);
+  }
+
+  /** Le service qui convertit la voix en texte s'arrête à vingt minutes. */
+  private max(): number {
+    return this.acces.atelier() ? 19.5 * 60_000 : Infinity;
   }
 
   private temps(): number {

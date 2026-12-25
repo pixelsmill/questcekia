@@ -2,11 +2,14 @@ rules_version = '2';
 
 // Lignes `passages` : une par position traversée dans une partie (position, partie, demiCoup, coup, origine).
 // Lisibles par tous : c'est l'arbre des coups joués, sans nom ni lien Lichess.
-// Parties (`parties/`), clés d'accès (`cles/`) et compteur d'usage (`usage/`) restent fermés :
-// ils s'ouvriront avec le lot « accès par lien secret ». Personne n'écrit depuis l'appli pour l'instant.
+// Tout le reste est fermé : parties, clés d'accès, voix, brouillons, compteurs. Seules les fonctions y touchent.
 service cloud.firestore {
   match /databases/{database}/documents {
     match /passages/{passage} {
+      allow read: if true;
+    }
+    // Fiches publiées par Paul : lues par tous, écrites seulement par la fonction `atelier`.
+    match /fiches/{fiche} {
       allow read: if true;
     }
     match /{document=**} {

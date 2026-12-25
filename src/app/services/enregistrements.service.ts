@@ -23,6 +23,10 @@ export interface Enregistrement {
   partie: string | null;
   titre: string;
   journal: Repere[];
+  /** À envoyer au serveur, qui en tirera des fiches. */
+  atelier?: boolean;
+  /** Un bloc de fiche redit : envoyé aussitôt par l'écran de relecture. */
+  bloc?: boolean;
 }
 
 const BASE = 'kia-enregistrements';

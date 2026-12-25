@@ -4,21 +4,21 @@
  * resumerFiche : transforme ce que Paul a raconté (transcription) en brouillon de fiche,
  * en flux, avec Claude. La clé Anthropic reste côté serveur (secret Firebase).
  * enregistrerPartie, retirerPartie : voir parties.ts.
+ * envoyerVoix, traiterVoix, redireBloc : voir voix.ts. atelier : voir atelier.ts.
  * Repris de ilovecards (src/app/api/generate/route.ts) : refus si non autorisé, plafond d'usage, flux.
  */
 import Anthropic from '@anthropic-ai/sdk';
 import { initializeApp } from 'firebase-admin/app';
-import { defineSecret, defineString } from 'firebase-functions/params';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import { compterAppel, verifierCle } from './acces.js';
+import { ANTHROPIC_API_KEY, MODELE_CLAUDE } from './claude.js';
 
+export { atelier } from './atelier.js';
 export { enregistrerPartie, retirerPartie } from './parties.js';
+export { envoyerVoix, redireBloc, traiterVoix } from './voix.js';
 
 initializeApp();
 
-const ANTHROPIC_API_KEY = defineSecret('ANTHROPIC_API_KEY');
-/** Modèle réglable au déploiement (fichier functions/.env ou question de la CLI), Haiku récent par défaut. */
-const MODELE_CLAUDE = defineString('MODELE_CLAUDE', { default: 'claude-haiku-5-5' });
 /** Nombre d'appels à Claude autorisés par jour, tous utilisateurs confondus. */
 const PLAFOND_JOUR = 30;
 const TEXTE_MAX = 20_000;
@@ -57,7 +57,10 @@ export const resumerFiche = onCall(
       throw new HttpsError('invalid-argument', 'La transcription est vide.');
     }
     if (transcription.length > TEXTE_MAX) {
-      throw new HttpsError('invalid-argument', `Transcription trop longue (${TEXTE_MAX} caractères au plus).`);
+      throw new HttpsError(
+        'invalid-argument',
+        `Transcription trop longue (${TEXTE_MAX} caractères au plus).`,
+      );
     }
     const position = typeof demande.position === 'string' ? demande.position.trim() : '';
 

@@ -1,8 +1,11 @@
 import { Routes } from '@angular/router';
 import type { ExplorerComponent } from './features/explorer/explorer';
+import type { RelireComponent } from './features/relire/relire';
 
 /** On ne quitte pas l'échiquier avant que la voix soit entièrement écrite. */
 const voixGardee = [(ecran: ExplorerComponent) => ecran.quitter()];
+const rienPerdre = [(ecran: RelireComponent) => ecran.quitter()];
+const relire = () => import('./features/relire/relire').then((m) => m.RelireComponent);
 
 export const routes: Routes = [
   {
@@ -40,6 +43,23 @@ export const routes: Routes = [
     title: "Ma partie · Qu'est-ce KIA ?",
     loadComponent: () => import('./features/explorer/explorer').then((m) => m.ExplorerComponent),
     canDeactivate: voixGardee,
+  },
+  {
+    path: 'atelier',
+    title: "L'atelier · Qu'est-ce KIA ?",
+    loadComponent: () => import('./features/atelier/atelier').then((m) => m.AtelierComponent),
+  },
+  {
+    path: 'atelier/brouillon/:id',
+    title: "À relire · Qu'est-ce KIA ?",
+    loadComponent: relire,
+    canDeactivate: rienPerdre,
+  },
+  {
+    path: 'atelier/fiche/:numero',
+    title: "Modifier une fiche · Qu'est-ce KIA ?",
+    loadComponent: relire,
+    canDeactivate: rienPerdre,
   },
   {
     path: 'enregistrements',

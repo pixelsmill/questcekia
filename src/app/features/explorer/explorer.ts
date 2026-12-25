@@ -50,9 +50,17 @@ export class ExplorerComponent {
   private readonly parties = inject(PartiesService);
   private readonly arbre = inject(ArbreService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   readonly voix = inject(EnregistreurService);
   /** Montré seulement à qui a ouvert le lien de l'enregistreur. */
   readonly enregistreur = inject(AccesService).enregistreur;
+  readonly atelier = inject(AccesService).atelier;
+  /** Paul ouvre les parties des autres depuis son atelier : la croix l'y ramène. */
+  readonly retourPartie = computed(() =>
+    this.atelier() && !this.parties.parties().some((p) => p.id === this.nav.partie()?.id)
+      ? '/atelier'
+      : '/mes-parties',
+  );
   readonly tempsVoix = computed(() => dureeEnClair(this.voix.duree() * 1000));
 
   /** Coups joués depuis la position affichée, dans les parties en base. */
@@ -205,14 +213,12 @@ export class ExplorerComponent {
   });
 
   constructor() {
-    inject(ActivatedRoute)
-      .paramMap.pipe(takeUntilDestroyed())
-      .subscribe((params) => {
-        const numero = params.get('numero');
-        this.depuisListe.set(!!numero);
-        if (numero) this.montrerFiche(numero);
-        else this.arriver(params.get('id'));
-      });
+    this.route.paramMap.pipe(takeUntilDestroyed()).subscribe((params) => {
+      const numero = params.get('numero');
+      this.depuisListe.set(!!numero);
+      if (numero) void this.montrerFiche(numero);
+      else this.arriver(params.get('id'));
+    });
     // Onglet « Explorer » touché alors qu'on y est déjà : l'adresse ne change pas, on repart quand même.
     this.router.events.pipe(takeUntilDestroyed()).subscribe((e) => {
       if (e instanceof NavigationEnd && e.urlAfterRedirects === '/explorer') this.arriver(null);
@@ -243,7 +249,7 @@ export class ExplorerComponent {
 
   async finirVoix(): Promise<void> {
     await this.voix.terminer();
-    void this.router.navigateByUrl('/enregistrements');
+    void this.router.navigateByUrl(this.atelier() ? '/atelier' : '/enregistrements');
   }
 
   /** Changer d'écran termine l'enregistrement, et le garde. */
@@ -274,29 +280,47 @@ export class ExplorerComponent {
     if (event.key === 'ArrowRight') this.avancer();
   }
 
+  /** Depuis l'atelier, `?coups=Nf3 d5` ouvre l'Explorer sur une position à raconter. */
+  private coupsDemandes(): string {
+    const coups = this.route.snapshot.queryParamMap.get('coups') ?? '';
+    try {
+      this.nav.positionApres(coups);
+      return coups;
+    } catch {
+      return '';
+    }
+  }
+
   /** L'adresse dit où on est : une partie, ou l'exploration libre, qui repart du début. */
   private arriver(id: string | null): void {
     if (!id) {
       this.nav.reinitialiser();
       this.ficheOuverte.set(false);
+      this.jouerLigne(this.coupsDemandes());
       return;
     }
     if (this.nav.partie()?.id === id) return;
     const partie = this.parties.parties().find((p) => p.id === id);
     if (partie) this.parties.ouvrir(partie);
-    else void this.router.navigateByUrl('/mes-parties');
+    else void this.router.navigateByUrl(this.retourPartie());
   }
 
   /** Depuis la liste des fiches : ses coups sont joués, et elle est ouverte. */
-  private montrerFiche(numero: string): void {
+  private async montrerFiche(numero: string): Promise<void> {
+    // Une fiche publiée à l'instant n'est peut-être pas encore arrivée sur cet appareil.
+    if (!this.fiches.parNumero(numero)) await this.fiches.chargees();
     const fiche = this.fiches.parNumero(numero);
     if (!fiche) {
       void this.router.navigateByUrl('/fiches');
       return;
     }
     this.nav.reinitialiser();
-    for (const san of listeCoups(fiche.coups)) this.jouerCoup({ san });
+    this.jouerLigne(fiche.coups);
     this.ficheOuverte.set(true);
+  }
+
+  private jouerLigne(coups: string): void {
+    for (const san of listeCoups(coups)) this.jouerCoup({ san });
   }
 
   private raconter(coup: Coup | undefined, camp: Couleur): string {

@@ -1,0 +1,10 @@
+rules_version = '2';
+
+// Les voix de Paul : personne n'y accède depuis l'appli, seulement les fonctions.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{fichier=**} {
+      allow read, write: if false;
+    }
+  }
+}

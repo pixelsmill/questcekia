@@ -1,0 +1,133 @@
+:host {
+  display: block;
+  padding-bottom: 24px;
+}
+
+.titre,
+.souci,
+.envoi,
+.partie {
+  margin: 0 var(--marge) 20px;
+}
+
+.titre {
+  font-size: 42px;
+  line-height: 48px;
+}
+
+.souci,
+.envoi {
+  font-weight: 700;
+}
+
+.souci {
+  color: var(--rouge-texte);
+}
+
+.partie {
+  display: grid;
+  gap: 8px;
+
+  &__titre {
+    padding-bottom: 4px;
+    border-bottom: 4px solid var(--encre);
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.ligne {
+  min-height: 56px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: none;
+  background: var(--encre);
+  color: var(--creme);
+  text-align: left;
+  cursor: pointer;
+
+  &--rouge {
+    background: var(--rouge);
+  }
+
+  span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  strong,
+  small {
+    display: block;
+    font-size: 17px;
+    line-height: 22px;
+  }
+
+  small {
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  tabler-icon {
+    flex: none;
+  }
+}
+
+.lien {
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--rouge-texte);
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.souci + .lien {
+  margin: -16px var(--marge) 16px;
+}
+
+.voix {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 8px;
+  font-size: 16px;
+  line-height: 21px;
+
+  &__texte strong,
+  &__texte span {
+    display: block;
+  }
+
+  &__effacer {
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+
+  &__suite {
+    grid-column: 1 / -1;
+
+    summary {
+      padding: 8px 0;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    p {
+      margin: 0 0 8px;
+    }
+  }
+}

@@ -271,6 +271,20 @@
     line-height: 40px;
   }
 
+  &__modifier {
+    min-height: 44px;
+    margin-top: 12px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 3px solid var(--encre);
+    border-radius: 8px;
+    background: var(--clair);
+    font: 700 17px var(--police-titre);
+    text-transform: uppercase;
+  }
+
   &__essai {
     margin: 8px 0 0;
     font: 400 14px/18px var(--police-mono);

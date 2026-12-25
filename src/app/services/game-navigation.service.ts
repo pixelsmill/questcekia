@@ -1,7 +1,9 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
+import { Chess } from 'chess.js';
 import { Coup, FEN_DEPART, Orientation } from '../models/echecs.model';
 import { ChessService } from './chess.service';
 import { LieuService } from './lieu.service';
+import { listeCoups } from './notation';
 
 /** Partie d'un joueur en cours de lecture. */
 export interface PartieOuverte {
@@ -90,6 +92,13 @@ export class GameNavigationService {
     if (this._partie() && this.detour() === null) this.lieu.detour.set(i);
     this._coups.update((coups) => [...coups.slice(0, i + 1), coup]);
     this._index.set(i + 1);
+  }
+
+  /** Position après une suite de coups (« Nf3 d5 ») jouée depuis le départ. */
+  positionApres(coups: string): string {
+    const partie = new Chess();
+    for (const san of listeCoups(coups)) partie.move(san);
+    return partie.fen();
   }
 
   async chargerPgn(pgn: string): Promise<boolean> {

@@ -85,4 +85,9 @@
     text-transform: uppercase;
     cursor: pointer;
   }
+
+  &__atelier {
+    margin-top: 8px;
+    background: var(--rouge);
+  }
 }

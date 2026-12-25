@@ -28,6 +28,7 @@ cd functions && npm install && npm run build   # Cloud Functions
 - `src/app/services/` : outils d'échecs et PGN, navigation coup par coup, appel à Claude.
 - `functions/` : `resumerFiche`, qui transforme ce que Paul a raconté en brouillon de fiche avec Claude (Haiku,
   en flux). Refuse sans clé d'accès `paul` ou `admin` (collection Firestore `cles`), 30 appels par jour au plus.
+  Et l'atelier de Paul : voix, tri, publication des fiches (`docs/espace-paul.md`). Tests : `npm test` dans `functions/`.
 - Polices Oswald, PT Sans, PT Mono embarquées (licence OFL, `@fontsource`) : rien n'est chargé depuis Google.
 
 ## Ce qui reste à faire par Hubert
@@ -46,10 +47,9 @@ Modèle Claude réglable par le paramètre `MODELE_CLAUDE` des fonctions (par d�
 Chaque mise à jour de `main` lance `.github/workflows/livrer.yml` : tests, build, puis Firebase Hosting.
 Il faut le secret GitHub `FIREBASE_SERVICE_ACCOUNT_QUESTCEKIA` : la clé JSON d'un compte de service avec les rôles
 Firebase Hosting Admin, API Keys Viewer et Service Usage Consumer. Jamais dans le dépôt.
-Les fonctions et les règles Firestore se livrent toujours depuis un PC, avec `firebase deploy`.
+Les fonctions et les règles (Firestore, Storage) se livrent toujours depuis un PC, avec `firebase deploy`.
 
 ## Lots suivants (notés, pas faits)
 
-- Accès par lien secret, un rôle par clé (membre, Paul, admin), repris de `chorale`.
 - Révision espacée (SM-2 d'ilovecards).
 - Recevoir une partie partagée depuis Lichess ou Chess.com (`share-handler.service.ts` de chess-outpost).

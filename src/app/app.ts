@@ -3,6 +3,7 @@ import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router
 import { DOCUMENT } from '@angular/common';
 import { filter } from 'rxjs';
 import { AccesService } from './services/acces.service';
+import { FichesService } from './services/fiches.service';
 import { InstallationService } from './services/installation.service';
 import { LieuService } from './services/lieu.service';
 import { MiseAJourService } from './services/mise-a-jour.service';
@@ -24,7 +25,7 @@ interface Onglet {
         <router-outlet />
       </main>
       <nav class="barre" aria-label="Navigation">
-        @for (o of onglets; track o.lien) {
+        @for (o of onglets(); track o.lien) {
           <a
             class="barre__onglet"
             [routerLink]="o.lien"
@@ -41,12 +42,14 @@ interface Onglet {
 export class App {
   private readonly document = inject(DOCUMENT);
 
-  readonly onglets: Onglet[] = [
+  private readonly atelier = inject(AccesService).atelier;
+  readonly onglets = computed<Onglet[]>(() => [
     { lien: '/', libelle: 'Accueil' },
     { lien: '/fiches', libelle: 'Fiches' },
     { lien: '/explorer', libelle: 'Explorer' },
     { lien: '/mes-parties', libelle: 'Mes parties' },
-  ];
+    ...(this.atelier() ? [{ lien: '/atelier', libelle: 'Atelier' }] : []),
+  ]);
 
   private readonly detour = inject(LieuService).detour;
   private readonly chemin = signal('/');
@@ -60,7 +63,7 @@ export class App {
     // Dès le démarrage, pour ne pas rater la proposition d'installation de Chrome.
     inject(InstallationService);
     inject(MiseAJourService);
-    inject(AccesService);
+    void inject(FichesService).recharger();
     inject(Router)
       .events.pipe(filter((e) => e instanceof NavigationEnd))
       .subscribe((e) => {

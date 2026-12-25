@@ -1,0 +1,110 @@
+<app-bandeau />
+<h1 class="titre">L'atelier</h1>
+@if (erreur()) {
+  <p class="souci" role="alert">{{ erreur() }}</p>
+  <button type="button" class="lien" (click)="rafraichir()">Réessayer</button>
+}
+@if (service.enAttente()) {
+  <p class="envoi" role="status">
+    {{ service.enAttente() }} voix à envoyer. Garde l'appli ouverte un instant.
+  </p>
+}
+
+@if (service.contenu()) {
+  @if (brouillons().length) {
+    <section class="partie">
+      <h2 class="partie__titre">À relire</h2>
+      @for (b of brouillons(); track b.id) {
+        <a class="ligne ligne--rouge" [routerLink]="['/atelier/brouillon', b.id]">
+          <span
+            ><strong>{{ b.titre || 'Sans titre' }}</strong>
+            <small>{{ b.doute ? 'Une question pour toi' : b.ligne }}</small></span
+          >
+          <tabler-icon icon="arrow-right" [size]="22" [stroke]="3" />
+        </a>
+      }
+    </section>
+  }
+
+  <section class="partie">
+    <h2 class="partie__titre">Parties à commenter</h2>
+    @for (p of aRaconter(); track p.id) {
+      <button type="button" class="ligne" (click)="ouvrirPartie(p)">
+        <span
+          ><strong>{{ p.blancs }} – {{ p.noirs }}</strong>
+          <small
+            >{{ p.resultat }} · {{ p.quand }}{{ p.commentee ? ' · déjà commentée' : '' }}</small
+          >
+        </span>
+        <tabler-icon icon="arrow-right" [size]="22" [stroke]="3" />
+      </button>
+    } @empty {
+      <p>Personne n'a encore partagé de partie.</p>
+    }
+  </section>
+
+  @if (positions().length) {
+    <section class="partie">
+      <h2 class="partie__titre">Positions sans fiche</h2>
+      @for (p of positions(); track p.coups) {
+        <a class="ligne" routerLink="/explorer" [queryParams]="{ coups: p.coups }">
+          <span
+            ><strong>{{ p.parties }} parties</strong> <small>{{ p.ligne }}</small></span
+          >
+          <tabler-icon icon="arrow-right" [size]="22" [stroke]="3" />
+        </a>
+      }
+    </section>
+  }
+
+  @if (voix().length) {
+    <section class="partie">
+      <h2 class="partie__titre">Tes voix</h2>
+      @for (v of voix(); track v.id) {
+        <div class="voix">
+          <p class="voix__texte">
+            <strong>{{ v.quand }} · {{ v.temps }}</strong>
+            <span>{{ v.message }}</span>
+          </p>
+          <button
+            type="button"
+            class="voix__effacer"
+            [attr.aria-label]="'Effacer la voix du ' + v.quand"
+            (click)="effacer(v.id)"
+          >
+            <tabler-icon icon="trash" [size]="22" [stroke]="2.4" />
+          </button>
+          @if (v.aRelancer) {
+            <button type="button" class="lien voix__suite" (click)="relancer(v.id)">
+              Lancer le tri
+            </button>
+          }
+          @if (v.aCote.length) {
+            <details class="voix__suite">
+              <summary>Mis de côté</summary>
+              @for (a of v.aCote; track $index) {
+                <p>{{ a }}</p>
+              }
+            </details>
+          }
+        </div>
+      }
+    </section>
+  }
+
+  @if (retirees().length) {
+    <section class="partie">
+      <h2 class="partie__titre">Fiches retirées</h2>
+      @for (f of retirees(); track f.numero) {
+        <div class="voix">
+          <p class="voix__texte">
+            <strong>#{{ f.numero }} {{ f.titre }}</strong>
+          </p>
+          <button type="button" class="lien" (click)="retablir(f.numero)">Remettre</button>
+        </div>
+      }
+    </section>
+  }
+} @else if (!erreur()) {
+  <p class="envoi" role="status">On ouvre l'atelier…</p>
+}

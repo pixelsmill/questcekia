@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { Chess } from 'chess.js';
+import { vi } from 'vitest';
 import { FICHES } from '../data/fiches';
 import { Coup } from '../models/echecs.model';
 import { FichesService } from './fiches.service';
@@ -48,5 +49,30 @@ describe('FichesService', () => {
 
   it('ne donne pas deux fois le même numéro', () => {
     expect(new Set(FICHES.map((f) => f.numero)).size).toBe(FICHES.length);
+  });
+
+  it('remplace une fiche de l’appli par celle de Paul, cache les retirées, et s’en souvient', async () => {
+    const [une, deux] = FICHES;
+    const doc = (fiche: object, retiree = false) => ({
+      fields: { json: { stringValue: JSON.stringify(fiche) }, retiree: { booleanValue: retiree } },
+    });
+    const documents = [
+      doc({ ...une, titre: 'De Paul', essai: false }),
+      doc(deux, true),
+      { fields: {} },
+    ];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({ ok: true, json: async () => ({ documents }) }),
+    );
+    const service = new FichesService();
+    await service.recharger();
+    vi.unstubAllGlobals();
+    expect(service.pourPosition(une.position)?.titre).toBe('De Paul');
+    expect(service.parNumero(deux.numero)).toBeNull();
+    expect(service.retirees().map((f) => f.numero)).toEqual([deux.numero]);
+    expect(service.toutes().length).toBe(FICHES.length - 1);
+    expect(new FichesService().parNumero(une.numero)?.titre).toBe('De Paul');
+    localStorage.removeItem('kia.fiches');
   });
 });

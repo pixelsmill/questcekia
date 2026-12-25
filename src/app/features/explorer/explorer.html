@@ -8,7 +8,7 @@
       </p>
       <a
         class="bouton-retour bouton-retour--icone"
-        routerLink="/mes-parties"
+        [routerLink]="retourPartie()"
         aria-label="Fermer la partie"
       >
         <tabler-icon icon="x" [size]="26" [stroke]="3.2" />
@@ -148,6 +148,11 @@
         <h3 class="fiche__titre">{{ f.titre }}</h3>
         @if (f.essai) {
           <p class="fiche__essai">Fiche d'essai : ce n'est pas encore Paul qui parle.</p>
+        }
+        @if (atelier()) {
+          <a class="fiche__modifier" [routerLink]="['/atelier/fiche', f.numero]">
+            <tabler-icon icon="pencil" [size]="22" [stroke]="2.4" /> Modifier
+          </a>
         }
       </header>
       @if (f.contenu; as c) {

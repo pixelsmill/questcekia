@@ -20,22 +20,24 @@ export class FichesComponent {
     { id: 'dernieres', libelle: 'Les dernières' },
   ];
 
-  readonly fiches = this.service.toutes.map((f) => ({
-    ...f,
-    fen: `${f.position} 0 1`,
-    ligne: ligneEnFrancais(f.coups) || 'Position de départ',
-    /** Numéro du dernier coup joué : 4 après « 4.O-O » comme après « 4…Cc6 ». */
-    coup: Math.ceil(listeCoups(f.coups).length / 2),
-  }));
+  readonly fiches = computed(() =>
+    this.service.toutes().map((f) => ({
+      ...f,
+      fen: `${f.position} 0 1`,
+      ligne: ligneEnFrancais(f.coups) || 'Position de départ',
+      /** Numéro du dernier coup joué : 4 après « 4.O-O » comme après « 4…Cc6 ». */
+      coup: Math.ceil(listeCoups(f.coups).length / 2),
+    })),
+  );
 
   /** Un seul groupe sans titre, ou un groupe par coup ; la plus récente en haut de chacun. */
   readonly groupes = computed(() => {
-    if (this.ordre() === 'dernieres') return [{ coup: -1, titre: '', fiches: this.fiches }];
-    const coups = [...new Set(this.fiches.map((f) => f.coup))].sort((a, b) => a - b);
+    if (this.ordre() === 'dernieres') return [{ coup: -1, titre: '', fiches: this.fiches() }];
+    const coups = [...new Set(this.fiches().map((f) => f.coup))].sort((a, b) => a - b);
     return coups.map((coup) => ({
       coup,
       titre: titreCoup(coup),
-      fiches: this.fiches.filter((f) => f.coup === coup),
+      fiches: this.fiches().filter((f) => f.coup === coup),
     }));
   });
 }
