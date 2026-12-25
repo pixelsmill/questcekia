@@ -285,6 +285,24 @@ Limite proposée : on chambre le coup, jamais le joueur.
 - Paul signe toute la fiche une seule fois, dans le bandeau : « FICHE N°07 · PAR PAUL » à la place de « KIA · BLANCS ».
 - Le lecteur audio (la voix de Paul) remonte sous l'échiquier, puisqu'il raconte toute la fiche.
 
+## L'espace de Paul (discussion du 25/12/2026, tout est à tester)
+
+Rien n'est décidé tant que Paul n'a pas essayé. Il a commenté une partie de KIA en cours et c'était intéressant, mais
+c'était exceptionnel : on ne sait pas encore s'il est plus à l'aise avec une partie ou avec une position.
+
+- **La même appli que les joueurs**, ouverte avec un lien à lui (rôle `paul`), avec des boutons en plus. Une page en plus :
+  les nouvelles parties partagées et les positions fréquentes sans fiche.
+- **Enregistrer**, entre les flèches de l'échiquier, depuis une partie ou une position. Paul avance, recule, essaie.
+- **On garde la matière brute** : la voix (format du téléphone, pas de WAV) et le journal de l'échiquier (quelle position
+  était affichée, à quel moment). Le texte est tiré de la voix après coup, donc on peut recommencer.
+- **Paul joue à l'aveugle** : il peut parler d'une position plusieurs coups plus loin que l'écran. La position affichée est
+  un point de départ. On rejoue les coups qu'il cite ; dans le doute, on lui demande.
+- **L'IA prépare les fiches, Paul relit et publie.** Elle n'ajoute aucun coup, ne juge pas, ne publie rien.
+- **Corriger une fiche bloc par bloc** : « Redire » (voix gardée, l'IA met au propre) ou « Écrire » (clavier, sans IA).
+  L'ancienne version est gardée. La position d'une fiche ne se change pas.
+- **Avant** : les fiches doivent passer du code à la base. Le serveur se livre depuis le PC.
+- **À choisir** : le service qui convertit la voix en texte, la durée maximale, ce qu'on garde une fois la fiche validée.
+
 ## Le cœur du projet : ranger ce que Paul raconte (réflexion du 08/12/2026, rien de décidé)
 
 Le défi, dit par Hubert : construire une connaissance organisée et pédagogique à partir de multiples discours qui ne
