@@ -1,5 +1,7 @@
 # Mettre en service l'atelier de Paul
 
+**Fait le 26/12/2026.** À garder pour refaire une livraison du serveur (étape 5) ou changer un code (étape 4).
+
 À faire une fois, sur le PC, connecté au compte Google du projet `questcekia`. Le site, lui, se livre tout seul depuis
 `main`. Tant que ces étapes ne sont pas faites, les joueurs ne voient aucune différence et l'atelier ne s'ouvre pas.
 
@@ -12,7 +14,7 @@
    Firestore, document `cles/<code>` avec `role` = `paul`. Le noter dans `lien-de-paul.local` (hors git). Hubert peut avoir
    le sien, avec `role` = `admin`.
 5. **Livrer le serveur** : `npm ci` dans `functions/`, `npm test` dans `functions/`, puis
-   `FUNCTIONS_DISCOVERY_TIMEOUT=60 firebase deploy --only functions,firestore:rules,storage`.
+   `FUNCTIONS_DISCOVERY_TIMEOUT=180 firebase deploy --only functions,firestore:rules,storage`.
 6. **Conseillé** : une alerte de budget dans la console Google Cloud > Facturation.
 
 Le lien à envoyer à Paul, et à lui seul : `https://questcekia.web.app/#paul=<code>`. Il l'ouvre une fois.

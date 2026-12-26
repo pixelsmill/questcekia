@@ -86,27 +86,31 @@ picto téléphone en haut à droite de l'accueil).
 
 ## Où on en est (repris des conversations sur le PC, 22/12/2026)
 
-**En service chez Firebase** (projet `questcekia`, vérifié le 22/12)
+**En service chez Firebase** (projet `questcekia`, mis à jour le 26/12)
 
-- Fonctions, en Europe (`europe-west1`), livrées le 21/12, code inchangé depuis : `enregistrerPartie`, `retirerPartie`,
-  `resumerFiche`.
-- Règles Firestore, livrées le 21/12, inchangées depuis : `passages/` se lit sans compte ; `parties/`, `cles/` et `usage/`
-  sont fermés. Personne n'écrit depuis l'appli, tout passe par les fonctions.
-- La clé Anthropic est rangée en secret Firebase. `resumerFiche` est en service, mais aucun écran ne l'appelle encore et
-  elle n'a pas été essayée en vrai : il lui faut une clé d'accès `paul` ou `admin`.
-- Livrer les fonctions depuis le PC : mettre `FUNCTIONS_DISCOVERY_TIMEOUT=60`, sinon la commande abandonne au chargement.
+- Fonctions, en Europe (`europe-west1`), livrées le 26/12 : `enregistrerPartie`, `retirerPartie`, `resumerFiche`, et pour
+  l'atelier `atelier`, `envoyerVoix`, `traiterVoix`, `redireBloc`.
+- Règles, livrées le 26/12 : `passages/` et `fiches/` se lisent sans compte, tout le reste est fermé, les voix aussi.
+  Personne n'écrit depuis l'appli, tout passe par les fonctions.
+- Pour l'atelier : stockage des voix, conversion de la voix en texte et droits des fonctions sont en place. Les codes de
+  Paul et de Hubert sont acceptés. Alerte de budget à 5 €.
+- La clé Anthropic est rangée en secret Firebase. `resumerFiche` est en service, mais aucun écran ne l'appelle et elle
+  n'a pas été essayée en vrai.
+- Livrer les fonctions depuis le PC : mettre `FUNCTIONS_DISCOVERY_TIMEOUT=180`, sinon la commande abandonne au chargement
+  (60 ne suffit pas).
 
 **En cours : à essayer sur de vrais téléphones** (rien n'a pu l'être depuis le PC)
 
 - Android : partager une partie, Hubert l'a fait, ça marche (22/12).
 - iPhone : le bouton « Coller ma partie », puis créer le raccourci. La recette n'a jamais été essayée.
+- L'atelier : enregistrer une vraie voix, puis regarder les fiches proposées. Jamais fait.
 - Ouvrir le lien d'invitation, puis partager une partie : elle doit dire « Dans l'arbre des possibilités ».
 
 **Ensuite** (l'ordre n'est pas décidé)
 
 - La voix et les vrais textes de Paul, à la place des 8 fiches d'essai.
 - Retirer les 27 parties d'essai (`origine: "dev"`) avant d'ouvrir au club.
-- L'export en étude Lichess, les écrans de Paul, les idées de la boucle.
+- L'export en étude Lichess, les idées de la boucle.
 
 **Consignes pour Claude**
 
@@ -118,7 +122,7 @@ picto téléphone en haut à droite de l'accueil).
 
 ## L'onglet Fiches (22/12/2026)
 
-- Les fiches sont dans le code (`src/app/data/fiches.ts`), pas en base. Les 9 actuelles sont des essais.
+- Les 9 fiches d'essai sont dans le code (`src/app/data/fiches.ts`). Celles que Paul publie sont en base et les remplacent.
 - La liste suit la maquette `SovFiches`. Une fiche s'ouvre dans l'Explorer (`/fiches/07`),
   ses coups déjà joués et son texte ouvert. L'accueil affiche le vrai nombre de fiches.
 - Deux ordres : « Coup par coup », à gauche et par défaut (regroupées par numéro du dernier coup joué, la plus récente en
@@ -303,10 +307,9 @@ c'était exceptionnel : on ne sait pas encore s'il est plus à l'aise avec une p
 - **Première brique, l'enregistreur** : `/#enregistreur` montre le bouton (`/#enregistreur=non` l'enlève). Tout reste sur le
   téléphone (IndexedDB, écrit toutes les deux secondes) ; « Les voix » permet de réécouter, récupérer, effacer. Changer
   d'écran termine l'enregistrement et le garde. À essayer sur un vrai téléphone avant de voir Paul.
-- **L'atelier, codé le 25/12, pas encore essayé en vrai** : `/#paul=LE_CODE` ajoute l'onglet « Atelier » (à relire, parties à
-  commenter, positions sans fiche, voix) et « Modifier » sur les fiches. Mise en service depuis le PC :
-  `docs/espace-paul.md`. Essayé avec une copie locale de Firebase et un faux Claude ; ni la vraie conversion de la voix,
-  ni un vrai tri.
+- **L'atelier, en service depuis le 26/12, pas encore essayé avec une vraie voix** : `/#paul=LE_CODE` ajoute l'onglet « Atelier » (à relire, parties à
+  commenter, positions sans fiche, voix) et « Modifier » sur les fiches. Mode d'emploi du serveur :
+  `docs/espace-paul.md`. Restent à essayer : la vraie conversion de la voix et un vrai tri par Claude.
 - Les fiches de Paul sont en base (`fiches/`) et remplacent celles de l'appli, qui restent dans le code. Une seule fiche
   par position.
 - Voix en texte : Google Speech-to-Text, au plus vingt minutes par enregistrement. Tout est gardé.
