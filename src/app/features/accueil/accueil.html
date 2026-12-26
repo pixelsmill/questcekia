@@ -1,12 +1,12 @@
-@if (acces.droitAtelier()) {
+@if (essai) {
   <div class="vue" role="group" aria-label="Voir l'appli comme">
     @for (v of vues; track v.libelle) {
       <button
         type="button"
         class="vue__choix"
-        [class.vue__choix--actif]="v.visiteur !== acces.atelier()"
-        [attr.aria-pressed]="v.visiteur !== acces.atelier()"
-        (click)="acces.voirEnVisiteur(v.visiteur)"
+        [class.vue__choix--actif]="v.paul === acces.atelier()"
+        [attr.aria-pressed]="v.paul === acces.atelier()"
+        (click)="acces.passerEnPaul(v.paul)"
       >
         {{ v.libelle }}
       </button>

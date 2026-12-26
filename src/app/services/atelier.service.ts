@@ -6,6 +6,7 @@ import { AccesService } from './acces.service';
 import { Enregistrement, EnregistrementsService } from './enregistrements.service';
 import { FichesService } from './fiches.service';
 import { AccesRefuse, appelerFonction } from './fonctions';
+import { ErreurPartage } from './lichess.service';
 
 export interface VoixRecue {
   id: string;
@@ -138,7 +139,9 @@ export class AtelierService {
     try {
       return await appelerFonction<T>(nom, { cle: this.acces.code(), ...donnees }, { timeout });
     } catch (e) {
-      if (e instanceof AccesRefuse) this.acces.oublier();
+      if (e instanceof AccesRefuse) {
+        throw new ErreurPartage("L'atelier n'est pas encore ouvert sur le serveur.");
+      }
       throw e;
     }
   }

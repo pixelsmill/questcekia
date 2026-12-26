@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TablerIconComponent } from '@tabler/icons-angular';
-import { AccesService } from '../../services/acces.service';
+import { AccesService, MODE_ESSAI } from '../../services/acces.service';
 import { FichesService } from '../../services/fiches.service';
 import { EchiquierComponent } from '../../shared/echiquier/echiquier';
 
@@ -47,9 +47,10 @@ const NOIRS_EN_DESORDRE: [string, number, number, number][] = [
 })
 export class AccueilComponent {
   readonly acces = inject(AccesService);
+  readonly essai = MODE_ESSAI;
   readonly vues = [
-    { visiteur: true, libelle: 'Visiteur' },
-    { visiteur: false, libelle: 'Paul' },
+    { paul: false, libelle: 'Visiteur' },
+    { paul: true, libelle: 'Paul' },
   ];
   private readonly fiches = inject(FichesService);
   readonly nombreFiches = computed(() => this.fiches.toutes().length);

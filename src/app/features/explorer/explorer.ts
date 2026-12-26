@@ -52,8 +52,7 @@ export class ExplorerComponent {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   readonly voix = inject(EnregistreurService);
-  /** Montré seulement à qui a ouvert le lien de l'enregistreur. */
-  readonly enregistreur = inject(AccesService).enregistreur;
+  /** Montre le micro et « Modifier ». */
   readonly atelier = inject(AccesService).atelier;
   /** Paul ouvre les parties des autres depuis son atelier : la croix l'y ramène. */
   readonly retourPartie = computed(() =>

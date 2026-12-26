@@ -304,15 +304,18 @@ c'était exceptionnel : on ne sait pas encore s'il est plus à l'aise avec une p
 - **L'IA prépare les fiches, Paul relit et publie.** Elle n'ajoute aucun coup, ne juge pas, ne publie rien.
 - **Corriger une fiche bloc par bloc** : « Redire » (voix gardée, l'IA met au propre) ou « Écrire » (clavier, sans IA).
   L'ancienne version est gardée. La position d'une fiche ne se change pas.
-- **Première brique, l'enregistreur** : `/#enregistreur` montre le bouton (`/#enregistreur=non` l'enlève). Tout reste sur le
+- **Première brique, l'enregistreur** : son lien n'existe plus, le micro va avec la vue Paul. Tout reste sur le
   téléphone (IndexedDB, écrit toutes les deux secondes) ; « Les voix » permet de réécouter, récupérer, effacer. Changer
   d'écran termine l'enregistrement et le garde. À essayer sur un vrai téléphone avant de voir Paul.
 - **L'atelier, en service depuis le 26/12, pas encore essayé avec une vraie voix** : `/#paul=LE_CODE` ajoute l'onglet « Atelier » (à relire, parties à
   commenter, positions sans fiche, voix) et « Modifier » sur les fiches. Mode d'emploi du serveur :
   `docs/espace-paul.md`. Restent à essayer : la vraie conversion de la voix et un vrai tri par Claude.
 - **Vert Saint-Étienne** (`--admin`, 26/12) pour tout ce que seuls Paul et Hubert voient. Les erreurs restent en rouge.
-- **« Visiteur / Paul » en haut de l'accueil** (26/12), pour le temps du développement : seulement sur un appareil qui a ouvert
-  une fois le lien. L'appli et son code étant publics, le serveur a toujours besoin de ce lien. À revoir avant l'ouverture.
+- **Mode essai** (demandé par Hubert le 26/12) : « Visiteur / Paul » en haut de l'accueil, pour tout le monde et sans lien.
+  Tant qu'il est ouvert, n'importe qui peut publier, effacer une voix et lire les brouillons : aucun vrai enregistrement
+  de Paul avant de le fermer. Au plus 10 voix et 20 blocs par jour.
+- **À fermer avant l'ouverture** : `MODE_ESSAI=non` dans `functions/.env` et livrer les fonctions ; `MODE_ESSAI = false`
+  dans `acces.service.ts`. Les liens reprennent alors leur rôle.
 - Les fiches de Paul sont en base (`fiches/`) et remplacent celles de l'appli, qui restent dans le code. Une seule fiche
   par position.
 - Voix en texte : Google Speech-to-Text, au plus vingt minutes par enregistrement. Tout est gardé.

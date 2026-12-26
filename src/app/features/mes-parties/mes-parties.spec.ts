@@ -54,7 +54,7 @@ describe('MesPartiesComponent', () => {
         provideTablerIcons({ IconTrash, IconUpload, IconX }),
         { provide: LichessService, useValue: { lirePartie } },
         { provide: PartageService, useValue: { enregistrer, retirer, peutAjouter: () => invite } },
-        { provide: AccesService, useValue: { enregistreur: () => false } },
+        { provide: AccesService, useValue: { atelier: () => false } },
         { provide: Router, useValue: { navigateByUrl } },
         {
           provide: ActivatedRoute,

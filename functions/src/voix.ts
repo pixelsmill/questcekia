@@ -7,8 +7,9 @@ import { FieldValue, Timestamp, getFirestore } from 'firebase-admin/firestore';
 import { getStorage } from 'firebase-admin/storage';
 import { logger } from 'firebase-functions/v2';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
-import { compterAppel, verifierCle } from './acces.js';
+import { compterAppel } from './acces.js';
 import { ANTHROPIC_API_KEY, demander } from './claude.js';
+import { plafond, verifierPaul } from './droit-paul.js';
 import { transcrireCourt, transcrireLong } from './transcription.js';
 import {
   CONSIGNE_BLOC,
@@ -23,7 +24,6 @@ import {
   verifier,
 } from './tri.js';
 
-export const ROLES_PAUL = new Set(['paul', 'admin']);
 const REGION = 'europe-west1';
 const OCTETS_MAX = 20_000_000;
 const DUREE_MAX = 21 * 60_000;
@@ -68,7 +68,7 @@ export const envoyerVoix = onCall(
   { region: REGION, timeoutSeconds: 120, memory: '512MiB', maxInstances: 2 },
   async (request) => {
     const d = (request.data ?? {}) as Record<string, unknown>;
-    await verifierCle(d.cle, ROLES_PAUL);
+    await verifierPaul(d.cle);
     if (typeof d.id !== 'string' || !/^[0-9TZ-]{15,30}$/.test(d.id)) {
       throw new HttpsError('invalid-argument', 'Enregistrement inconnu.');
     }
@@ -77,7 +77,7 @@ export const envoyerVoix = onCall(
     const { voix, type } = lireVoix(d);
     const journal = lireJournal(d.journal);
     const duree = Math.min(Number(d.duree) || 0, DUREE_MAX);
-    await compterAppel('voix', PLAFOND_VOIX);
+    await compterAppel('voix', plafond(PLAFOND_VOIX));
     const uri = await ranger(`voix/${d.id}`, voix, type);
     await ref.set({
       uri,
@@ -104,7 +104,7 @@ export const traiterVoix = onCall(
   },
   async (request) => {
     const d = (request.data ?? {}) as Record<string, unknown>;
-    await verifierCle(d.cle, ROLES_PAUL);
+    await verifierPaul(d.cle);
     if (typeof d.id !== 'string' || !/^[0-9TZ-]{15,30}$/.test(d.id)) {
       throw new HttpsError('invalid-argument', 'Enregistrement inconnu.');
     }
@@ -134,7 +134,7 @@ export const traiterVoix = onCall(
         await ref.update({ etat: 'prete', fiches: 0, aCote: [] });
         return { lance: true };
       }
-      await compterAppel('claude', PLAFOND_VOIX);
+      await compterAppel('claude', plafond(PLAFOND_VOIX));
       const tri = await demander<{ fiches: Parameters<typeof verifier>[0][]; aCote: string[] }>(
         CONSIGNE_TRI,
         assembler(mots, journal),
@@ -154,10 +154,10 @@ export const traiterVoix = onCall(
       return { lance: true };
     } catch (erreur) {
       logger.error('Tri de la voix', ref.id, erreur);
-      const plafond = erreur instanceof HttpsError && erreur.code === 'resource-exhausted';
+      const tropDAppels = erreur instanceof HttpsError && erreur.code === 'resource-exhausted';
       await ref.update({
         etat: 'erreur',
-        erreur: plafond ? erreur.message : "Le tri n'a pas marché. La voix est gardée.",
+        erreur: tropDAppels ? erreur.message : "Le tri n'a pas marché. La voix est gardée.",
       });
       return { lance: true };
     }
@@ -175,13 +175,13 @@ export const redireBloc = onCall(
   },
   async (request) => {
     const d = (request.data ?? {}) as Record<string, unknown>;
-    await verifierCle(d.cle, ROLES_PAUL);
+    await verifierPaul(d.cle);
     const fiche = lireFiche(d.fiche);
     if (!fiche || typeof d.bloc !== 'string' || !BLOCS.has(d.bloc)) {
       throw new HttpsError('invalid-argument', 'Cette fiche est abîmée.');
     }
     const { voix, type } = lireVoix(d);
-    await compterAppel('blocs', PLAFOND_BLOCS);
+    await compterAppel('blocs', plafond(PLAFOND_BLOCS));
     const id = randomBytes(8).toString('hex');
     const uri = await ranger(`blocs/${id}`, voix, type);
     const ref = getFirestore().collection('blocs').doc(id);

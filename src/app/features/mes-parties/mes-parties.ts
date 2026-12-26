@@ -39,7 +39,7 @@ export class MesPartiesComponent {
   private readonly champ = viewChild<ElementRef<HTMLInputElement>>('lien');
   private readonly question = viewChild<ElementRef<HTMLElement>>('question');
 
-  readonly enregistreur = inject(AccesService).enregistreur;
+  readonly atelier = inject(AccesService).atelier;
   readonly peutColler = !!globalThis.navigator?.clipboard?.readText;
   readonly peutAjouter = this.partage.peutAjouter;
   readonly ouvert = signal(false);

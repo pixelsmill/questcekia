@@ -3,8 +3,7 @@ import { FieldValue, Transaction, getFirestore } from 'firebase-admin/firestore'
 import { getStorage } from 'firebase-admin/storage';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import { Chess } from 'chess.js';
-import { verifierCle } from './acces.js';
-import { ROLES_PAUL } from './voix.js';
+import { verifierPaul } from './droit-paul.js';
 import { lireFiche, positionsFrequentes } from './tri.js';
 
 /** Les fiches 01 à 10 sont dans l'appli ; en base, elles ne servent qu'à les remplacer. */
@@ -168,7 +167,7 @@ export const atelier = onCall(
   { region: 'europe-west1', timeoutSeconds: 60, memory: '512MiB', maxInstances: 2 },
   async (request) => {
     const d = (request.data ?? {}) as Record<string, unknown>;
-    await verifierCle(d.cle, ROLES_PAUL);
+    await verifierPaul(d.cle);
     const action = typeof d.action === 'string' && Object.hasOwn(ACTIONS, d.action);
     if (!action) throw new HttpsError('invalid-argument', 'Action inconnue.');
     return ACTIONS[d.action as string](d);

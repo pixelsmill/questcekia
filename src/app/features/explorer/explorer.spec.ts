@@ -21,11 +21,11 @@ describe('ExplorerComponent', () => {
   let fixture: ComponentFixture<ExplorerComponent>;
   let element: HTMLElement;
   let arbre: Record<string, CoupJoue[]>;
-  const enregistreur = signal(false);
+  const atelier = signal(false);
 
   beforeEach(async () => {
     arbre = {};
-    enregistreur.set(false);
+    atelier.set(false);
     await TestBed.configureTestingModule({
       imports: [ExplorerComponent],
       providers: [
@@ -37,7 +37,7 @@ describe('ExplorerComponent', () => {
           ],
           withRouterConfig({ onSameUrlNavigation: 'reload' }),
         ),
-        { provide: AccesService, useValue: { enregistreur, atelier: signal(false) } },
+        { provide: AccesService, useValue: { atelier } },
         {
           provide: ArbreService,
           useValue: { coupsDepuis: async (fen: string) => arbre[fen] ?? [] },
@@ -80,9 +80,9 @@ describe('ExplorerComponent', () => {
     expect(TestBed.inject(Router).url).toBe('/fiches');
   });
 
-  it("ne montre le micro qu'avec le lien de l'enregistreur", async () => {
+  it("ne montre le micro qu'à Paul", async () => {
     expect(element.querySelector('.navigation__micro')).toBeNull();
-    enregistreur.set(true);
+    atelier.set(true);
     await fixture.whenStable();
     expect(element.querySelector('.navigation__micro')).not.toBeNull();
   });

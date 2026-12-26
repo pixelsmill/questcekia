@@ -106,12 +106,12 @@
       <strong>Tu essaies</strong>
       <span>depuis le coup {{ coupDepart() }}</span>
     </p>
-  } @else if (!nav.partie() && !enregistreur()) {
+  } @else if (!nav.partie() && !atelier()) {
     <h2 class="navigation__centre" [class.navigation__centre--noirs]="!traitAuxBlancs()">
       {{ question() }}
     </h2>
   }
-  @if (enregistreur() && voix.etat() !== 'actif') {
+  @if (atelier() && voix.etat() !== 'actif') {
     <button
       type="button"
       class="navigation__micro"
@@ -137,7 +137,7 @@
   </button>
 </div>
 
-@if (enregistreur()) {
+@if (atelier()) {
   <p class="consigne consigne--voix" role="alert">{{ voix.erreur() }}</p>
 }
 
