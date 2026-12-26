@@ -1,6 +1,34 @@
 :host {
   display: block;
+}
+
+.hero {
   position: relative;
+}
+
+/* Pour qui a l'accès de Paul : voir l'appli comme lui, ou comme un visiteur. */
+.vue {
+  display: flex;
+  gap: 4px;
+  padding: 6px var(--marge);
+  background: var(--admin);
+
+  &__choix {
+    flex: 1;
+    min-height: 44px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--creme);
+    font: 700 17px var(--police-titre);
+    text-transform: uppercase;
+    cursor: pointer;
+
+    &--actif {
+      background: var(--creme);
+      color: var(--admin);
+    }
+  }
 }
 
 /* Mode d'emploi, posé en haut à droite sur le titre. */

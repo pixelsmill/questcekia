@@ -1,21 +1,39 @@
-<a
-  class="telephone"
-  routerLink="/installer"
-  aria-label="Mode d'emploi : installer sur mon téléphone"
-  title="Installer sur mon téléphone"
->
-  <tabler-icon icon="device-mobile" [size]="28" [stroke]="2.2" />
-</a>
+@if (acces.droitAtelier()) {
+  <div class="vue" role="group" aria-label="Voir l'appli comme">
+    @for (v of vues; track v.libelle) {
+      <button
+        type="button"
+        class="vue__choix"
+        [class.vue__choix--actif]="v.visiteur !== acces.atelier()"
+        [attr.aria-pressed]="v.visiteur !== acces.atelier()"
+        (click)="acces.voirEnVisiteur(v.visiteur)"
+      >
+        {{ v.libelle }}
+      </button>
+    }
+  </div>
+}
 
-<div class="titre" role="img" aria-label="Qu'est-ce KIA ?">
-  <svg class="titre__fond" aria-hidden="true" viewBox="0 0 390 372">
-    <circle cx="322" cy="84" r="78" fill="#171412" />
-    <path d="M0 92L390 10V104L0 186Z" fill="#CF2318" />
-    <path d="M0 356L390 274" stroke="#171412" stroke-width="10" />
-    <path d="M0 372L390 290" stroke="#171412" stroke-width="2.5" />
-  </svg>
-  <span class="titre__haut" aria-hidden="true">Qu'est-ce</span>
-  <span class="titre__kia" aria-hidden="true">KIA<span class="titre__question">?</span></span>
+<div class="hero">
+  <a
+    class="telephone"
+    routerLink="/installer"
+    aria-label="Mode d'emploi : installer sur mon téléphone"
+    title="Installer sur mon téléphone"
+  >
+    <tabler-icon icon="device-mobile" [size]="28" [stroke]="2.2" />
+  </a>
+
+  <div class="titre" role="img" aria-label="Qu'est-ce KIA ?">
+    <svg class="titre__fond" aria-hidden="true" viewBox="0 0 390 372">
+      <circle cx="322" cy="84" r="78" fill="#171412" />
+      <path d="M0 92L390 10V104L0 186Z" fill="#CF2318" />
+      <path d="M0 356L390 274" stroke="#171412" stroke-width="10" />
+      <path d="M0 372L390 290" stroke="#171412" stroke-width="2.5" />
+    </svg>
+    <span class="titre__haut" aria-hidden="true">Qu'est-ce</span>
+    <span class="titre__kia" aria-hidden="true">KIA<span class="titre__question">?</span></span>
+  </div>
 </div>
 
 <section class="intro">

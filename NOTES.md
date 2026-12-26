@@ -311,6 +311,8 @@ c'était exceptionnel : on ne sait pas encore s'il est plus à l'aise avec une p
   commenter, positions sans fiche, voix) et « Modifier » sur les fiches. Mode d'emploi du serveur :
   `docs/espace-paul.md`. Restent à essayer : la vraie conversion de la voix et un vrai tri par Claude.
 - **Vert Saint-Étienne** (`--admin`, 26/12) pour tout ce que seuls Paul et Hubert voient. Les erreurs restent en rouge.
+- **« Visiteur / Paul » en haut de l'accueil** (26/12), pour le temps du développement : seulement sur un appareil qui a ouvert
+  une fois le lien. L'appli et son code étant publics, le serveur a toujours besoin de ce lien. À revoir avant l'ouverture.
 - Les fiches de Paul sont en base (`fiches/`) et remplacent celles de l'appli, qui restent dans le code. Une seule fiche
   par position.
 - Voix en texte : Google Speech-to-Text, au plus vingt minutes par enregistrement. Tout est gardé.

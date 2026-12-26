@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 const CLE_CODE = 'kia.code';
 const CLE_ENREGISTREUR = 'kia.enregistreur';
 const CLE_ATELIER = 'kia.atelier';
+const CLE_VISITEUR = 'kia.visiteur';
 /** `#acces=…` pour un joueur, `#paul=…` pour celui qui écrit les fiches. */
 const DANS_LE_LIEN = /^#(acces|paul)=(.+)$/;
 /** Rien de secret : la voix reste sur le téléphone. `#enregistreur=non` l'enlève. */
@@ -22,10 +23,15 @@ export class AccesService {
   readonly code = this._code.asReadonly();
   private readonly _enregistreur = signal(!!this.lire(CLE_ENREGISTREUR));
   /** Montre le bouton « Enregistrer » de l'Explorer. */
-  readonly enregistreur = computed(() => this._enregistreur() || this.atelier());
+  readonly enregistreur = computed(() =>
+    this.droitAtelier() ? this.atelier() : this._enregistreur(),
+  );
   private readonly _atelier = signal(!!this.lire(CLE_ATELIER));
+  private readonly _visiteur = signal(!!this.lire(CLE_VISITEUR));
+  /** Cet appareil a reçu le lien de Paul : l'accueil propose de changer de vue. */
+  readonly droitAtelier = this._atelier.asReadonly();
   /** Montre l'atelier de Paul. Seul le serveur donne vraiment le droit d'écrire. */
-  readonly atelier = this._atelier.asReadonly();
+  readonly atelier = computed(() => this._atelier() && !this._visiteur());
 
   constructor() {
     this.recevoir();
@@ -36,6 +42,12 @@ export class AccesService {
       if (!this.recevoir()) return;
       setTimeout(() => this.router.navigateByUrl(pathname + search, { replaceUrl: true }));
     });
+  }
+
+  /** Voir l'appli comme un simple visiteur, sans perdre l'accès. */
+  voirEnVisiteur(oui: boolean): void {
+    this._visiteur.set(oui);
+    this.ecrire(CLE_VISITEUR, oui ? 'oui' : '');
   }
 
   oublier(): void {
@@ -79,6 +91,7 @@ export class AccesService {
 
   private garderAtelier(oui: boolean): void {
     this._atelier.set(oui);
+    this.voirEnVisiteur(false);
     this.ecrire(CLE_ATELIER, oui ? 'oui' : '');
   }
 

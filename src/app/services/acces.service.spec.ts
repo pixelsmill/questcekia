@@ -24,6 +24,20 @@ describe('AccesService', () => {
     expect(localStorage.getItem('kia.atelier')).toBe('');
   });
 
+  it('passe en simple visiteur et revient, sans rouvrir le lien', () => {
+    localStorage.setItem('kia.code', 'exemple');
+    localStorage.setItem('kia.atelier', 'oui');
+    localStorage.setItem('kia.enregistreur', 'oui');
+    const acces = TestBed.inject(AccesService);
+    acces.voirEnVisiteur(true);
+    expect(acces.atelier()).toBe(false);
+    expect(acces.enregistreur()).toBe(false);
+    expect(acces.droitAtelier()).toBe(true);
+    expect(acces.code()).toBe('exemple');
+    acces.voirEnVisiteur(false);
+    expect(acces.atelier()).toBe(true);
+  });
+
   it("montre l'enregistreur avec son lien, sans toucher à l'accès", () => {
     localStorage.setItem('kia.code', 'exemple');
     history.replaceState(null, '', '/#enregistreur');
