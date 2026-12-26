@@ -11,6 +11,8 @@ import { MiseAJourService } from './services/mise-a-jour.service';
 interface Onglet {
   lien: string;
   libelle: string;
+  /** Réservé à Paul et Hubert : en vert. */
+  admin?: boolean;
 }
 
 @Component({
@@ -28,6 +30,7 @@ interface Onglet {
         @for (o of onglets(); track o.lien) {
           <a
             class="barre__onglet"
+            [class.barre__onglet--admin]="o.admin"
             [routerLink]="o.lien"
             [class.barre__onglet--actif]="o.lien === actif()"
             [attr.aria-current]="o.lien === actif() ? 'page' : null"
@@ -48,7 +51,7 @@ export class App {
     { lien: '/fiches', libelle: 'Fiches' },
     { lien: '/explorer', libelle: 'Explorer' },
     { lien: '/mes-parties', libelle: 'Mes parties' },
-    ...(this.atelier() ? [{ lien: '/atelier', libelle: 'Atelier' }] : []),
+    ...(this.atelier() ? [{ lien: '/atelier', libelle: 'Atelier', admin: true }] : []),
   ]);
 
   private readonly detour = inject(LieuService).detour;

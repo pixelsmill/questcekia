@@ -10,6 +10,7 @@
 }
 
 .titre {
+  color: var(--admin);
   font-size: 42px;
   line-height: 48px;
 }
@@ -88,6 +89,6 @@
 
   &__atelier {
     margin-top: 8px;
-    background: var(--rouge);
+    background: var(--admin);
   }
 }

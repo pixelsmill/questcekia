@@ -11,6 +11,7 @@
 }
 
 .titre {
+  color: var(--admin);
   font-size: 42px;
   line-height: 48px;
 }
@@ -54,7 +55,7 @@
   cursor: pointer;
 
   &--rouge {
-    background: var(--rouge);
+    background: var(--admin);
   }
 
   span {
@@ -84,7 +85,7 @@
   padding: 0;
   border: none;
   background: none;
-  color: var(--rouge-texte);
+  color: var(--admin);
   font-weight: 700;
   text-align: left;
   text-decoration: underline;
